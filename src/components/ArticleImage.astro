@@ -1,0 +1,81 @@
+---
+// 記事画像。元サイトの画像URLを直接表示し（保存・複製しない）、
+// 画像が無い・読み込めない場合は競技色の幾何学SVGアイコン（砂色背景）を表示する。
+import SportIcon from './SportIcon.astro';
+
+interface Props {
+  /** 元サイトの画像URL（空なら代替アイコン） */
+  src?: string;
+  /** 記事見出し */
+  alt: string;
+  sport: string;
+  /** 元記事URL。カード全体が既にリンクの場合は省略（入れ子リンクを避ける） */
+  href?: string;
+  /** 代替アイコンの幅(px) */
+  iconWidth?: number;
+  /** ホバー時の拡大率クラス */
+  hoverClass?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  sport,
+  href,
+  iconWidth = 72,
+  hoverClass = 'group-hover:scale-[1.02]',
+  class: className = '',
+} = Astro.props;
+
+const hasImage = Boolean(src && src.trim());
+const Wrapper = href ? 'a' : 'div';
+const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer', tabindex: -1, 'aria-hidden': 'true' } : {};
+---
+
+<Wrapper
+  {...linkAttrs}
+  class:list={['group relative block aspect-[16/9] overflow-hidden rounded-sm bg-sand-soft', className]}
+  data-article-image
+>
+  {hasImage && (
+    <img
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      class:list={['absolute inset-0 h-full w-full object-cover rounded-sm transition-transform duration-300', hoverClass]}
+    />
+  )}
+  <div
+    class:list={['absolute inset-0 flex items-center justify-center', { hidden: hasImage }]}
+    data-image-fallback
+  >
+    <SportIcon sport={sport} width={iconWidth} />
+  </div>
+</Wrapper>
+
+<script>
+  // 読み込みに失敗した画像を隠し、代替アイコンを表示する
+  function showFallback(img: HTMLImageElement) {
+    const box = img.closest('[data-article-image]');
+    if (!box) return;
+    img.remove();
+    box.querySelector('[data-image-fallback]')?.classList.remove('hidden');
+  }
+
+  document.addEventListener(
+    'error',
+    (e) => {
+      const t = e.target;
+      if (t instanceof HTMLImageElement && t.closest('[data-article-image]')) showFallback(t);
+    },
+    true,
+  );
+
+  // このスクリプトより先に失敗していた画像も拾う
+  document.querySelectorAll<HTMLImageElement>('[data-article-image] img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) showFallback(img);
+  });
+</script>

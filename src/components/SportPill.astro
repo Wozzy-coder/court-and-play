@@ -1,0 +1,22 @@
+---
+import { getSport } from '../config/sports';
+
+interface Props {
+  sport: string;
+  /** lg は主役記事・イベント行用（左右の余白が少し広い） */
+  size?: 'sm' | 'lg';
+  class?: string;
+}
+
+const { sport, size = 'sm', class: className = '' } = Astro.props;
+const s = getSport(sport);
+---
+
+<span
+  class:list={[
+    'rounded-full text-white font-body text-pill py-0.5',
+    size === 'lg' ? 'px-2.5' : 'px-2',
+    s.classes.pillBg,
+    className,
+  ]}
+>{s.label}</span>

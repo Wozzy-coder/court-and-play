@@ -1,0 +1,13 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  id: string;
+}
+const { eyebrow, title, id } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-1">
+  <span class="font-body text-eyebrow uppercase text-muted-ink">{eyebrow}</span>
+  <h2 id={id} class="font-headline text-section-title text-ink">{title}</h2>
+</div>

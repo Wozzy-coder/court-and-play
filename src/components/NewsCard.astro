@@ -1,0 +1,42 @@
+---
+// 最新ニュース・ギアの3カラムカード
+import ArticleImage from './ArticleImage.astro';
+import SportPill from './SportPill.astro';
+import { CATEGORY_LABELS, formatDate, type Item } from '../lib/items';
+import { getSport } from '../config/sports';
+
+interface Props {
+  item: Item;
+  /** カテゴリ表示（ギア欄では競技ラベルのみ） */
+  showCategory?: boolean;
+}
+const { item, showCategory = true } = Astro.props;
+---
+
+<article class="news-card grid grid-cols-1 gap-3 content-start" data-sport={item.sport}>
+  <a
+    href={item.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 rounded-sm',
+      getSport(item.sport).classes.focusOutline,
+    ]}
+  >
+    <ArticleImage src={item.image} alt={item.title} sport={item.sport} iconWidth={72} />
+    {showCategory ? (
+      <div class="flex items-center gap-2">
+        <SportPill sport={item.sport} />
+        <span class="font-body text-pill text-muted-ink">{CATEGORY_LABELS[item.category]}</span>
+      </div>
+    ) : (
+      <SportPill sport={item.sport} class="w-fit" />
+    )}
+    <h3 class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+      {item.title}
+    </h3>
+    <p class="font-body text-pill text-muted-ink tabular-nums">
+      {item.source} ／ <time datetime={item.date}>{formatDate(item.date)}</time>
+    </p>
+  </a>
+</article>

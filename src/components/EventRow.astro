@@ -1,0 +1,28 @@
+---
+// 大会・イベントの1行リスト
+import SportPill from './SportPill.astro';
+import { formatDate, type Item } from '../lib/items';
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+---
+
+<article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <time datetime={item.date} class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">
+      {formatDate(item.date)}
+    </time>
+    <SportPill sport={item.sport} size="lg" />
+    <a
+      href={item.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="font-headline text-card-title text-ink hover:text-terracotta-pill transition-colors"
+    >
+      {item.title}
+    </a>
+  </div>
+  <span class="font-body text-pill text-muted-ink shrink-0">{item.source} <span aria-hidden="true">↗</span></span>
+</article>

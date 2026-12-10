@@ -1,0 +1,40 @@
+---
+// 主役記事1件。16:9画像・競技ラベル・大見出し・媒体名と日付（リード文なし）
+import ArticleImage from './ArticleImage.astro';
+import SportPill from './SportPill.astro';
+import { CATEGORY_LABELS, formatDate, type Item } from '../lib/items';
+import { getSport } from '../config/sports';
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+---
+
+<article class="lg:col-span-7 grid grid-cols-1 gap-4">
+  <a
+    href={item.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'group grid grid-cols-1 gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 rounded-sm',
+      getSport(item.sport).classes.focusOutline,
+    ]}
+  >
+    <ArticleImage src={item.image} alt={item.title} sport={item.sport} iconWidth={72} hoverClass="group-hover:scale-[1.015]" />
+    <div class="grid grid-cols-1 gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <SportPill sport={item.sport} size="lg" />
+        <span class="font-body text-pill text-muted-ink">{CATEGORY_LABELS[item.category]}</span>
+      </div>
+      <h1 class="font-headline text-lead-title-mobile sm:text-lead-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+        {item.title}
+      </h1>
+      <div class="flex items-center gap-2 text-muted-ink">
+        <span class="font-body text-pill">{item.source}</span>
+        <span aria-hidden="true">／</span>
+        <time datetime={item.date} class="font-body text-pill tabular-nums">{formatDate(item.date)}</time>
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,33 @@
+---
+// はじめてガイドのカード
+import { getSport } from '../config/sports';
+
+interface Props {
+  href: string;
+  number: string;
+  title: string;
+  description: string;
+  /** カードのアクセント色に使う競技 */
+  sport: string;
+}
+const { href, number, title, description, sport } = Astro.props;
+const s = getSport(sport);
+---
+
+<a
+  href={href}
+  class:list={[
+    'group h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-linen border border-ink/10 transition-colors',
+    s.classes.hoverBorder,
+  ]}
+>
+  <div class="grid grid-cols-1 gap-3">
+    <div class="flex items-center justify-between">
+      <slot name="icon" />
+      <span class="font-body text-eyebrow text-muted-ink tabular-nums">{number}</span>
+    </div>
+    <h3 class:list={['font-headline text-card-title text-ink transition-colors', s.classes.groupHoverText]}>{title}</h3>
+    <p class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">{description}</p>
+  </div>
+  <span class:list={['font-body text-ui-label', s.classes.text]}>ガイドを読む →</span>
+</a>

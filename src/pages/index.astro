@@ -1,10 +1,119 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LeadStory from '../components/LeadStory.astro';
+import SubStory from '../components/SubStory.astro';
+import NewsCard from '../components/NewsCard.astro';
+import EventRow from '../components/EventRow.astro';
+import GuideCard from '../components/GuideCard.astro';
+import PrGuideCard from '../components/PrGuideCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { getItems, getTopSections } from '../lib/items';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { lead, subs, latest, events, gear } = getTopSections(getItems());
 ---
 
 <BaseLayout>
-  <main class="max-w-6xl mx-auto px-5 sm:px-8 py-16">
-    <h1 class="font-headline text-section-title">COURT &amp; PLAY</h1>
-    <p class="mt-2 text-ui-label text-muted-ink">準備中です。</p>
-  </main>
+  <div class="min-h-screen flex flex-col">
+    <Header />
+
+    <main class="flex-1">
+      <!-- トップ・ヘッドライン（7/12 + 5/12） -->
+      <section id="top-headlines" aria-label="トップ・ヘッドライン" class="py-10 lg:py-14 border-b border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {lead && <LeadStory item={lead} />}
+          {subs.length > 0 && (
+            <div class="lg:col-span-5 lg:border-l lg:border-ink/15 lg:pl-8 divide-y divide-ink/15">
+              {subs.map((item) => <SubStory item={item} />)}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <!-- 最新ニュース -->
+      <section id="latest-news" aria-labelledby="heading-latest-news" class="py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+          <div class="border-b border-ink/15 pb-4">
+            <SectionHeading id="heading-latest-news" eyebrow="LATEST NEWS" title="最新ニュース一覧" />
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+            {latest.map((item) => <NewsCard item={item} />)}
+          </div>
+          <div class="flex justify-center pt-2">
+            <a
+              href={`${base}/news/`}
+              class="inline-flex items-center justify-center px-7 py-2.5 rounded-full border border-ink/30 text-ink font-body text-ui-label hover:border-terracotta-pill hover:text-terracotta-pill transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill"
+            >
+              ニュースをもっと見る
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 大会・イベント -->
+      <section id="events" aria-labelledby="heading-events" class="bg-sand-soft py-16 lg:py-20 border-y border-ink/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-8">
+          <SectionHeading id="heading-events" eyebrow="TOURNAMENTS & EVENTS" title="大会・イベント" />
+          <div class="border-t border-ink/15">
+            {events.map((item) => <EventRow item={item} />)}
+          </div>
+        </div>
+      </section>
+
+      <!-- はじめてガイド -->
+      <section id="guide" aria-labelledby="heading-guide" class="py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+          <SectionHeading id="heading-guide" eyebrow="BEGINNER'S GUIDE" title="はじめてガイド" />
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <GuideCard href="#guide-1" number="01" sport="pickleball" title="ピックルボールとは" description="基本ルールと、初日からラリーが続きやすい魅力を解説。">
+              <svg slot="icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="11" y="5" width="14" height="18" rx="7" fill="#C4673F" />
+                <rect x="16.5" y="23" width="3" height="8" rx="1.5" fill="#2B2622" />
+              </svg>
+            </GuideCard>
+            <GuideCard href="#guide-2" number="02" sport="padel" title="パデルとは" description="ガラス壁を使う楽しさと、スペイン発祥の社交的な魅力。">
+              <svg slot="icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="5" y="7" width="26" height="22" rx="4" stroke="#5B7C8D" stroke-width="1.75" />
+                <line x1="18" y1="7" x2="18" y2="29" stroke="#5B7C8D" stroke-width="1.25" stroke-dasharray="2 2" />
+                <circle cx="24" cy="16" r="3" fill="#5B7C8D" />
+              </svg>
+            </GuideCard>
+            <GuideCard href="#guide-3" number="03" sport="beachtennis" title="始め方・コート探し" description="レンタル付きの体験会や、通いやすい施設の見つけ方。">
+              <svg slot="icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <circle cx="18" cy="15" r="6" stroke="#6B826E" stroke-width="1.75" />
+                <path d="M10 28C12 24 15 22 18 22C21 22 24 24 26 28" stroke="#6B826E" stroke-width="1.75" stroke-linecap="round" />
+              </svg>
+            </GuideCard>
+            <GuideCard href="#guide-4" number="04" sport="squash" title="最初の用具の選び方" description="パドルやラケットの重さの目安と、シューズ選びの基準。">
+              <svg slot="icon" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect x="7" y="9" width="10" height="18" rx="5" fill="#B88D46" />
+                <circle cx="25" cy="22" r="4.5" fill="#C4673F" />
+              </svg>
+            </GuideCard>
+          </div>
+        </div>
+      </section>
+
+      <!-- ギア・新製品情報 -->
+      <section id="gear" aria-labelledby="heading-gear" class="py-16 lg:py-20 border-t border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
+          <SectionHeading id="heading-gear" eyebrow="GEAR & EQUIPMENT" title="ギア・新製品情報" />
+          {gear.length > 0 && (
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {gear.map((item) => <NewsCard item={item} showCategory={false} />)}
+            </div>
+          )}
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <PrGuideCard href="#pr-shoes" title="コート別シューズ選び" description="人工芝のパデルとハードコートのピックルボール、それぞれに合う足元の基準。" />
+            <PrGuideCard href="#pr-paddle" sport="pickleball" title="入門パドルの選び方" description="重さ・形・素材・価格帯から、最初の1本を選ぶための基準を解説。" />
+            <PrGuideCard href="#pr-racket" sport="padel" title="パデルラケットの選び方" description="形状や重さの違いと、初めてのダブルスでも扱いやすいラケットの基準。" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
 </BaseLayout>

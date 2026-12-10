@@ -1,0 +1,45 @@
+---
+// サブ記事。小サムネイル＋見出し
+import ArticleImage from './ArticleImage.astro';
+import SportPill from './SportPill.astro';
+import { CATEGORY_LABELS, formatDate, type Item } from '../lib/items';
+import { getSport } from '../config/sports';
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+---
+
+<article class="py-6 first:pt-0 last:pb-0">
+  <a
+    href={item.url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class:list={[
+      'group flex items-start gap-4 focus-visible:outline focus-visible:outline-2 rounded-sm',
+      getSport(item.sport).classes.focusOutline,
+    ]}
+  >
+    <ArticleImage
+      src={item.image}
+      alt={item.title}
+      sport={item.sport}
+      iconWidth={36}
+      hoverClass=""
+      class="w-32 sm:w-36 shrink-0"
+    />
+    <div class="grid grid-cols-1 gap-1.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <SportPill sport={item.sport} />
+        <span class="font-body text-pill text-muted-ink">{CATEGORY_LABELS[item.category]}</span>
+      </div>
+      <h2 class="font-headline text-sub-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+        {item.title}
+      </h2>
+      <p class="font-body text-pill text-muted-ink tabular-nums">
+        {item.source} ／ <time datetime={item.date}>{formatDate(item.date)}</time>
+      </p>
+    </div>
+  </a>
+</article>
