@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* reference/design.html の tailwind.config を Tailwind v4 のテーマとして定義 */
+@theme {
+  /* 色 */
+  --color-sand: #F4EEE4;
+  --color-sand-soft: #EAE2D3;
+  --color-sand-deep: #E5DCCB;
+  --color-linen: #FAF7F2;
+  --color-ink: #2B2622;
+  --color-muted-ink: #665D55;
+  --color-terracotta: #C4673F;
+  --color-terracotta-pill: #994621;
+  --color-muted-blue: #5B7C8D;
+  --color-blue-pill: #426373;
+  --color-sage: #6B826E;
+  --color-sage-pill: #4B624E;
+  --color-mustard: #B88D46;
+  --color-mustard-pill: #7A5B22;
+
+  /* 書体 */
+  --font-headline: "Zen Maru Gothic", sans-serif;
+  --font-body: "Zen Kaku Gothic New", sans-serif;
+
+  /* 文字サイズ */
+  --text-lead-title: 26px;
+  --text-lead-title--line-height: 38px;
+  --text-lead-title--font-weight: 700;
+
+  --text-lead-title-mobile: 22px;
+  --text-lead-title-mobile--line-height: 32px;
+  --text-lead-title-mobile--font-weight: 700;
+
+  --text-section-title: 26px;
+  --text-section-title--line-height: 36px;
+  --text-section-title--letter-spacing: 0.02em;
+  --text-section-title--font-weight: 700;
+
+  --text-card-title: 18px;
+  --text-card-title--line-height: 27px;
+  --text-card-title--font-weight: 700;
+
+  --text-sub-title: 16px;
+  --text-sub-title--line-height: 24px;
+  --text-sub-title--font-weight: 700;
+
+  --text-body-base: 16px;
+  --text-body-base--line-height: 28px;
+  --text-body-base--font-weight: 400;
+
+  --text-ui-label: 14px;
+  --text-ui-label--line-height: 20px;
+  --text-ui-label--font-weight: 500;
+
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--letter-spacing: 0.2em;
+  --text-eyebrow--font-weight: 500;
+
+  --text-pill: 12px;
+  --text-pill--line-height: 16px;
+  --text-pill--font-weight: 500;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_note": "収集元のRSS/Atom。公開前に各URLが生きているか、利用規約で再配信が認められているかを確認すること。enabled=false は未確認のもの。",
+  "feeds": [
+    {"name": "Googleニュース（ピックルボール）", "url": "https://news.google.com/rss/search?q=%E3%83%94%E3%83%83%E3%82%AF%E3%83%AB%E3%83%9C%E3%83%BC%E3%83%AB&hl=ja&gl=JP&ceid=JP:ja", "sport_hint": "pickleball", "enabled": false},
+    {"name": "Googleニュース（パデル）", "url": "https://news.google.com/rss/search?q=%E3%83%91%E3%83%87%E3%83%AB+%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84&hl=ja&gl=JP&ceid=JP:ja", "sport_hint": "padel", "enabled": false},
+    {"name": "PR TIMES（新着）", "url": "https://prtimes.jp/index.rdf", "sport_hint": null, "enabled": false},
+    {"name": "FIP（国際パデル連盟）", "url": "https://www.padelfip.com/feed/", "sport_hint": "padel", "enabled": false},
+    {"name": "The Dink", "url": "https://www.thedinkpickleball.com/feed/", "sport_hint": "pickleball", "enabled": false}
+  ],
+  "keywords": {
+    "pickleball": ["ピックルボール", "pickleball", "ピックル"],
+    "padel": ["パデル", "padel"]
+  },
+  "exclude": ["ペダル", "パドルボード", "SUP", "カヌー", "パドリング"],
+  "categories": {
+    "product": ["パドル", "ラケット", "シューズ", "新製品", "発売", "新作", "モデル", "paddle", "racket", "shoe", "launch", "release"],
+    "event": ["大会", "トーナメント", "選手権", "イベント", "体験会", "ツアー", "tournament", "open", "championship", "tour"],
+    "facility": ["コート", "施設", "オープン", "開業", "court", "club"]
+  },
+  "max_items": 200
+}

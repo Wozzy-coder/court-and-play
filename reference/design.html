@@ -1,0 +1,689 @@
+<!DOCTYPE html><html lang="ja"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COURT &amp; PLAY — BBC風エディトリアル・トップページ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'sand': '#F4EEE4',
+            'sand-soft': '#EAE2D3',
+            'sand-deep': '#E5DCCB',
+            'linen': '#FAF7F2',
+            'ink': '#2B2622',
+            'muted-ink': '#665D55',
+            'terracotta': '#C4673F',
+            'terracotta-pill': '#994621',
+            'muted-blue': '#5B7C8D',
+            'blue-pill': '#426373',
+            'sage': '#6B826E',
+            'sage-pill': '#4B624E',
+            'mustard': '#B88D46',
+            'mustard-pill': '#7A5B22',
+          },
+          fontFamily: {
+            'headline': ['"Zen Maru Gothic"', 'sans-serif'],
+            'body': ['"Zen Kaku Gothic New"', 'sans-serif'],
+          },
+          fontSize: {
+            'lead-title': ['26px', { lineHeight: '38px', fontWeight: '700' }],
+            'lead-title-mobile': ['22px', { lineHeight: '32px', fontWeight: '700' }],
+            'section-title': ['26px', { lineHeight: '36px', letterSpacing: '0.02em', fontWeight: '700' }],
+            'card-title': ['18px', { lineHeight: '27px', fontWeight: '700' }],
+            'sub-title': ['16px', { lineHeight: '24px', fontWeight: '700' }],
+            'body-base': ['16px', { lineHeight: '28px', fontWeight: '400' }],
+            'ui-label': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'eyebrow': ['12px', { lineHeight: '16px', letterSpacing: '0.2em', fontWeight: '500' }],
+            'pill': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-sand text-ink font-body antialiased selection:bg-terracotta-pill selection:text-white">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. 2段構えのヘッダー＆ナビゲーション（BBCスタイル） -->
+    <header class="sticky top-0 z-30 bg-sand">
+      <!-- 上段（グローバルバー） -->
+      <div class="border-b border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <div class="flex items-center justify-between py-4 gap-4">
+            <a href="#" class="flex flex-wrap items-baseline gap-x-3 gap-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-pill rounded">
+              <span data-design-text-token="card-title" class="font-headline text-card-title text-ink tracking-wider">COURT &amp; PLAY</span>
+              <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">大人のための新しいスポーツメディア</span>
+            </a>
+
+            <!-- Desktop Global Nav -->
+            <nav aria-label="グローバルナビゲーション" class="hidden md:flex items-center gap-7">
+              <a href="#top-headlines" data-design-text-token="ui-label" class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">トップ</a>
+              <a href="#latest-news" data-design-text-token="ui-label" class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">ニュース</a>
+              <a href="#events" data-design-text-token="ui-label" class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">大会・イベント</a>
+              <a href="#guide" data-design-text-token="ui-label" class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">はじめてガイド</a>
+              <a href="#gear" data-design-text-token="ui-label" class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">ギア</a>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-sand-soft transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill">
+              <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+            </button>
+          </div>
+
+          <!-- Mobile Global Nav -->
+          <nav id="mobile-nav" aria-label="モバイルナビゲーション" class="hidden md:hidden pb-4 pt-2 border-t border-ink/10">
+            <div class="grid grid-cols-1 gap-2">
+              <a href="#top-headlines" data-design-text-token="ui-label" class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">トップ</a>
+              <a href="#latest-news" data-design-text-token="ui-label" class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">ニュース</a>
+              <a href="#events" data-design-text-token="ui-label" class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">大会・イベント</a>
+              <a href="#guide" data-design-text-token="ui-label" class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">はじめてガイド</a>
+              <a href="#gear" data-design-text-token="ui-label" class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">ギア</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 下段（競技別サブナビゲーションバー） -->
+      <div class="bg-sand-soft/70 border-b border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+          <nav aria-label="競技別サブナビゲーション" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
+            <button type="button" data-subnav="all" class="subnav-btn shrink-0 py-3 border-b-2 border-terracotta-pill font-body text-ui-label text-ink transition-colors">
+              <span data-design-text-token="ui-label">すべて</span>
+            </button>
+            <span class="text-ink/20 select-none" aria-hidden="true">|</span>
+            <button type="button" data-subnav="pickleball" class="subnav-btn shrink-0 py-3 border-b-2 border-transparent font-body text-ui-label text-muted-ink hover:text-ink transition-colors">
+              <span data-design-text-token="ui-label">ピックルボール</span>
+            </button>
+            <span class="text-ink/20 select-none" aria-hidden="true">|</span>
+            <button type="button" data-subnav="padel" class="subnav-btn shrink-0 py-3 border-b-2 border-transparent font-body text-ui-label text-muted-ink hover:text-ink transition-colors">
+              <span data-design-text-token="ui-label">パデル</span>
+            </button>
+            <span class="text-ink/20 select-none" aria-hidden="true">|</span>
+            <button type="button" data-subnav="other" class="subnav-btn shrink-0 py-3 border-b-2 border-transparent font-body text-ui-label text-muted-ink hover:text-ink transition-colors">
+              <span data-design-text-token="ui-label">ビーチテニス</span>
+            </button>
+            <span class="text-ink/20 select-none" aria-hidden="true">|</span>
+            <button type="button" data-subnav="other" class="subnav-btn shrink-0 py-3 border-b-2 border-transparent font-body text-ui-label text-muted-ink hover:text-ink transition-colors">
+              <span data-design-text-token="ui-label">スカッシュ</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. トップ・ヘッドラインエリア（BBC風・55/45非対称グリッド） -->
+      <section id="top-headlines" aria-label="トップ・ヘッドライン" class="py-10 lg:py-14 border-b border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+          <!-- 左カラム（幅55%相当・7/12：主役記事1件・リード文なし） -->
+          <article class="lg:col-span-7 grid grid-cols-1 gap-4">
+            <a href="https://www.lta.org.uk/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta-pill rounded-sm">
+              <div class="overflow-hidden rounded-sm bg-sand-soft">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2cehihQnDALB7VOze2vCXyXQLjONDAbWBeA_CrcTegzkjvfWmEOm37XDTESNvgthFUsm7SsHl7y94RGspkgSoyB45WVQ0ql87yLOzazrz2G64I-oQhcjB9B8tVmBUp-z29QlN0i502hz0cC8ZAarnUjudlJEa1fanKjLdlmuf5fOsEsGtChIt7-RB9vaBpIdtMn16joF_4im9ikFVddbMXSlC80euEuamysp_LfSkyvSIHzm8qzVTSJVRRT6S" alt="LTA marks World Padel Day with record 1.5 million people playing padel in Britain" loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;72\&#39; height=\&#39;48\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#5B7C8D\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#5B7C8D\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#5B7C8D\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#5B7C8D\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.015] transition-transform duration-300">
+              </div>
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                  <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">海外</span>
+                </div>
+                <h1 data-design-text-token="lead-title" class="font-headline text-lead-title-mobile sm:text-lead-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  LTA marks World Padel Day with record 1.5 million people playing padel in Britain
+                </h1>
+                <div class="flex items-center gap-2 text-muted-ink">
+                  <span data-design-text-token="pill" class="font-body text-pill">LTA Padel</span>
+                  <span aria-hidden="true">／</span>
+                  <span data-design-text-token="pill" class="font-body text-pill tabular-nums">2026.10.01</span>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- 右カラム（幅45%相当・5/12：準主役記事3件） -->
+          <div class="lg:col-span-5 lg:border-l lg:border-ink/15 lg:pl-8 divide-y divide-ink/15">
+            <!-- Sub 1 -->
+            <article class="pb-6">
+              <a href="https://www.watch.impress.co.jp/" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill rounded-sm">
+                <div class="w-32 sm:w-36 shrink-0 overflow-hidden rounded-sm bg-sand-soft">
+                  <img onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;36\&#39; height=\&#39;24\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrB8URm1U5lYrd02V48jxfvIgaUI6lbkv0m6b2bC8SP10RPt69hMC_lzebWKO-F_mgptkcsQef4wabkpijNtqzvnlYewbOamBDtGD_OESIZOabdHX2wfFO0Ek0jfK2fmi7fWBi_1qsvQyp4ZNa8ad3mE42Ow6I5noyJUnYTAH2noRZDQWHiW5ZGY2IacSr-3cVVe8e86_szEl6zhVNmkCqHLf7Bw4IXIyaboZtBmTbkfjoa7xdmslEnl22uWXW6tvxrkDo0" alt="屋内ピックルボール専用コートの風景" class="w-full aspect-[16/9] object-cover">
+                </div>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                    <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">施設</span>
+                  </div>
+                  <h2 data-design-text-token="sub-title" class="font-headline text-sub-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                    池袋のピックルボール専用大型施設拡大 コート4面増設で計11面に
+                  </h2>
+                  <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">Impress Watch ／ 2026.09.30</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Sub 2 -->
+            <article class="py-6">
+              <a href="https://www.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill rounded-sm">
+                <div class="w-32 sm:w-36 shrink-0 overflow-hidden rounded-sm bg-sand-soft">
+                  <img onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;36\&#39; height=\&#39;24\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrCsPqMCYMzp62hb0Qc_IgmNzUdSI9uW4vQLi8jaiGq2M_vHuYCylb1emGauWc_XL4-q6issrb5j8YcAHYImJ2WAf7UWoJlBN5MY3-sYSm-tay-JTxmnF1XbrLhzgvYaxi__4oYqxiwSb8ycLr5zqzqe3sIMgwu-7Q2LHxGXFzkFKXsGsbOb9sXcZV9wMvJ99RnnAz4eJnGkpObXPG_xut44HGMZ-BeHS8pZ33NIUOpa7wzNFP31CKD7EEJSXKviO_VJ1g" alt="都庁エリアで開催されたピックルボール体験イベント" class="w-full aspect-[16/9] object-cover">
+                </div>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                    <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">イベント</span>
+                  </div>
+                  <h2 data-design-text-token="sub-title" class="font-headline text-sub-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                    ピックルボール チャレンジデイズin都庁
+                  </h2>
+                  <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">東京都 ／ 2026.09.25</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Sub 3 -->
+            <article class="pt-6">
+              <a href="https://shonan.keizai.biz/" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill rounded-sm">
+                <div class="w-32 sm:w-36 shrink-0 overflow-hidden rounded-sm bg-sand-soft">
+                  <img onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;36\&#39; height=\&#39;24\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrC0sZLRz9h7v7Tm-efH53cexFcUf3uAMTipIUSSAtYgEx6uLAHZzXuLPOYnlJ05SP1BGRuwgT63KQ1zp7MRAv__T_96_eOK0dtAL7_HF3HvqsdVHqkimYWCdccxCq5uoeOQPyjXUoj-NExNebP8rnCNy1oMlHwwMFftQ8Ou6wZo0NCSbIg5X1J2-Umi8A9EHiwMNGwcu8r60Xa-chZ_Sh6N_DlrkNGt67Akf9UQEVB9XM7mMZtRDwvMW48nsu1X" alt="海辺のビーチテニスコート" class="w-full aspect-[16/9] object-cover">
+                </div>
+                <div class="grid grid-cols-1 gap-1.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-sage-pill text-white font-body text-pill">ビーチテニス</span>
+                    <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">施設</span>
+                  </div>
+                  <h2 data-design-text-token="sub-title" class="font-headline text-sub-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                    藤沢・鵠沼海岸の常設ビーチテニスコート、週末の初心者体験枠を増設
+                  </h2>
+                  <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">湘南経済新聞 ／ 2026.09.12</p>
+                </div>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 最新ニュース一覧（LATEST NEWS ＋ 3カラムグリッド ＋ 画像なしフォールバックあり） -->
+      <section id="latest-news" aria-labelledby="heading-latest-news" class="py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+          <div class="border-b border-ink/15 pb-4">
+            <div class="grid grid-cols-1 gap-1">
+              <span data-design-text-token="eyebrow" class="font-body text-eyebrow uppercase text-muted-ink">LATEST NEWS</span>
+              <h2 id="heading-latest-news" data-design-text-token="section-title" class="font-headline text-section-title text-ink">
+                最新ニュース一覧
+              </h2>
+            </div>
+          </div>
+
+          <!-- 3列×2行 エディトリアルグリッド（枠線なし） -->
+          <div id="latest-news-grid" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+            <!-- 1: 画像あり -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="pickleball">
+              <a href="https://www.fashionsnap.com/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill rounded-sm">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrDUQSz5mU8IAg3KMI9OEmZRc3-9vb8tD2PJRXy-SDXALbTkLjnyxYKDSfcu4SqVhR7bHVW2jhcWQmYYTY0N9Kom2BfsSwtXt8_0qVnchkStFdsA7kh1oEmpGsbbFyVV2ffD2hG7ALbktUEJEq2dMNxQwzvrecU6V5LjeOFwehzLAh3vhBRr_IP-AgvKP93Zhx0S1sxXpQcpvic-pVOg16IIhnfNZOqBP3A2iNeTOQPBh221tsItYV33HwtDbnXvIg" alt="ピックルボールパドルとボール" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ギア</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  ミズノがピックルボール市場に参入 国内販売目標は年間1億円
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">FASHIONSNAP ／ 2026.07.10</p>
+              </a>
+            </article>
+
+            <!-- 2: 画像なし（OGP未取得フォールバック：#EAE2D3背景＋幾何学SVG） -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="padel">
+              <a href="https://prtimes.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-pill rounded-sm">
+                <div class="aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center">
+                  <svg width="72" height="48" viewBox="0 0 72 48" fill="none" aria-hidden="true">
+                    <rect x="4" y="4" width="64" height="40" rx="6" stroke="#5B7C8D" stroke-width="1.5"></rect>
+                    <line x1="36" y1="4" x2="36" y2="44" stroke="#5B7C8D" stroke-width="1.25" stroke-dasharray="3 3"></line>
+                    <circle cx="22" cy="24" r="7" fill="#5B7C8D" fill-opacity="0.25" stroke="#5B7C8D" stroke-width="1.5"></circle>
+                    <circle cx="50" cy="18" r="4" fill="#5B7C8D"></circle>
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ニュース</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  日本パデル協会、JPL、JPCLが三者連携を開始
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">PR TIMES ／ 2026.05.27</p>
+              </a>
+            </article>
+
+            <!-- 3: 画像あり -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="padel">
+              <a href="https://tennisclassic.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-pill rounded-sm">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrAag8b612_Tae7v52VoI1V5DStXnI5bazHqZUEtYXyXoKIGGGe5EIOoMRhUIvpm1QPEaVrgpg_QNTI_KCshmVIqfGNz8zguMhtwlYaAufg7JG41cZ4rs_zzf342dCy12mIxjyfrmSWB4TbmqcBn7vyXeQ8gYxPX_wsFzEGTrRacq7wozOujRQ4ufG-1gAfeZp4I25LePAk2jTZ2eJr4zBHBtc3LkeMUsrTb0f5_nuSybTeciXmOv5Dg6zsOJjQFwg" alt="パデルラケットと石造りのベンチ" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ギア</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  バボラ、日本人プレーヤーの体格に合わせた軽量パデルラケット新作を発表
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">Tennis Classic ／ 2026.06.24</p>
+              </a>
+            </article>
+
+            <!-- 4: 画像なし（OGP未取得フォールバック：#EAE2D3背景＋幾何学SVG） -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="other">
+              <a href="https://squash.or.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mustard-pill rounded-sm">
+                <div class="aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center">
+                  <svg width="72" height="48" viewBox="0 0 72 48" fill="none" aria-hidden="true">
+                    <path d="M12 38L34 14L58 34" stroke="#B88D46" stroke-width="1.5" stroke-dasharray="3 3"></path>
+                    <rect x="26" y="10" width="14" height="20" rx="7" fill="#B88D46" fill-opacity="0.25" stroke="#B88D46" stroke-width="1.5"></rect>
+                    <circle cx="54" cy="24" r="4.5" fill="#B88D46"></circle>
+                  </svg>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-mustard-pill text-white font-body text-pill">スカッシュ</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ニュース</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  都心フィットネスクラブで大人向けスカッシュ・ミニゲーム体験会が拡大
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">日本スカッシュ協会 ／ 2026.05.14</p>
+              </a>
+            </article>
+
+            <!-- 5: 画像あり -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="pickleball">
+              <a href="https://prtimes.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill rounded-sm">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrCL6_PhpJUZjGnDMrvpNmUuSHXVE6-GF2_elaCmMoE6t3ugwlLFqALVmRijaA2qsfnXettRdNJlUdjztv3nWwAlxrzwUV-2H-hVHmjymOe9c3S0RzsRfsNrMgOV5FQY62RBM67a32Ya_KHC_6UE1eKQfJCs0C28yr4PIALl8oBJR-w-maOk_cyJjKIQ3Dytki1sh6JA7zfNFBH4Uluefv4smDuSnA2mULTd-0by3A91gNCfIK9B9Xc" alt="ピックルボール用コートシューズ" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ギア</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  アシックス、屋内・屋外コート両対応のピックルボール用シューズを国内発売
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">PR TIMES ／ 2026.08.19</p>
+              </a>
+            </article>
+
+            <!-- 6: 画像あり -->
+            <article class="news-card grid grid-cols-1 gap-3 content-start" data-sport="padel">
+              <a href="https://www.adidas.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-pill rounded-sm">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrA3mz3T4KRvVoeblLb4QxjJwWaPZQt1MTj1GzUnrucNL7fCdDAmUGbiJgsWNhi4nO0Ra3_jCah4wMsigGse5v8Mw0tp7gwn8hU0W7DS5UHw8uTBM2FW-34KD4xDPnLwKgqA7RTBUa_2EC1PQoLnkngV92knUzkjKCHgoTvfHXc0WwfluQGtDz4FYAViwbUx2HGFolDP2gkJPMn7XFlWcq8QyHqE_f1XEWpPETarFCY06Gd4b06BCFK0-nZHxqGCseQ" alt="環境配慮素材を使ったパデルラケット" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <div class="flex items-center gap-2">
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">ギア</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  アディダス、環境配慮素材を採用したエントリー向けパデルラケット2026年モデル
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">Sporting Goods ／ 2026.08.03</p>
+              </a>
+            </article>
+          </div>
+
+          <div class="flex justify-center pt-2">
+            <button id="load-more-bbc-btn" type="button" class="inline-flex items-center justify-center px-7 py-2.5 rounded-full border border-ink/30 text-ink font-body text-ui-label hover:border-terracotta-pill hover:text-terracotta-pill transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill">
+              <span data-design-text-token="ui-label">ニュースをもっと見る</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 大会・イベント（背景色 #EAE2D3 でセクション区分・1行リスト形式） -->
+      <section id="events" aria-labelledby="heading-events" class="bg-sand-soft py-16 lg:py-20 border-y border-ink/10">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-8">
+          <div class="grid grid-cols-1 gap-1">
+            <span data-design-text-token="eyebrow" class="font-body text-eyebrow uppercase text-muted-ink">TOURNAMENTS &amp; EVENTS</span>
+            <h2 id="heading-events" data-design-text-token="section-title" class="font-headline text-section-title text-ink">
+              大会・イベント
+            </h2>
+          </div>
+
+          <div class="border-t border-ink/15">
+            <article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">2026.09.25</span>
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                <a href="https://www.metro.tokyo.lg.jp/" target="_blank" rel="noopener noreferrer" data-design-text-token="card-title" class="font-headline text-card-title text-ink hover:text-terracotta-pill transition-colors">
+                  ピックルボール チャレンジデイズin都庁
+                </a>
+              </div>
+              <span data-design-text-token="pill" class="font-body text-pill text-muted-ink shrink-0">東京都 ↗</span>
+            </article>
+
+            <article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">2026.10.18</span>
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                <a href="https://www.japanpadel.com/" target="_blank" rel="noopener noreferrer" data-design-text-token="card-title" class="font-headline text-card-title text-ink hover:text-terracotta-pill transition-colors">
+                  全日本パデル選手権 2026 秋のオープンエントリー受付開始
+                </a>
+              </div>
+              <span data-design-text-token="pill" class="font-body text-pill text-muted-ink shrink-0">日本パデル協会 ↗</span>
+            </article>
+
+            <article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">2026.10.11</span>
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded-full bg-sage-pill text-white font-body text-pill">ビーチテニス</span>
+                <a href="https://beachtennis.or.jp/" target="_blank" rel="noopener noreferrer" data-design-text-token="card-title" class="font-headline text-card-title text-ink hover:text-terracotta-pill transition-colors">
+                  湘南オータム・ビーチテニス交流大会 初心者ミックス枠を新設
+                </a>
+              </div>
+              <span data-design-text-token="pill" class="font-body text-pill text-muted-ink shrink-0">日本ビーチテニス連盟 ↗</span>
+            </article>
+
+            <article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">2026.10.04</span>
+                <span data-design-text-token="pill" class="px-2.5 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                <a href="https://prtimes.jp/" target="_blank" rel="noopener noreferrer" data-design-text-token="card-title" class="font-headline text-card-title text-ink hover:text-terracotta-pill transition-colors">
+                  有明テニスの森 週末初心者体験フェス「はじめてのピックルボール」
+                </a>
+              </div>
+              <span data-design-text-token="pill" class="font-body text-pill text-muted-ink shrink-0">PR TIMES ↗</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. はじめてガイド（背景色 #F4EEE4・4カラムカード） -->
+      <section id="guide" aria-labelledby="heading-guide" class="py-16 lg:py-20">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+          <div class="grid grid-cols-1 gap-1">
+            <span data-design-text-token="eyebrow" class="font-body text-eyebrow uppercase text-muted-ink">BEGINNER&#39;S GUIDE</span>
+            <h2 id="heading-guide" data-design-text-token="section-title" class="font-headline text-section-title text-ink">
+              はじめてガイド
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <a href="#guide-1" class="group h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-linen border border-ink/10 hover:border-terracotta-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="11" y="5" width="14" height="18" rx="7" fill="#C4673F"></rect>
+                    <rect x="16.5" y="23" width="3" height="8" rx="1.5" fill="#2B2622"></rect>
+                  </svg>
+                  <span data-design-text-token="eyebrow" class="font-body text-eyebrow text-muted-ink tabular-nums">01</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors">ピックルボールとは</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">基本ルールと、初日からラリーが続きやすい魅力を解説。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-terracotta-pill">ガイドを読む →</span>
+            </a>
+
+            <a href="#guide-2" class="group h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-linen border border-ink/10 hover:border-blue-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="5" y="7" width="26" height="22" rx="4" stroke="#5B7C8D" stroke-width="1.75"></rect>
+                    <line x1="18" y1="7" x2="18" y2="29" stroke="#5B7C8D" stroke-width="1.25" stroke-dasharray="2 2"></line>
+                    <circle cx="24" cy="16" r="3" fill="#5B7C8D"></circle>
+                  </svg>
+                  <span data-design-text-token="eyebrow" class="font-body text-eyebrow text-muted-ink tabular-nums">02</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-blue-pill transition-colors">パデルとは</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">ガラス壁を使う楽しさと、スペイン発祥の社交的な魅力。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-blue-pill">ガイドを読む →</span>
+            </a>
+
+            <a href="#guide-3" class="group h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-linen border border-ink/10 hover:border-sage-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <circle cx="18" cy="15" r="6" stroke="#6B826E" stroke-width="1.75"></circle>
+                    <path d="M10 28C12 24 15 22 18 22C21 22 24 24 26 28" stroke="#6B826E" stroke-width="1.75" stroke-linecap="round"></path>
+                  </svg>
+                  <span data-design-text-token="eyebrow" class="font-body text-eyebrow text-muted-ink tabular-nums">03</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-sage-pill transition-colors">始め方・コート探し</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">レンタル付きの体験会や、都内で通いやすい施設の見つけ方。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-sage-pill">ガイドを読む →</span>
+            </a>
+
+            <a href="#guide-4" class="group h-full flex flex-col justify-between gap-5 p-6 rounded-xl bg-linen border border-ink/10 hover:border-mustard-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect x="7" y="9" width="10" height="18" rx="5" fill="#B88D46"></rect>
+                    <circle cx="25" cy="22" r="4.5" fill="#C4673F"></circle>
+                  </svg>
+                  <span data-design-text-token="eyebrow" class="font-body text-eyebrow text-muted-ink tabular-nums">04</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-mustard-pill transition-colors">最初の用具の選び方</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">パドルやラケットの重さの目安と、シューズ選びの基準。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-mustard-pill">ガイドを読む →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ギア・新製品情報（ニュース3件 ＋ PRガイド3枚） -->
+      <section id="gear" aria-labelledby="heading-gear" class="py-16 lg:py-20 border-t border-ink/15">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
+          <div class="grid grid-cols-1 gap-1">
+            <span data-design-text-token="eyebrow" class="font-body text-eyebrow uppercase text-muted-ink">GEAR &amp; EQUIPMENT</span>
+            <h2 id="heading-gear" data-design-text-token="section-title" class="font-headline text-section-title text-ink">
+              ギア・新製品情報
+            </h2>
+          </div>
+
+          <!-- 上段：画像付き新製品ニュース横並び3カラム -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article class="grid grid-cols-1 gap-3 content-start">
+              <a href="https://www.fashionsnap.com/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrDUQSz5mU8IAg3KMI9OEmZRc3-9vb8tD2PJRXy-SDXALbTkLjnyxYKDSfcu4SqVhR7bHVW2jhcWQmYYTY0N9Kom2BfsSwtXt8_0qVnchkStFdsA7kh1oEmpGsbbFyVV2ffD2hG7ALbktUEJEq2dMNxQwzvrecU6V5LjeOFwehzLAh3vhBRr_IP-AgvKP93Zhx0S1sxXpQcpvic-pVOg16IIhnfNZOqBP3A2iNeTOQPBh221tsItYV33HwtDbnXvIg" alt="ミズノのピックルボールパドル" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <span data-design-text-token="pill" class="w-fit px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  ミズノがピックルボール市場に参入 国内販売目標は年間1億円
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">FASHIONSNAP ／ 2026.07.10</p>
+              </a>
+            </article>
+
+            <article class="grid grid-cols-1 gap-3 content-start">
+              <a href="https://prtimes.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrCL6_PhpJUZjGnDMrvpNmUuSHXVE6-GF2_elaCmMoE6t3ugwlLFqALVmRijaA2qsfnXettRdNJlUdjztv3nWwAlxrzwUV-2H-hVHmjymOe9c3S0RzsRfsNrMgOV5FQY62RBM67a32Ya_KHC_6UE1eKQfJCs0C28yr4PIALl8oBJR-w-maOk_cyJjKIQ3Dytki1sh6JA7zfNFBH4Uluefv4smDuSnA2mULTd-0by3A91gNCfIK9B9Xc" alt="アシックスのコートシューズ" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <span data-design-text-token="pill" class="w-fit px-2 py-0.5 rounded-full bg-terracotta-pill text-white font-body text-pill">ピックルボール</span>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  アシックス、屋内・屋外コート両対応のピックルボール用シューズを国内発売
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">PR TIMES ／ 2026.08.19</p>
+              </a>
+            </article>
+
+            <article class="grid grid-cols-1 gap-3 content-start">
+              <a href="https://www.adidas.jp/" target="_blank" rel="noopener noreferrer" class="group grid grid-cols-1 gap-3">
+                <div class="overflow-hidden rounded-sm bg-sand-soft">
+                  <img loading="lazy" onerror="this.parentElement.innerHTML=&#39;&lt;div class=\&#39;aspect-[16/9] rounded-sm bg-sand-soft flex items-center justify-center\&#39;&gt;&lt;svg width=\&#39;48\&#39; height=\&#39;32\&#39; viewBox=\&#39;0 0 72 48\&#39; fill=\&#39;none\&#39; aria-hidden=\&#39;true\&#39;&gt;&lt;rect x=\&#39;4\&#39; y=\&#39;4\&#39; width=\&#39;64\&#39; height=\&#39;40\&#39; rx=\&#39;6\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;line x1=\&#39;36\&#39; y1=\&#39;4\&#39; x2=\&#39;36\&#39; y2=\&#39;44\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.25\&#39; stroke-dasharray=\&#39;3 3\&#39;/&gt;&lt;circle cx=\&#39;22\&#39; cy=\&#39;24\&#39; r=\&#39;7\&#39; fill=\&#39;#C4673F\&#39; fill-opacity=\&#39;0.25\&#39; stroke=\&#39;#C4673F\&#39; stroke-width=\&#39;1.5\&#39;/&gt;&lt;/svg&gt;&lt;/div&gt;&#39;" src="https://lh3.googleusercontent.com/aida/ALJJyrA3mz3T4KRvVoeblLb4QxjJwWaPZQt1MTj1GzUnrucNL7fCdDAmUGbiJgsWNhi4nO0Ra3_jCah4wMsigGse5v8Mw0tp7gwn8hU0W7DS5UHw8uTBM2FW-34KD4xDPnLwKgqA7RTBUa_2EC1PQoLnkngV92knUzkjKCHgoTvfHXc0WwfluQGtDz4FYAViwbUx2HGFolDP2gkJPMn7XFlWcq8QyHqE_f1XEWpPETarFCY06Gd4b06BCFK0-nZHxqGCseQ" alt="アディダスのパデルラケット" class="w-full aspect-[16/9] object-cover group-hover:scale-[1.02] transition-transform duration-300">
+                </div>
+                <span data-design-text-token="pill" class="w-fit px-2 py-0.5 rounded-full bg-blue-pill text-white font-body text-pill">パデル</span>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors text-balance">
+                  アディダス、環境配慮素材を採用したエントリー向けパデルラケット2026年モデル
+                </h3>
+                <p data-design-text-token="pill" class="font-body text-pill text-muted-ink tabular-nums">Sporting Goods ／ 2026.08.03</p>
+              </a>
+            </article>
+          </div>
+
+          <!-- 下段：おすすめギアガイド記事カード3枚（PR表示） -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <a href="#pr-shoes" class="group h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-linen border border-ink/10 hover:border-terracotta-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="pill" class="font-body text-pill text-muted-ink">競技横断ガイド</span>
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded bg-sand-soft text-muted-ink font-body text-pill">PR</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors">コート別シューズ選び</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">人工芝のパデルとハードコートのピックルボール、それぞれに合う足元の基準。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-terracotta-pill">ガイドを見る →</span>
+            </a>
+
+            <a href="#pr-paddle" class="group h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-linen border border-ink/10 hover:border-terracotta-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="pill" class="font-body text-pill text-terracotta-pill">ピックルボール</span>
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded bg-sand-soft text-muted-ink font-body text-pill">PR</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-terracotta-pill transition-colors">入門パドル比較特集</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">手首にやさしい215g前後の軽量モデルと、最初の1本に選びやすい定番を紹介。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-terracotta-pill">ガイドを見る →</span>
+            </a>
+
+            <a href="#pr-racket" class="group h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-linen border border-ink/10 hover:border-blue-pill transition-colors">
+              <div class="grid grid-cols-1 gap-3">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="pill" class="font-body text-pill text-blue-pill">パデル</span>
+                  <span data-design-text-token="pill" class="px-2 py-0.5 rounded bg-sand-soft text-muted-ink font-body text-pill">PR</span>
+                </div>
+                <h3 data-design-text-token="card-title" class="font-headline text-card-title text-ink group-hover:text-blue-pill transition-colors">丸型ラケットの選び方</h3>
+                <p data-design-text-token="body-base" class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">スイートスポットが広く、初めてのダブルスでも扱いやすい入門ラケット特集。</p>
+              </div>
+              <span data-design-text-token="ui-label" class="font-body text-ui-label text-blue-pill">ガイドを見る →</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. フッター（深い墨色 #2B2622） -->
+    <footer class="bg-ink text-sand">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+        <div class="md:col-span-6 grid grid-cols-1 gap-4">
+          <span data-design-text-token="card-title" class="font-headline text-card-title text-sand tracking-wider">COURT &amp; PLAY</span>
+          <p data-design-text-token="body-base" class="font-body text-body-base text-sand-deep leading-relaxed max-w-prose text-pretty">
+            ピックルボールやパデルを中心に、ラケットスポーツ・ニュースポーツの最新情報を自動収集して届ける独立系ライフスタイルメディアです。
+          </p>
+        </div>
+
+        <div class="md:col-span-3 grid grid-cols-1 gap-3 content-start">
+          <span data-design-text-token="eyebrow" class="font-body text-eyebrow uppercase text-sand-deep">SPORTS</span>
+          <nav aria-label="競技一覧" class="grid grid-cols-2 gap-2">
+            <a href="#latest-news" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">ピックルボール</a>
+            <a href="#latest-news" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">パデル</a>
+            <a href="#latest-news" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">ビーチテニス</a>
+            <a href="#latest-news" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">スカッシュ</a>
+          </nav>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
+          <nav aria-label="フッターメニュー" class="flex flex-wrap md:justify-end gap-x-6 gap-y-2">
+            <a href="#contact" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">お問い合わせ</a>
+            <a href="#takedown" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">掲載停止のご依頼</a>
+            <a href="#privacy" data-design-text-token="ui-label" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">プライバシーポリシー</a>
+          </nav>
+          <p data-design-text-token="pill" class="font-body text-pill text-sand-deep tabular-nums">© 2026 COURT &amp; PLAY</p>
+        </div>
+
+        <div class="md:col-span-12 pt-6 border-t border-sand/15 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <p data-design-text-token="pill" class="font-body text-pill text-sand-deep">※掲載記事の見出し・画像の著作権は各媒体に帰属します</p>
+          <p data-design-text-token="pill" class="font-body text-pill text-sand-deep sm:text-right">※一部にアフィリエイト広告（PR）を含みます</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      if (menuBtn && mobileNav) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileNav.classList.contains('hidden');
+          mobileNav.classList.toggle('hidden', !isHidden);
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      // Filter logic shared by subnav and section tabs
+      const newsTabs = document.querySelectorAll('.news-tab');
+      const subnavBtns = document.querySelectorAll('.subnav-btn');
+      const cards = document.querySelectorAll('.news-card');
+
+      function applyFilter(filter) {
+        cards.forEach(function (card) {
+          const sport = card.getAttribute('data-sport');
+          const show = filter === 'all' || sport === filter;
+          card.classList.toggle('hidden', !show);
+        });
+
+        newsTabs.forEach(function (t) {
+          const active = t.getAttribute('data-filter') === filter;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('bg-ink', active);
+          t.classList.toggle('text-sand', active);
+          t.classList.toggle('border', !active);
+          t.classList.toggle('border-ink/20', !active);
+          t.classList.toggle('text-ink', !active);
+        });
+      }
+
+      newsTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          applyFilter(tab.getAttribute('data-filter') || 'all');
+        });
+      });
+
+      subnavBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          subnavBtns.forEach(function (b) {
+            b.classList.remove('border-terracotta-pill', 'font-bold', 'text-ink');
+            b.classList.add('border-transparent', 'text-muted-ink');
+          });
+          btn.classList.add('border-terracotta-pill', 'font-bold', 'text-ink');
+          btn.classList.remove('border-transparent', 'text-muted-ink');
+          applyFilter(btn.getAttribute('data-subnav') || 'all');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  /** ページタイトル（サイト名は自動で後ろに付く） */
+  title?: string;
+  /** ページの説明（meta description / og:description） */
+  description?: string;
+  /** OGP画像。サイト内の画像パス（例: /og/default.png）または絶対URL */
+  image?: string;
+  /** canonical URL。省略時は現在のページのURL */
+  canonical?: string;
+  /** og:type */
+  type?: 'website' | 'article';
+  /** 検索エンジンに載せないページなら true */
+  noindex?: boolean;
+}
+
+const SITE_NAME = 'COURT & PLAY';
+const DEFAULT_DESCRIPTION =
+  'ピックルボール、パデル、ビーチテニス、スカッシュのニュース・大会情報・新製品情報をまとめて届ける、大人のための新しいスポーツメディア。';
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image,
+  canonical,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const imageURL = image
+  ? new URL(/^https?:\/\//.test(image) ? image : `${base}${image}`, Astro.site).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL.href} />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+
+    <!-- OGP -->
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+    {imageURL && <meta property="og:image" content={imageURL} />}
+    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <slot name="head" />
+  </head>
+  <body class="bg-sand text-ink font-body antialiased selection:bg-terracotta-pill selection:text-white">
+    <slot />
+  </body>
+</html>
