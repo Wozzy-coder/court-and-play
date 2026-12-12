@@ -3,7 +3,7 @@
 import ArticleImage from './ArticleImage.astro';
 import SportPill from './SportPill.astro';
 import { CATEGORY_LABELS, formatDate, type Item } from '../lib/items';
-import { getSport } from '../config/sports';
+import { getSport, sportStyle } from '../config/sports';
 
 interface Props {
   item: Item;
@@ -20,8 +20,9 @@ const { item, showCategory = true } = Astro.props;
     rel="noopener noreferrer"
     class:list={[
       'group grid grid-cols-1 gap-3 focus-visible:outline focus-visible:outline-2 rounded-sm',
-      getSport(item.sport).classes.focusOutline,
+      'focus-visible:outline-(--sport)',
     ]}
+    style={sportStyle(getSport(item.sport))}
   >
     <ArticleImage src={item.image} alt={item.title} sport={item.sport} iconWidth={72} />
     {showCategory ? (

@@ -51,7 +51,7 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
         {latest.map((item) => <NewsCard item={item} />)}
       </div>
     ) : (
-      <EmptyNote text="ここに表示するニュースは、上のヘッドラインですべてです。" />
+      <EmptyNote text="ほかのニュースは、上の各枠と「ニュースをもっと見る」からご覧いただけます。" />
     )}
     <MoreLink href={newsUrl} label="ニュースをもっと見る" />
   </div>

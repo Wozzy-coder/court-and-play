@@ -1,0 +1,195 @@
+{
+  "_note": "収集元のRSS/Atom/RSS 1.0。enabled=true のものだけ収集する。追加したら python scripts/check_feeds.py で読めるか確認し、各媒体の利用規約（転載・再配信の禁止など）も確認してから true にすること。",
+  "_fields": {
+    "name": "管理用の名前（ログに出る）",
+    "source": "サイトに表示する媒体名。省略時は name。Googleニュースは記事ごとの媒体名を使う",
+    "sport_hint": "この競技専門のフィードなら競技キー。見出しに競技名が無くてもその競技として扱う。総合フィードは null（見出しに競技名がある記事だけ拾う）",
+    "overseas": "海外の媒体なら true（ほかの分類に当てはまらない記事を「海外」にする）",
+    "category": "この収集元の記事の分類を固定する（news / event / gear / facility / overseas）。省略時は見出しのキーワードで判定",
+    "fetch_ogp": "記事ページから og:image を取るか。転送ページになる Googleニュースは false",
+    "enabled": "true で収集する",
+    "note": "運営メモ（収集には使わない）。例: 許可待ち"
+  },
+  "feeds": [
+    {
+      "name": "Googleニュース（ピックルボール）",
+      "url": "https://news.google.com/rss/search?q=%E3%83%94%E3%83%83%E3%82%AF%E3%83%AB%E3%83%9C%E3%83%BC%E3%83%AB&hl=ja&gl=JP&ceid=JP:ja",
+      "sport_hint": "pickleball",
+      "fetch_ogp": false,
+      "enabled": false
+    },
+    {
+      "name": "Googleニュース（パデル）",
+      "url": "https://news.google.com/rss/search?q=%E3%83%91%E3%83%87%E3%83%AB+%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84&hl=ja&gl=JP&ceid=JP:ja",
+      "sport_hint": "padel",
+      "fetch_ogp": false,
+      "enabled": false
+    },
+    {
+      "name": "PR TIMES（新着）",
+      "source": "PR TIMES",
+      "url": "https://prtimes.jp/index.rdf",
+      "sport_hint": null,
+      "enabled": true
+    },
+    {
+      "name": "FIP（国際パデル連盟）",
+      "source": "FIP",
+      "url": "https://www.padelfip.com/feed/",
+      "sport_hint": "padel",
+      "overseas": true,
+      "enabled": false
+    },
+    {
+      "name": "The Dink",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/feed/",
+      "sport_hint": "pickleball",
+      "overseas": true,
+      "category": "overseas",
+      "enabled": true
+    },
+    {
+      "name": "日本パデル協会",
+      "source": "日本パデル協会",
+      "url": "https://www.japanpadel.com/feed/",
+      "sport_hint": "padel",
+      "enabled": true
+    },
+    {
+      "name": "日本スカッシュ協会",
+      "source": "日本スカッシュ協会",
+      "url": "https://squash.or.jp/news/feed/",
+      "sport_hint": "squash",
+      "enabled": true
+    },
+    {
+      "name": "PR TIMES（日本パデル協会）",
+      "source": "PR TIMES",
+      "url": "https://prtimes.jp/companyrdf.php?company_id=23667",
+      "sport_hint": "padel",
+      "enabled": true
+    },
+    {
+      "name": "PR TIMES（ピックルボール日本連盟）",
+      "source": "PR TIMES",
+      "url": "https://prtimes.jp/companyrdf.php?company_id=144389",
+      "sport_hint": "pickleball",
+      "enabled": true
+    },
+    {
+      "name": "Pickleball Japan（ピックルボール日本連盟）",
+      "source": "Pickleball Japan",
+      "url": "https://japanpickleball.org/feed/",
+      "sport_hint": "pickleball",
+      "enabled": false,
+      "note": "許可待ち"
+    },
+    {
+      "name": "日本ピックルボール振興協会",
+      "source": "日本ピックルボール振興協会",
+      "url": "https://jppa-japan.jp/feed.xml",
+      "sport_hint": "pickleball",
+      "enabled": false,
+      "note": "許可待ち"
+    },
+    {
+      "name": "ピックルボール・ラボ（国内ニュース）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/japan-pickleball.atom",
+      "sport_hint": "pickleball",
+      "enabled": false,
+      "note": "許可待ち"
+    },
+    {
+      "name": "ピックルボール・ラボ（海外ニュース）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/world-pickleball.atom",
+      "sport_hint": "pickleball",
+      "enabled": false,
+      "note": "許可待ち"
+    },
+    {
+      "name": "ピックルボール・ラボ（ギアレビュー）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/gear-review.atom",
+      "sport_hint": "pickleball",
+      "enabled": false,
+      "note": "許可待ち"
+    }
+  ],
+  "exclude": [
+    "ペダル",
+    "パドルボード",
+    "SUP",
+    "カヌー",
+    "カヤック",
+    "パドリング",
+    "ピックルス",
+    "バターナッツ"
+  ],
+  "categories": {
+    "_note": "上から順に判定し、最初に当てはまった分類にする。どれにも当てはまらなければ news（海外フィードは overseas）",
+    "event": [
+      "大会",
+      "トーナメント",
+      "選手権",
+      "イベント",
+      "体験会",
+      "交流会",
+      "ツアー",
+      "リーグ",
+      "tournament",
+      "championship",
+      "open",
+      "tour",
+      "league",
+      "event"
+    ],
+    "gear": [
+      "パドル",
+      "ラケット",
+      "シューズ",
+      "ウェア",
+      "新製品",
+      "新商品",
+      "発売",
+      "新作",
+      "モデル",
+      "paddle",
+      "racket",
+      "shoe",
+      "gear",
+      "launch",
+      "release"
+    ],
+    "facility": [
+      "施設",
+      "開業",
+      "オープン",
+      "新設",
+      "増設",
+      "専用コート",
+      "コート数",
+      "facility",
+      "new courts",
+      "opens"
+    ],
+    "overseas": [
+      "海外",
+      "米国",
+      "アメリカ",
+      "スペイン",
+      "欧州",
+      "世界"
+    ]
+  },
+  "max_items": 1000,
+  "_max_age_days": "公開からこの日数を過ぎた記事は取り込まず、保存済みの記事からも外す。0 で制限なし",
+  "max_age_days": 365,
+  "ogp": {
+    "_note": "1回の実行で og:image を取りに行く最大件数と、同じサイトへのアクセス間隔（秒）",
+    "max_per_run": 80,
+    "interval_seconds": 1.5
+  }
+}

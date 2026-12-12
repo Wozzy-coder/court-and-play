@@ -1,0 +1,33 @@
+{
+  "_note": "競技の定義。サイト（src/config/sports.ts）と収集スクリプト（scripts/collector.py）の両方がこのファイルを読む。競技を増やすときは sports に1件追加するだけでよい。key は URL（/sport/<key>/）と記事データの sport 欄に使う。keywords のどれかが見出しに含まれると、その競技の記事と判定する（英字は大文字・小文字を区別せず、単語単位で照合）。",
+  "sports": [
+    {
+      "key": "pickleball",
+      "label": "ピックルボール",
+      "color": "#C4673F",
+      "pillColor": "#994621",
+      "keywords": ["ピックルボール", "ピックル", "pickleball"]
+    },
+    {
+      "key": "padel",
+      "label": "パデル",
+      "color": "#5B7C8D",
+      "pillColor": "#426373",
+      "keywords": ["パデル", "padel"]
+    },
+    {
+      "key": "beach-tennis",
+      "label": "ビーチテニス",
+      "color": "#6B826E",
+      "pillColor": "#4B624E",
+      "keywords": ["ビーチテニス", "beach tennis", "beachtennis"]
+    },
+    {
+      "key": "squash",
+      "label": "スカッシュ",
+      "color": "#B88D46",
+      "pillColor": "#7A5B22",
+      "keywords": ["スカッシュ", "squash"]
+    }
+  ]
+}
