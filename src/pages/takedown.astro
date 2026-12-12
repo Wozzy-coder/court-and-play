@@ -37,7 +37,7 @@ const formUrl = SITE.takedownFormUrl || SITE.contactFormUrl;
   <h2>対応の流れ</h2>
   <ol>
     <li>ご依頼の内容を確認します。</li>
-    <li>当サイトの設定を変更します。変更は、次回の自動更新（1日2回、日本時間 {SITE.updateTimes.join('・')}ごろ）でサイトに反映されます。</li>
+    <li>当サイトの設定を変更します。変更は、次回の自動更新（{SITE.updateSchedule}）でサイトに反映されます。</li>
     <li>対応が済んだら、ご連絡先にお知らせします。</li>
   </ol>
   <p class="note">※当サイトは記事の本文・要約を掲載せず、画像も当サイトのサーバーには保存していません。掲載方針の詳細は<a href={paths.about()}>このサイトについて</a>をご覧ください。</p>

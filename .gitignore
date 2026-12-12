@@ -36,3 +36,6 @@ desktop.ini
 __pycache__/
 *.pyc
 .venv/
+
+# collector の作業用（取りこぼし検知の状態など）
+.cache/

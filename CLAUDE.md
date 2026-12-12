@@ -8,7 +8,8 @@
 ## 技術
 - Astro（静的サイト生成）+ Tailwind CSS
 - ニュース収集は Python（scripts/collector.py）。結果は data/items.json に保存し、Astro がビルド時に読み込む
-- 公開先は GitHub Pages。GitHub Actions で1日2回（日本時間7時・18時）収集→ビルド→公開
+- 公開先は GitHub Pages（当面 https://wozzy-coder.github.io/court-and-play/ 。のちに wozzy.jp のサブドメインへ移す予定）
+- GitHub Actions（.github/workflows/update.yml）で毎時5分ごろに収集し、記事が増えたときだけビルド→公開する。日本時間7時・18時は記事が増えていなくてもビルド→公開する（主役記事の「直近7日」を更新するため）
 
 ## デザイン
 - reference/design.html が確定デザイン。色・書体・余白・レイアウトはこれに合わせる

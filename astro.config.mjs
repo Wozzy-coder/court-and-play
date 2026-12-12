@@ -6,10 +6,11 @@ import sitemap from '@astrojs/sitemap';
 // ---------------------------------------------------------------
 // サイトURLはここで1か所だけ設定する。
 // 公開先が決まったら SITE と BASE を書き換える。
-//   GitHub Pages の場合: SITE = 'https://ユーザー名.github.io', BASE = '/court-and-play'
-//   独自ドメインの場合:   SITE = 'https://courtandplay.jp',   BASE = '/'
+//   GitHub Pages の場合: SITE = 'https://wozzy-coder.github.io', BASE = '/court-and-play'
+//   独自ドメインの場合:   SITE = 'https://（サブドメイン）.wozzy.jp', BASE = '/'
+// scripts/collector.py もこの2行を読んで、収集ボットの連絡先URLを作る（書式を変えないこと）。
 // ---------------------------------------------------------------
-const SITE = 'https://username.github.io';
+const SITE = 'https://wozzy-coder.github.io';
 const BASE = '/court-and-play';
 
 // 本文が準備中（noindex）のページはサイトマップに載せない。本文を公開したら、ここから外す。

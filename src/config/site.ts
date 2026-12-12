@@ -11,8 +11,8 @@ export const SITE = {
   /** 掲載停止のご依頼用フォームのURL。空なら contactFormUrl を使う */
   takedownFormUrl: '',
 
-  /** 自動更新の時刻（日本時間）。表示用 */
-  updateTimes: ['7:00', '18:00'],
+  /** 自動更新の頻度の説明（about・掲載停止のページに表示）。.github/workflows/update.yml と合わせる */
+  updateSchedule: '1時間ごと',
   /** 1ページあたりのニュース件数 */
   pageSize: 30,
 };

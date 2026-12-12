@@ -16,6 +16,9 @@ Python の標準ライブラリだけで動く。
   python scripts/collector.py --no-ogp     # og:image を取りに行かない（動作確認用）
   python scripts/collector.py --dry-run    # 保存せずに結果だけ表示
   python scripts/collector.py --config 別の設定.json --output 別の保存先.json  # 試験用
+  python scripts/collector.py --state .cache/feed_state.json  # 取りこぼし検知用の状態ファイル
+
+GitHub Actions 上では、警告を ::warning:: の形で出すので、実行結果の画面に注釈として表示される。
 """
 from __future__ import annotations
 
@@ -25,6 +28,7 @@ import email.utils
 import hashlib
 import html
 import json
+import os
 import pathlib
 import re
 import sys
@@ -44,6 +48,7 @@ ASTRO_CONFIG = ROOT / "astro.config.mjs"
 ITEMS_JSON = ROOT / "data" / "items.json"
 IMAGE_BLOCKLIST = SCRIPTS / "image_blocklist.txt"
 SOURCE_BLOCKLIST = SCRIPTS / "source_blocklist.txt"
+STATE_JSON = ROOT / ".cache" / "feed_state.json"  # 取りこぼし検知用（git には入れない）
 
 JST = dt.timezone(dt.timedelta(hours=9))
 BOT_NAME = "CourtAndPlayBot"
@@ -59,6 +64,19 @@ NS = {
 
 def log(msg: str) -> None:
     print(msg, flush=True)
+
+
+IN_ACTIONS = os.environ.get("GITHUB_ACTIONS") == "true"
+WARNINGS: list[str] = []
+
+
+def warn(msg: str) -> None:
+    """警告。GitHub Actions では実行結果の画面に注釈として出る。"""
+    WARNINGS.append(msg)
+    if IN_ACTIONS:
+        print(f"::warning title=collector::{msg}", flush=True)
+    else:
+        print(f"  WARNING  {msg}", flush=True)
 
 
 # ---------------------------------------------------------------------------
@@ -376,8 +394,25 @@ def drop_old(items: list[dict], cfg: dict) -> list[dict]:
     return kept
 
 
+def check_gap(name: str, entries: list[dict], state: dict) -> None:
+    """取りこぼしの検知。
+
+    前回の実行で見た最新記事の時刻より、今回フィードに入っている記事の「いちばん古い時刻」が新しければ、
+    その間の記事がフィードから押し出されて取れていない可能性がある。
+    フィードには、ときどき日付の古い記事が混ざるため、古いほうの5%は外れ値として無視する。
+    """
+    dates = sorted((e["published"] for e in entries if e["published"]), reverse=True)
+    prev = state.get(name, {}).get("newest")
+    if dates:
+        idx = max(0, -(-len(dates) * 95 // 100) - 1)  # 新しい順で95%の位置
+        oldest = dates[idx]
+        if prev and prev < oldest:
+            warn(f"{name}: 取りこぼしの可能性があります（前回の最新 {prev[:16]} より、今回の最古 {oldest[:16]} のほうが新しい）")
+        state[name] = {"newest": max(dates[0], prev or "")}
+
+
 def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
-            source_block: list[str]) -> tuple[list[dict], list[dict]]:
+            source_block: list[str], state: dict | None = None) -> tuple[list[dict], list[dict]]:
     """フィードを読んで新しい記事を加える。(全記事, 新しく加えた記事) を返す。"""
     classifier = Classifier(cfg, sports)
     by_url = {normalize_url(i["url"]): i for i in existing}
@@ -393,13 +428,15 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
             continue
         try:
             if not http.allowed(feed["url"]):
-                log(f"  ERROR  {name}: robots.txt でフィードの取得が禁止されています")
+                warn(f"{name}: robots.txt でフィードの取得が禁止されています")
                 continue
             raw, _, _ = http.get(feed["url"])
             entries = parse_feed(raw)
         except Exception as e:  # 1つのフィードが失敗しても全体は止めない
-            log(f"  ERROR  {name}: {type(e).__name__}: {e}")
+            warn(f"{name}: フィードを取得できませんでした（{type(e).__name__}: {e}）")
             continue
+        if state is not None:
+            check_gap(name, entries, state)
 
         counts = {"added": 0, "dup": 0, "old": 0, "excluded": 0, "no_sport": 0, "blocked": 0}
         for e in entries:
@@ -492,6 +529,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="data/items.json に保存しない")
     ap.add_argument("--config", type=pathlib.Path, default=FEEDS_JSON, help="収集元の設定（既定: scripts/feeds.json）")
     ap.add_argument("--output", type=pathlib.Path, default=ITEMS_JSON, help="保存先（既定: data/items.json）")
+    ap.add_argument("--state", type=pathlib.Path, default=STATE_JSON, help="取りこぼし検知用の状態ファイル（既定: .cache/feed_state.json）")
     args = ap.parse_args()
     output = args.output.resolve()
 
@@ -505,7 +543,9 @@ def main() -> int:
 
     log(f"収集を開始します（{dt.datetime.now(JST):%Y-%m-%d %H:%M} JST / User-Agent: {http.ua}）")
     log(f"保存済み {len(existing)}件")
-    items, added = collect(cfg, sports, existing, http, source_block)
+    state_path = args.state.resolve()
+    state = load_json(state_path) if state_path.exists() else {}
+    items, added = collect(cfg, sports, existing, http, source_block, state)
     items = apply_blocklists(items, source_block, image_block)
     items = drop_old(items, cfg)
     if not args.no_ogp:
@@ -517,7 +557,7 @@ def main() -> int:
         log(f"上限 {max_items}件を超えたため、古い {len(items) - max_items}件を削除します")
         items = items[:max_items]
 
-    log(f"新しく追加 {len(added)}件 / 合計 {len(items)}件")
+    log(f"新しく追加 {len(added)}件 / 合計 {len(items)}件 / 警告 {len(WARNINGS)}件")
     if args.dry_run:
         for i in added[:20]:
             log(f"  [{i['sport']}/{i['category']}] {i['date'][:10]} {i['title']}（{i['source']}）")
@@ -526,6 +566,8 @@ def main() -> int:
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(items, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     log(f"保存しました: {output}")
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return 0
 
 

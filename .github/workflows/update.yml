@@ -1,0 +1,146 @@
+# COURT & PLAY の自動更新と公開
+#
+# - 毎時5分ごろ（GitHub の混雑で遅れることがある）: ニュースを収集する。
+#   data/items.json が変わったときだけコミット＆プッシュし、同じ実行の中でビルドと公開まで行う。
+#   （GITHUB_TOKEN でのプッシュでは別のワークフローが起動しないため、公開まで1つの実行で済ませる）
+# - 日本時間 7時台・18時台の収集: 記事が増えていなくてもビルドして公開する（主役記事の「直近7日」を更新するため）
+# - 手動実行（Actions 画面の Run workflow）: 収集してから、必ずビルドして公開する
+# - main へのプッシュ: 収集はせず、ビルドして公開する
+name: update
+
+on:
+  schedule:
+    - cron: "5 * * * *" # 毎時5分（UTC。日本時間でも毎時5分）
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # 収集結果のコミット＆プッシュ
+  pages: write # GitHub Pages への公開
+  id-token: write # deploy-pages が使う
+
+# 同時に1つしか動かさない（実行中のものは止めず、次の実行を待たせる）
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: ニュースの収集
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      deploy: ${{ steps.decide.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # 取りこぼし検知用の状態（前回見た最新記事の時刻）。リポジトリには入れず、キャッシュで引き継ぐ
+      - name: 前回の状態を復元
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/feed_state.json
+          key: feed-state-${{ github.run_id }}
+          restore-keys: feed-state-
+
+      - name: 収集（collector.py）
+        run: |
+          set -o pipefail
+          python3 scripts/collector.py 2>&1 | tee collector.log
+          {
+            echo "## 収集ログ"
+            echo '```'
+            cat collector.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 状態を保存
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/feed_state.json
+          key: feed-state-${{ github.run_id }}
+
+      - name: 変更があればコミット＆プッシュ
+        id: commit
+        run: |
+          if git diff --quiet -- data/items.json; then
+            echo "記事の変更はありません"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json
+          git commit -m "data: update items ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M') JST)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: 公開するか決める
+        id: decide
+        run: |
+          hour=$(TZ=Asia/Tokyo date +%H)
+          if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+            reason="記事が変わったため"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            reason="手動実行のため"
+          elif [ "$hour" = "07" ] || [ "$hour" = "18" ]; then
+            reason="定時公開（日本時間 ${hour}時台）のため"
+          fi
+          if [ -n "$reason" ]; then
+            echo "公開します: $reason"
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "公開しません（記事の変更なし・定時公開の時間外）"
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    name: ビルド
+    needs: collect
+    # push のときは collect が skipped になるので always() で評価する
+    if: >-
+      always() &&
+      (github.event_name == 'push' ||
+       (needs.collect.result == 'success' && needs.collect.outputs.deploy == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 収集でコミットした最新の main をビルドする
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: 公開
+    needs: build
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
