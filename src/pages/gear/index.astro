@@ -1,0 +1,41 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import PrGuideCard from '../../components/PrGuideCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import EmptyNote from '../../components/EmptyNote.astro';
+import { getItems, getGear } from '../../lib/items';
+import { PR_GUIDES } from '../../config/guides';
+
+const gear = getGear(getItems());
+---
+
+<SiteLayout
+  title="ギア・新製品情報"
+  description="パドル、ラケット、シューズなどの新製品ニュースと、用具選びのガイドをまとめています。"
+  active="gear"
+>
+  <PageIntro eyebrow="GEAR & EQUIPMENT" title="ギア・新製品情報" lead="パドルやラケット、シューズなどの新製品ニュースを新しい順に掲載しています。" />
+
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      {gear.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+          {gear.map((item) => <NewsCard item={item} showCategory={false} />)}
+        </div>
+      ) : (
+        <EmptyNote />
+      )}
+    </div>
+  </section>
+
+  <section aria-labelledby="heading-gear-guides" class="py-16 lg:py-20 bg-sand-soft border-t border-ink/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+      <SectionHeading id="heading-gear-guides" eyebrow="GEAR GUIDE" title="用具選びのガイド" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {PR_GUIDES.map((g) => <PrGuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+</SiteLayout>

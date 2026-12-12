@@ -1,0 +1,17 @@
+---
+// 「〜をもっと見る」ボタン
+interface Props {
+  href: string;
+  label: string;
+}
+const { href, label } = Astro.props;
+---
+
+<div class="flex justify-center pt-2">
+  <a
+    href={href}
+    class="inline-flex items-center justify-center px-7 py-2.5 rounded-full border border-ink/30 text-ink font-body text-ui-label hover:border-terracotta-pill hover:text-terracotta-pill transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill"
+  >
+    {label}
+  </a>
+</div>

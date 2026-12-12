@@ -1,0 +1,35 @@
+---
+// 競技別のニュース一覧（新しい順・ページ送りあり）
+import type { GetStaticPaths, Page } from 'astro';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import NewsGrid from '../../../../components/NewsGrid.astro';
+import { getItems, getActiveSports, filterBySport, type Item } from '../../../../lib/items';
+import { SITE } from '../../../../config/site';
+import { paths } from '../../../../lib/paths';
+import type { Sport } from '../../../../config/sports';
+
+export const getStaticPaths = (({ paginate }) => {
+  const items = getItems();
+  return getActiveSports().flatMap((sport) =>
+    paginate(filterBySport(items, sport.key), {
+      pageSize: SITE.pageSize,
+      params: { sport: sport.key },
+      props: { sport },
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, sport } = Astro.props as { page: Page<Item>; sport: Sport };
+const pageLabel = page.currentPage > 1 ? `（${page.currentPage}ページ目）` : '';
+---
+
+<SiteLayout
+  title={`${sport.label}のニュース一覧${pageLabel}`}
+  description={`${sport.label}に関するニュースを新しい順に掲載しています。`}
+  currentSport={sport.key}
+  active="news"
+>
+  <PageIntro eyebrow="NEWS" title={`${sport.label}のニュース一覧`} lead={`全${page.total}件を新しい順に掲載しています。`} />
+  <NewsGrid page={page} firstUrl={paths.sportNews(sport.key)} />
+</SiteLayout>

@@ -12,12 +12,27 @@ import sitemap from '@astrojs/sitemap';
 const SITE = 'https://username.github.io';
 const BASE = '/court-and-play';
 
+// 本文が準備中（noindex）のページはサイトマップに載せない。本文を公開したら、ここから外す。
+const DRAFT_PAGES = [
+  '/guide/pickleball/',
+  '/guide/padel/',
+  '/guide/getting-started/',
+  '/guide/equipment/',
+  '/gear/court-shoes/',
+  '/gear/pickleball-paddle/',
+  '/gear/padel-racket/',
+];
+
 // https://astro.build/config
 export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      filter: (page) => !DRAFT_PAGES.some((p) => page.endsWith(`${BASE}${p}`)),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

@@ -1,16 +1,30 @@
 ---
-// 2段ヘッダー。上段：サイト名・タグライン・メニュー／下段：競技別サブナビ
-import { SPORTS } from '../config/sports';
+// 2段ヘッダー。上段：サイト名・タグライン・メニュー／下段：競技別サブナビ（記事のある競技だけ）
+import { SITE } from '../config/site';
+import { getActiveSports } from '../lib/items';
+import { paths } from '../lib/paths';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const menu = [
-  { href: '#top-headlines', label: 'トップ' },
-  { href: '#latest-news', label: 'ニュース' },
-  { href: '#events', label: '大会・イベント' },
-  { href: '#guide', label: 'はじめてガイド' },
-  { href: '#gear', label: 'ギア' },
+export type NavKey = 'top' | 'news' | 'events' | 'guide' | 'gear';
+
+interface Props {
+  /** 上段メニューで強調する項目 */
+  active?: NavKey;
+  /** 下段サブナビで強調する競技。'all' は「すべて」 */
+  currentSport?: string;
+}
+const { active, currentSport } = Astro.props;
+
+const menu: { key: NavKey; href: string; label: string }[] = [
+  { key: 'top', href: paths.home(), label: 'トップ' },
+  { key: 'news', href: paths.news(), label: 'ニュース' },
+  { key: 'events', href: paths.events(), label: '大会・イベント' },
+  { key: 'guide', href: `${paths.home()}#guide`, label: 'はじめてガイド' },
+  { key: 'gear', href: paths.gear(), label: 'ギア' },
 ];
-const subnav = [{ key: 'all', label: 'すべて' }, ...SPORTS.map((s) => ({ key: s.key, label: s.label }))];
+const subnav = [
+  { key: 'all', href: paths.home(), label: 'すべて' },
+  ...getActiveSports().map((s) => ({ key: s.key, href: paths.sport(s.key), label: s.label })),
+];
 ---
 
 <header class="sticky top-0 z-30 bg-sand">
@@ -19,16 +33,23 @@ const subnav = [{ key: 'all', label: 'すべて' }, ...SPORTS.map((s) => ({ key:
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between py-4 gap-4">
         <a
-          href={`${base}/`}
+          href={paths.home()}
           class="flex flex-wrap items-baseline gap-x-3 gap-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-pill rounded"
         >
-          <span class="font-headline text-card-title text-ink tracking-wider">COURT &amp; PLAY</span>
-          <span class="font-body text-pill text-muted-ink">大人のための新しいスポーツメディア</span>
+          <span class="font-headline text-card-title text-ink tracking-wider">{SITE.name}</span>
+          <span class="font-body text-pill text-muted-ink">{SITE.tagline}</span>
         </a>
 
         <nav aria-label="グローバルナビゲーション" class="hidden md:flex items-center gap-7">
           {menu.map((m) => (
-            <a href={m.href} class="font-body text-ui-label text-ink hover:text-terracotta-pill transition-colors">{m.label}</a>
+            <a
+              href={m.href}
+              aria-current={m.key === active ? 'page' : undefined}
+              class:list={[
+                'font-body text-ui-label hover:text-terracotta-pill transition-colors',
+                m.key === active ? 'text-terracotta-pill' : 'text-ink',
+              ]}
+            >{m.label}</a>
           ))}
         </nav>
 
@@ -49,7 +70,11 @@ const subnav = [{ key: 'all', label: 'すべて' }, ...SPORTS.map((s) => ({ key:
       <nav id="mobile-nav" aria-label="モバイルナビゲーション" class="hidden md:hidden pb-4 pt-2 border-t border-ink/10">
         <div class="grid grid-cols-1 gap-2">
           {menu.map((m) => (
-            <a href={m.href} class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill">{m.label}</a>
+            <a
+              href={m.href}
+              aria-current={m.key === active ? 'page' : undefined}
+              class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill"
+            >{m.label}</a>
           ))}
         </div>
       </nav>
@@ -63,17 +88,16 @@ const subnav = [{ key: 'all', label: 'すべて' }, ...SPORTS.map((s) => ({ key:
         {subnav.map((s, i) => (
           <>
             {i > 0 && <span class="text-ink/20 select-none" aria-hidden="true">|</span>}
-            <button
-              type="button"
-              data-subnav={s.key}
-              aria-pressed={i === 0 ? 'true' : 'false'}
+            <a
+              href={s.href}
+              aria-current={s.key === currentSport ? 'page' : undefined}
               class:list={[
-                'subnav-btn shrink-0 py-3 border-b-2 font-body text-ui-label transition-colors',
-                i === 0 ? 'border-terracotta-pill text-ink' : 'border-transparent text-muted-ink hover:text-ink',
+                'shrink-0 py-3 border-b-2 font-body text-ui-label transition-colors',
+                s.key === currentSport ? 'border-terracotta-pill text-ink' : 'border-transparent text-muted-ink hover:text-ink',
               ]}
             >
               {s.label}
-            </button>
+            </a>
           </>
         ))}
       </nav>
@@ -86,38 +110,12 @@ const subnav = [{ key: 'all', label: 'すべて' }, ...SPORTS.map((s) => ({ key:
   const menuBtn = document.getElementById('mobile-menu-btn');
   const mobileNav = document.getElementById('mobile-nav');
   if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const willOpen = mobileNav.classList.contains('hidden');
-      mobileNav.classList.toggle('hidden', !willOpen);
-      menuBtn.setAttribute('aria-expanded', String(willOpen));
-      menuBtn.setAttribute('aria-label', willOpen ? 'メニューを閉じる' : 'メニューを開く');
-    });
-    mobileNav.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        mobileNav.classList.add('hidden');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        menuBtn.setAttribute('aria-label', 'メニューを開く');
-      }),
-    );
+    const setOpen = (open: boolean) => {
+      mobileNav.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    };
+    menuBtn.addEventListener('click', () => setOpen(mobileNav.classList.contains('hidden')));
+    mobileNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
   }
-
-  // 競技別サブナビ：最新ニュースのカードを絞り込む（フェーズ3で競技別ページへのリンクに置き換える）
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.subnav-btn');
-  const cards = document.querySelectorAll<HTMLElement>('#latest-news .news-card');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const filter = btn.dataset.subnav ?? 'all';
-      buttons.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-pressed', String(active));
-        b.classList.toggle('border-terracotta-pill', active);
-        b.classList.toggle('text-ink', active);
-        b.classList.toggle('border-transparent', !active);
-        b.classList.toggle('text-muted-ink', !active);
-      });
-      cards.forEach((card) => {
-        card.classList.toggle('hidden', filter !== 'all' && card.dataset.sport !== filter);
-      });
-    });
-  });
 </script>

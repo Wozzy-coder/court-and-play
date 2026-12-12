@@ -1,0 +1,44 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { SITE } from '../config/site';
+import { paths } from '../lib/paths';
+
+const formUrl = SITE.takedownFormUrl || SITE.contactFormUrl;
+---
+
+<TextPage
+  eyebrow="TAKEDOWN REQUEST"
+  title="掲載停止のご依頼"
+  description="媒体・権利者の方向けの、記事や画像の掲載停止のご依頼窓口です。"
+  lead="当サイトに掲載している記事の見出し・画像について、媒体・権利者の方から掲載停止のご依頼を受け付けています。"
+>
+  <h2>ご依頼の方法</h2>
+  {formUrl ? (
+    <p>
+      <a href={formUrl} target="_blank" rel="noopener noreferrer">ご依頼フォームを開く（Googleフォーム）</a>
+    </p>
+  ) : (
+    <p>ご依頼フォームは現在準備中です。</p>
+  )}
+  <p>フォームには、次の内容をご記入ください。</p>
+  <ol>
+    <li>媒体名・団体名と、ご担当者のお名前</li>
+    <li>ご連絡先（メールアドレス）</li>
+    <li>対象となる記事のURL、またはドメイン（媒体のサイト全体の場合）</li>
+    <li>ご希望の対応（下の「対応の種類」からお選びください）</li>
+  </ol>
+
+  <h2>対応の種類</h2>
+  <ul>
+    <li><strong>記事ごとの掲載停止</strong>：該当する媒体（ドメイン）の記事を、今後の収集対象から外し、掲載中の記事も削除します。</li>
+    <li><strong>画像のみの表示停止</strong>：記事の見出しとリンクは残し、該当する媒体の画像だけを表示しないようにします。</li>
+  </ul>
+
+  <h2>対応の流れ</h2>
+  <ol>
+    <li>ご依頼の内容を確認します。</li>
+    <li>当サイトの設定を変更します。変更は、次回の自動更新（1日2回、日本時間 {SITE.updateTimes.join('・')}ごろ）でサイトに反映されます。</li>
+    <li>対応が済んだら、ご連絡先にお知らせします。</li>
+  </ol>
+  <p class="note">※当サイトは記事の本文・要約を掲載せず、画像も当サイトのサーバーには保存していません。掲載方針の詳細は<a href={paths.about()}>このサイトについて</a>をご覧ください。</p>
+</TextPage>

@@ -1,0 +1,27 @@
+---
+// 固定ページ（about・お問い合わせ・掲載停止・プライバシー・ガイド）の枠
+import SiteLayout from './SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  lead?: string;
+  noindex?: boolean;
+}
+const { eyebrow, title, description, lead, noindex } = Astro.props;
+---
+
+<SiteLayout title={title} description={description} noindex={noindex}>
+  <PageIntro eyebrow={eyebrow} title={title} lead={lead}>
+    <slot name="intro" />
+  </PageIntro>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="prose-cp">
+        <slot />
+      </div>
+    </div>
+  </section>
+</SiteLayout>

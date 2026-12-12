@@ -1,0 +1,19 @@
+---
+// ギアのPRガイド（本文は後のフェーズで作る。今は見出しだけの仮ページ）
+import TextPage from '../../layouts/TextPage.astro';
+import { PR_GUIDES, type PrGuide } from '../../config/guides';
+import { paths } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return PR_GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: PrGuide };
+---
+
+<TextPage eyebrow="GEAR GUIDE" title={guide.title} description={guide.description} lead={guide.description} noindex>
+  <p slot="intro" class="w-fit px-3 py-1 rounded bg-sand-soft font-body text-pill text-muted-ink">
+    <span class="font-medium text-ink">PR</span>　本記事にはアフィリエイト広告（PR）を含みます
+  </p>
+  <p>このガイドは現在準備中です。公開まで、いましばらくお待ちください。</p>
+  <p><a href={paths.gear()}>ギア・新製品情報へ戻る</a></p>
+</TextPage>

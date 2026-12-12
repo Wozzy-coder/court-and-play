@@ -1,0 +1,40 @@
+---
+// ページ送り（Astro の paginate() の page をそのまま渡す）
+import type { Page } from 'astro';
+
+interface Props {
+  page: Page<unknown>;
+  /** 1ページ目のURL（例: /court-and-play/news/） */
+  firstUrl: string;
+}
+const { page, firstUrl } = Astro.props;
+const urlFor = (n: number) => (n === 1 ? firstUrl : `${firstUrl}${n}/`);
+
+// 表示するページ番号（先頭・末尾・現在の前後）
+const nums: (number | '…')[] = [];
+for (let n = 1; n <= page.lastPage; n++) {
+  if (n === 1 || n === page.lastPage || Math.abs(n - page.currentPage) <= 1) nums.push(n);
+  else if (nums[nums.length - 1] !== '…') nums.push('…');
+}
+const base = 'inline-flex items-center justify-center min-w-10 h-10 px-3 rounded-full font-body text-ui-label tabular-nums';
+---
+
+{page.lastPage > 1 && (
+  <nav aria-label="ページ送り" class="flex flex-wrap items-center justify-center gap-2 pt-4">
+    {page.url.prev ? (
+      <a href={urlFor(page.currentPage - 1)} class:list={[base, 'border border-ink/30 text-ink hover:border-terracotta-pill hover:text-terracotta-pill']}>← 前へ</a>
+    ) : null}
+    {nums.map((n) =>
+      n === '…' ? (
+        <span class:list={[base, 'text-muted-ink']} aria-hidden="true">…</span>
+      ) : n === page.currentPage ? (
+        <span class:list={[base, 'bg-ink text-sand']} aria-current="page">{n}</span>
+      ) : (
+        <a href={urlFor(n)} class:list={[base, 'text-ink hover:text-terracotta-pill']}>{n}</a>
+      ),
+    )}
+    {page.url.next ? (
+      <a href={urlFor(page.currentPage + 1)} class:list={[base, 'border border-ink/30 text-ink hover:border-terracotta-pill hover:text-terracotta-pill']}>次へ →</a>
+    ) : null}
+  </nav>
+)}

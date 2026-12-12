@@ -1,0 +1,32 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import EventRow from '../components/EventRow.astro';
+import EmptyNote from '../components/EmptyNote.astro';
+import { getItems, getEvents } from '../lib/items';
+
+const events = getEvents(getItems());
+---
+
+<SiteLayout
+  title="大会・イベント"
+  description="ピックルボールやパデルなどの大会・体験会・イベント情報を新しい順に掲載しています。"
+  active="events"
+>
+  <PageIntro
+    eyebrow="TOURNAMENTS & EVENTS"
+    title="大会・イベント"
+    lead="大会や体験会などのイベントに関するニュースを、掲載日の新しい順に並べています。日程や申込方法は、各リンク先でご確認ください。"
+  />
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      {events.length > 0 ? (
+        <div class="border-t border-ink/15">
+          {events.map((item) => <EventRow item={item} />)}
+        </div>
+      ) : (
+        <EmptyNote />
+      )}
+    </div>
+  </section>
+</SiteLayout>

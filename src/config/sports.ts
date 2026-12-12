@@ -1,7 +1,10 @@
-// 競技の定義。表示名・色・Tailwind クラスはここにまとめる。
+// 競技の定義はこのファイル1か所にまとめる。
+// 競技を増やすときは SPORTS に1件追加するだけでよい（専用アイコンは任意。無ければ共通の形を競技色で表示）。
+//   key      : URL（/sport/<key>/）と記事データの sport 欄に使う
+//   keywords : 見出しからこの競技を判定する収集キーワード
 // Tailwind はソース中の文字列からクラスを拾うので、クラス名は省略せずに書く。
 
-export type SportKey = 'pickleball' | 'padel' | 'beachtennis' | 'squash';
+export type SportKey = string;
 
 export interface Sport {
   key: SportKey;
@@ -10,6 +13,8 @@ export interface Sport {
   color: string;
   /** ラベル色（白文字を載せる濃い色） */
   pillColor: string;
+  /** 収集キーワード（見出しにどれかを含めばこの競技と判定） */
+  keywords: string[];
   classes: {
     pillBg: string;
     text: string;
@@ -25,6 +30,7 @@ export const SPORTS: Sport[] = [
     label: 'ピックルボール',
     color: '#C4673F',
     pillColor: '#994621',
+    keywords: ['ピックルボール', 'ピックル', 'pickleball'],
     classes: {
       pillBg: 'bg-terracotta-pill',
       text: 'text-terracotta-pill',
@@ -38,6 +44,7 @@ export const SPORTS: Sport[] = [
     label: 'パデル',
     color: '#5B7C8D',
     pillColor: '#426373',
+    keywords: ['パデル', 'padel'],
     classes: {
       pillBg: 'bg-blue-pill',
       text: 'text-blue-pill',
@@ -47,10 +54,11 @@ export const SPORTS: Sport[] = [
     },
   },
   {
-    key: 'beachtennis',
+    key: 'beach-tennis',
     label: 'ビーチテニス',
     color: '#6B826E',
     pillColor: '#4B624E',
+    keywords: ['ビーチテニス', 'beach tennis', 'beachtennis'],
     classes: {
       pillBg: 'bg-sage-pill',
       text: 'text-sage-pill',
@@ -64,6 +72,7 @@ export const SPORTS: Sport[] = [
     label: 'スカッシュ',
     color: '#B88D46',
     pillColor: '#7A5B22',
+    keywords: ['スカッシュ', 'squash'],
     classes: {
       pillBg: 'bg-mustard-pill',
       text: 'text-mustard-pill',
@@ -74,6 +83,10 @@ export const SPORTS: Sport[] = [
   },
 ];
 
+export function findSport(key: string): Sport | undefined {
+  return SPORTS.find((s) => s.key === key);
+}
+
 export function getSport(key: string): Sport {
-  return SPORTS.find((s) => s.key === key) ?? SPORTS[0];
+  return findSport(key) ?? SPORTS[0];
 }

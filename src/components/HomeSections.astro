@@ -1,0 +1,100 @@
+---
+// トップページと競技別ページで共通の本体。
+// 渡された記事（競技別ページではその競技だけ）から、ヘッドライン・ニュース・大会・ギアの各枠を作る。
+import LeadStory from './LeadStory.astro';
+import SubStory from './SubStory.astro';
+import NewsCard from './NewsCard.astro';
+import EventRow from './EventRow.astro';
+import GuideCard from './GuideCard.astro';
+import PrGuideCard from './PrGuideCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import MoreLink from './MoreLink.astro';
+import EmptyNote from './EmptyNote.astro';
+import { getTopSections, getEvents, type Item } from '../lib/items';
+import { BEGINNER_GUIDES, PR_GUIDES } from '../config/guides';
+import { paths } from '../lib/paths';
+import type { Sport } from '../config/sports';
+
+interface Props {
+  items: Item[];
+  /** 競技別ページのときに指定 */
+  sport?: Sport;
+}
+const { items, sport } = Astro.props;
+const { lead, subs, latest, events, gear } = getTopSections(items);
+const hasMoreEvents = getEvents(items).length > events.length;
+
+const newsUrl = sport ? paths.sportNews(sport.key) : paths.news();
+const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.key) : PR_GUIDES;
+---
+
+{lead && (
+  <section id="top-headlines" aria-label="トップ・ヘッドライン" class="py-10 lg:py-14 border-b border-ink/15">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <LeadStory item={lead} level={sport ? 2 : 1} />
+      {subs.length > 0 && (
+        <div class="lg:col-span-5 lg:border-l lg:border-ink/15 lg:pl-8 divide-y divide-ink/15">
+          {subs.map((item) => <SubStory item={item} />)}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<section id="latest-news" aria-labelledby="heading-latest-news" class="py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+    <div class="border-b border-ink/15 pb-4">
+      <SectionHeading id="heading-latest-news" eyebrow="LATEST NEWS" title={sport ? `${sport.label}の最新ニュース` : '最新ニュース一覧'} />
+    </div>
+    {latest.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        {latest.map((item) => <NewsCard item={item} />)}
+      </div>
+    ) : (
+      <EmptyNote text="ここに表示するニュースは、上のヘッドラインですべてです。" />
+    )}
+    <MoreLink href={newsUrl} label="ニュースをもっと見る" />
+  </div>
+</section>
+
+<section id="events" aria-labelledby="heading-events" class="bg-sand-soft py-16 lg:py-20 border-y border-ink/10">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-8">
+    <SectionHeading id="heading-events" eyebrow="TOURNAMENTS & EVENTS" title="大会・イベント" />
+    {events.length > 0 ? (
+      <div class="border-t border-ink/15">
+        {events.map((item) => <EventRow item={item} />)}
+      </div>
+    ) : (
+      <EmptyNote />
+    )}
+    {!sport && hasMoreEvents && <MoreLink href={paths.events()} label="大会・イベントをもっと見る" />}
+  </div>
+</section>
+
+{!sport && (
+  <section id="guide" aria-labelledby="heading-guide" class="py-16 lg:py-20">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
+      <SectionHeading id="heading-guide" eyebrow="BEGINNER'S GUIDE" title="はじめてガイド" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        {BEGINNER_GUIDES.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+)}
+
+<section id="gear" aria-labelledby="heading-gear" class:list={['py-16 lg:py-20', { 'border-t border-ink/15': !sport }]}>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
+    <SectionHeading id="heading-gear" eyebrow="GEAR & EQUIPMENT" title="ギア・新製品情報" />
+    {gear.length > 0 && (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {gear.map((item) => <NewsCard item={item} showCategory={false} />)}
+      </div>
+    )}
+    {prGuides.length > 0 && (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        {prGuides.map((g) => <PrGuideCard guide={g} />)}
+      </div>
+    )}
+    {!sport && <MoreLink href={paths.gear()} label="ギア情報をもっと見る" />}
+  </div>
+</section>

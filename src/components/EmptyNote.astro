@@ -1,0 +1,9 @@
+---
+// 該当する記事が無いときの表示
+interface Props {
+  text?: string;
+}
+const { text = '現在、掲載している情報はありません。新しい情報が届きしだい、自動で掲載します。' } = Astro.props;
+---
+
+<p class="py-6 font-body text-body-base text-muted-ink">{text}</p>

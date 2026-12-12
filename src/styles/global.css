@@ -75,3 +75,56 @@
     display: none;
   }
 }
+
+/* 固定ページ（about / privacy など）の本文 */
+@utility prose-cp {
+  max-width: 42rem;
+  font-family: var(--font-body);
+  font-size: var(--text-body-base);
+  line-height: var(--text-body-base--line-height);
+  color: var(--color-ink);
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    font-family: var(--font-headline);
+    font-size: var(--text-card-title);
+    line-height: var(--text-card-title--line-height);
+    font-weight: 700;
+    margin-top: 3rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+  }
+  & h3 {
+    font-family: var(--font-headline);
+    font-size: var(--text-sub-title);
+    font-weight: 700;
+    margin-top: 2rem;
+  }
+  & ul,
+  & ol {
+    padding-left: 1.5rem;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.5rem;
+  }
+  & a {
+    color: var(--color-terracotta-pill);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & a:hover {
+    color: var(--color-ink);
+  }
+  & .note {
+    font-size: var(--text-ui-label);
+    color: var(--color-muted-ink);
+  }
+}

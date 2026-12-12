@@ -1,32 +1,47 @@
 ---
-import { SPORTS } from '../config/sports';
+import { SITE } from '../config/site';
+import { getActiveSports } from '../lib/items';
+import { paths } from '../lib/paths';
+
+const sports = getActiveSports();
+const links = [
+  { href: paths.about(), label: 'このサイトについて' },
+  { href: paths.contact(), label: 'お問い合わせ' },
+  { href: paths.takedown(), label: '掲載停止のご依頼' },
+  { href: paths.privacy(), label: 'プライバシーポリシー' },
+];
+const year = new Date().getFullYear();
 ---
 
 <footer class="bg-ink text-sand">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
     <div class="md:col-span-6 grid grid-cols-1 gap-4">
-      <span class="font-headline text-card-title text-sand tracking-wider">COURT &amp; PLAY</span>
+      <span class="font-headline text-card-title text-sand tracking-wider">{SITE.name}</span>
       <p class="font-body text-body-base text-sand-deep leading-relaxed max-w-prose text-pretty">
         ピックルボールやパデルを中心に、ラケットスポーツ・ニュースポーツの最新情報を自動収集して届ける独立系ライフスタイルメディアです。
       </p>
     </div>
 
     <div class="md:col-span-3 grid grid-cols-1 gap-3 content-start">
-      <span class="font-body text-eyebrow uppercase text-sand-deep">SPORTS</span>
-      <nav aria-label="競技一覧" class="grid grid-cols-2 gap-2">
-        {SPORTS.map((s) => (
-          <a href="#latest-news" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">{s.label}</a>
-        ))}
-      </nav>
+      {sports.length > 0 && (
+        <>
+          <span class="font-body text-eyebrow uppercase text-sand-deep">SPORTS</span>
+          <nav aria-label="競技一覧" class="grid grid-cols-2 gap-2">
+            {sports.map((s) => (
+              <a href={paths.sport(s.key)} class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">{s.label}</a>
+            ))}
+          </nav>
+        </>
+      )}
     </div>
 
     <div class="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
       <nav aria-label="フッターメニュー" class="flex flex-wrap md:justify-end gap-x-6 gap-y-2">
-        <a href="#contact" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">お問い合わせ</a>
-        <a href="#takedown" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">掲載停止のご依頼</a>
-        <a href="#privacy" class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">プライバシーポリシー</a>
+        {links.map((l) => (
+          <a href={l.href} class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">{l.label}</a>
+        ))}
       </nav>
-      <p class="font-body text-pill text-sand-deep tabular-nums">© 2026 COURT &amp; PLAY</p>
+      <p class="font-body text-pill text-sand-deep tabular-nums">© {year} {SITE.name}</p>
     </div>
 
     <div class="md:col-span-12 pt-6 border-t border-sand/15 grid grid-cols-1 sm:grid-cols-2 gap-2">

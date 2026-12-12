@@ -1,0 +1,25 @@
+---
+import TextPage from '../layouts/TextPage.astro';
+import { SITE } from '../config/site';
+import { paths } from '../lib/paths';
+---
+
+<TextPage
+  eyebrow="CONTACT"
+  title="お問い合わせ"
+  description={`${SITE.name}へのお問い合わせ窓口です。`}
+  lead="サイトへのご意見・ご質問、掲載内容の誤りのご指摘などは、以下のフォームからお送りください。"
+>
+  {SITE.contactFormUrl ? (
+    <p>
+      <a href={SITE.contactFormUrl} target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く（Googleフォーム）</a>
+    </p>
+  ) : (
+    <p>お問い合わせフォームは現在準備中です。</p>
+  )}
+  <ul>
+    <li>返信までお時間をいただく場合があります。</li>
+    <li>内容によってはお返事できないことがあります。あらかじめご了承ください。</li>
+  </ul>
+  <p>媒体・権利者の方で、記事や画像の掲載停止をご希望の場合は、<a href={paths.takedown()}>掲載停止のご依頼</a>をご覧ください。</p>
+</TextPage>

@@ -1,0 +1,26 @@
+---
+// 全ニュース一覧（新しい順・1ページ30件）
+import type { GetStaticPaths, Page } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import NewsGrid from '../../components/NewsGrid.astro';
+import { getItems, type Item } from '../../lib/items';
+import { SITE } from '../../config/site';
+import { paths } from '../../lib/paths';
+
+export const getStaticPaths = (({ paginate }) =>
+  paginate(getItems(), { pageSize: SITE.pageSize })) satisfies GetStaticPaths;
+
+const { page } = Astro.props as { page: Page<Item> };
+const pageLabel = page.currentPage > 1 ? `（${page.currentPage}ページ目）` : '';
+---
+
+<SiteLayout
+  title={`ニュース一覧${pageLabel}`}
+  description="ピックルボール、パデル、ビーチテニス、スカッシュのニュースを新しい順に掲載しています。"
+  active="news"
+  currentSport="all"
+>
+  <PageIntro eyebrow="NEWS" title="ニュース一覧" lead={`全${page.total}件を新しい順に掲載しています。`} />
+  <NewsGrid page={page} firstUrl={paths.news()} />
+</SiteLayout>

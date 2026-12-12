@@ -1,20 +1,18 @@
 ---
 // ギアのPRガイドカード（アフィリエイトを含むため「PR」を表示）
 import { getSport } from '../config/sports';
+import type { PrGuide } from '../config/guides';
+import { paths } from '../lib/paths';
 
 interface Props {
-  href: string;
-  title: string;
-  description: string;
-  /** 省略時は「競技横断ガイド」 */
-  sport?: string;
+  guide: PrGuide;
 }
-const { href, title, description, sport } = Astro.props;
-const s = sport ? getSport(sport) : getSport('pickleball');
+const { guide } = Astro.props;
+const s = getSport(guide.sport ?? 'pickleball');
 ---
 
 <a
-  href={href}
+  href={paths.prGuide(guide.slug)}
   class:list={[
     'group h-full flex flex-col justify-between gap-4 p-6 rounded-xl bg-linen border border-ink/10 transition-colors',
     s.classes.hoverBorder,
@@ -22,13 +20,13 @@ const s = sport ? getSport(sport) : getSport('pickleball');
 >
   <div class="grid grid-cols-1 gap-3">
     <div class="flex items-center justify-between">
-      <span class:list={['font-body text-pill', sport ? s.classes.text : 'text-muted-ink']}>
-        {sport ? s.label : '競技横断ガイド'}
+      <span class:list={['font-body text-pill', guide.sport ? s.classes.text : 'text-muted-ink']}>
+        {guide.sport ? s.label : '競技横断ガイド'}
       </span>
       <span class="px-2 py-0.5 rounded bg-sand-soft text-muted-ink font-body text-pill">PR</span>
     </div>
-    <h3 class:list={['font-headline text-card-title text-ink transition-colors', s.classes.groupHoverText]}>{title}</h3>
-    <p class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">{description}</p>
+    <h3 class:list={['font-headline text-card-title text-ink transition-colors', s.classes.groupHoverText]}>{guide.title}</h3>
+    <p class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">{guide.description}</p>
   </div>
   <span class:list={['font-body text-ui-label', s.classes.text]}>ガイドを見る →</span>
 </a>

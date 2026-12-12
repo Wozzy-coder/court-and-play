@@ -1,0 +1,69 @@
+// はじめてガイドと、ギアのPRガイドの一覧（本文は後のフェーズで作る）
+
+export interface BeginnerGuide {
+  slug: string;
+  number: string;
+  title: string;
+  description: string;
+  /** カードのアクセント色に使う競技 */
+  accent: string;
+}
+
+export const BEGINNER_GUIDES: BeginnerGuide[] = [
+  {
+    slug: 'pickleball',
+    number: '01',
+    title: 'ピックルボールとは',
+    description: '基本ルールと、初日からラリーが続きやすい魅力を解説。',
+    accent: 'pickleball',
+  },
+  {
+    slug: 'padel',
+    number: '02',
+    title: 'パデルとは',
+    description: 'ガラス壁を使う楽しさと、スペイン発祥の社交的な魅力。',
+    accent: 'padel',
+  },
+  {
+    slug: 'getting-started',
+    number: '03',
+    title: '始め方・コート探し',
+    description: 'レンタル付きの体験会や、通いやすい施設の見つけ方。',
+    accent: 'beach-tennis',
+  },
+  {
+    slug: 'equipment',
+    number: '04',
+    title: '最初の用具の選び方',
+    description: 'パドルやラケットの重さの目安と、シューズ選びの基準。',
+    accent: 'squash',
+  },
+];
+
+export interface PrGuide {
+  slug: string;
+  title: string;
+  description: string;
+  /** 対象競技。省略時は競技横断 */
+  sport?: string;
+}
+
+export const PR_GUIDES: PrGuide[] = [
+  {
+    slug: 'court-shoes',
+    title: 'コート別シューズ選び',
+    description: '人工芝のパデルとハードコートのピックルボール、それぞれに合う足元の基準。',
+  },
+  {
+    slug: 'pickleball-paddle',
+    title: '入門パドルの選び方',
+    description: '重さ・形・素材・価格帯から、最初の1本を選ぶための基準を解説。',
+    sport: 'pickleball',
+  },
+  {
+    slug: 'padel-racket',
+    title: 'パデルラケットの選び方',
+    description: '形状や重さの違いと、初めてのダブルスでも扱いやすいラケットの基準。',
+    sport: 'padel',
+  },
+];

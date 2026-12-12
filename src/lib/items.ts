@@ -1,5 +1,5 @@
 import sample from '../data/sample.json';
-import type { SportKey } from '../config/sports';
+import { SPORTS, findSport, type Sport } from '../config/sports';
 
 export type Category = 'news' | 'event' | 'gear' | 'facility' | 'overseas';
 
@@ -10,7 +10,8 @@ export interface Item {
   source: string;
   /** YYYY-MM-DD */
   date: string;
-  sport: SportKey;
+  /** src/config/sports.ts の key */
+  sport: string;
   category: Category;
   /** 元サイトのOGP画像URL。無ければ空文字 */
   image: string;
@@ -30,13 +31,28 @@ export function formatDate(date: string): string {
   return date.slice(0, 10).replaceAll('-', '.');
 }
 
-/** 新しい順に並べた全記事（現段階では仮データ） */
+/** 新しい順に並べた全記事（現段階では仮データ）。未定義の競技の記事は除く */
 export function getItems(): Item[] {
-  return (sample as Item[]).slice().sort((a, b) => b.date.localeCompare(a.date));
+  return (sample as Item[])
+    .filter((i) => findSport(i.sport))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
 
+export function filterBySport(items: Item[], sportKey: string): Item[] {
+  return items.filter((i) => i.sport === sportKey);
+}
+
+/** 記事が1件以上ある競技だけ（sports.ts の並び順のまま） */
+export function getActiveSports(items: Item[] = getItems()): Sport[] {
+  const used = new Set(items.map((i) => i.sport));
+  return SPORTS.filter((s) => used.has(s.key));
+}
+
+export const getEvents = (items: Item[]) => items.filter((i) => i.category === 'event');
+export const getGear = (items: Item[]) => items.filter((i) => i.category === 'gear');
+
 /**
- * トップページの各枠を決める（仮の選び方。フェーズ4で本番ルールにする）。
+ * トップページ・競技別ページの各枠を決める（仮の選び方。フェーズ4で本番ルールにする）。
  * 主役1件＋サブ3件（できるだけ別競技）は重複させず、最新ニュースはその残り。
  */
 export function getTopSections(items: Item[]) {
@@ -61,7 +77,7 @@ export function getTopSections(items: Item[]) {
     lead,
     subs,
     latest: items.filter((i) => !top.has(i)).slice(0, 6),
-    events: items.filter((i) => i.category === 'event').slice(0, 4),
-    gear: items.filter((i) => i.category === 'gear').slice(0, 3),
+    events: getEvents(items).slice(0, 4),
+    gear: getGear(items).slice(0, 3),
   };
 }

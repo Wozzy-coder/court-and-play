@@ -1,0 +1,24 @@
+---
+// 競技別ページ。記事が1件以上ある競技だけ生成する。
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import HomeSections from '../../../components/HomeSections.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import { getItems, getActiveSports, filterBySport } from '../../../lib/items';
+import type { Sport } from '../../../config/sports';
+
+export function getStaticPaths() {
+  return getActiveSports().map((sport) => ({ params: { sport: sport.key }, props: { sport } }));
+}
+
+const { sport } = Astro.props as { sport: Sport };
+const items = filterBySport(getItems(), sport.key);
+---
+
+<SiteLayout
+  title={`${sport.label}のニュース`}
+  description={`${sport.label}のニュース・大会情報・新製品情報をまとめてお届けします。`}
+  currentSport={sport.key}
+>
+  <PageIntro eyebrow="SPORT" title={sport.label} />
+  <HomeSections items={items} sport={sport} />
+</SiteLayout>

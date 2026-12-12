@@ -1,0 +1,16 @@
+---
+// はじめてガイド（本文は後のフェーズで作る。今は見出しだけの仮ページ）
+import TextPage from '../../layouts/TextPage.astro';
+import { BEGINNER_GUIDES, type BeginnerGuide } from '../../config/guides';
+import { paths } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return BEGINNER_GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+const { guide } = Astro.props as { guide: BeginnerGuide };
+---
+
+<TextPage eyebrow={`BEGINNER'S GUIDE ${guide.number}`} title={guide.title} description={guide.description} lead={guide.description} noindex>
+  <p>このガイドは現在準備中です。公開まで、いましばらくお待ちください。</p>
+  <p><a href={paths.home()}>トップページへ戻る</a></p>
+</TextPage>

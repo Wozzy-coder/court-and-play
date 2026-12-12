@@ -1,0 +1,27 @@
+---
+// ニュース一覧ページの本体（カードの3カラムグリッド＋ページ送り）
+import type { Page } from 'astro';
+import NewsCard from './NewsCard.astro';
+import Pagination from './Pagination.astro';
+import EmptyNote from './EmptyNote.astro';
+import type { Item } from '../lib/items';
+
+interface Props {
+  page: Page<Item>;
+  firstUrl: string;
+}
+const { page, firstUrl } = Astro.props;
+---
+
+<section class="py-12 lg:py-16">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
+    {page.data.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
+        {page.data.map((item) => <NewsCard item={item} />)}
+      </div>
+    ) : (
+      <EmptyNote />
+    )}
+    <Pagination page={page} firstUrl={firstUrl} />
+  </div>
+</section>
