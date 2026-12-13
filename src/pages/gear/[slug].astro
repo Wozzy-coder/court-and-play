@@ -25,7 +25,7 @@ const { Content } = visible && entry ? await render(entry) : { Content: null };
   lead={entry?.data.description ?? guide.description}
   noindex={!published}
 >
-  <p slot="intro" class="w-fit px-3 py-1 rounded bg-sand-soft font-body text-pill text-muted-ink">
+  <p slot="intro" class="w-fit px-3 py-1 rounded bg-surface font-body text-pill text-muted-ink">
     <span class="font-bold text-ink">PR</span>　本記事にはアフィリエイト広告（PR）を含みます
   </p>
   {Content ? (

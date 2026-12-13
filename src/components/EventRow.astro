@@ -9,9 +9,9 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<article class="py-4 border-b border-ink/15 flex flex-col md:flex-row md:items-center justify-between gap-3">
+<article class="py-4 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-3">
   <div class="flex flex-wrap items-center gap-3">
-    <time datetime={item.date} class="px-2.5 py-0.5 rounded bg-sand font-body text-pill text-ink tabular-nums">
+    <time datetime={item.date} class="px-2.5 py-0.5 rounded bg-page font-body text-pill text-ink tabular-nums">
       {formatDate(item.date)}
     </time>
     <SportPill sport={item.sport} size="lg" />

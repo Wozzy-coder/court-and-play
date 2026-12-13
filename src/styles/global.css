@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
-/* reference/design.html の tailwind.config を Tailwind v4 のテーマとして定義 */
+/* サイトのテーマ（色・書体・文字サイズ）。レイアウトと書体は reference/design.html、色は CLAUDE.md のデザインの項目に合わせる */
 @theme {
-  /* 色 */
-  --color-sand: #F4EEE4;
-  --color-sand-soft: #EAE2D3;
-  --color-sand-deep: #E5DCCB;
-  --color-linen: #FAF7F2;
-  --color-ink: #2B2622;
-  --color-muted-ink: #665D55;
+  /* 色（基本） */
+  --color-page: #FFFFFF;        /* ページ本体の背景 */
+  --color-surface: #F5F5F4;     /* カード・区切りの背景、画像なしの代替アイコンの背景 */
+  --color-line: #E5E5E5;        /* 罫線 */
+  --color-ink: #1A1A1A;         /* 本文の文字 */
+  --color-muted-ink: #5C5C5C;   /* 補足の文字 */
+  --color-header: #111111;      /* ヘッダー・フッターの背景 */
+  --color-on-dark: #FFFFFF;     /* 黒地の文字 */
+  --color-on-dark-muted: #A3A3A3; /* 黒地の補足文字（#111111 に対して 7.49:1） */
+
+  /* 色（競技色とラベル色） */
   --color-terracotta: #C4673F;
   --color-terracotta-pill: #994621;
   --color-muted-blue: #5B7C8D;
@@ -95,7 +99,7 @@
     font-weight: 700;
     margin-top: 3rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+    border-bottom: 1px solid var(--color-line);
   }
   & h3 {
     font-family: var(--font-headline);
@@ -141,10 +145,10 @@
     padding: 0.6rem 0.75rem;
     text-align: left;
     vertical-align: top;
-    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+    border-bottom: 1px solid var(--color-line);
   }
   & th {
-    background: var(--color-sand-soft);
+    background: var(--color-surface);
     font-weight: 700;
   }
   /* 商品リンクを入れる場所の目印（下書き確認用） */
@@ -160,7 +164,7 @@
     width: fit-content;
     padding: 0.25rem 0.75rem;
     border-radius: 0.25rem;
-    background: var(--color-sand-soft);
+    background: var(--color-surface);
     font-size: var(--text-ui-label);
     color: var(--color-muted-ink);
   }

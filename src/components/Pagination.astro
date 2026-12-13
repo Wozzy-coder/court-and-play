@@ -28,7 +28,7 @@ const base = 'inline-flex items-center justify-center min-w-10 h-10 px-3 rounded
       n === '…' ? (
         <span class:list={[base, 'text-muted-ink']} aria-hidden="true">…</span>
       ) : n === page.currentPage ? (
-        <span class:list={[base, 'bg-ink text-sand']} aria-current="page">{n}</span>
+        <span class:list={[base, 'bg-ink text-page']} aria-current="page">{n}</span>
       ) : (
         <a href={urlFor(n)} class:list={[base, 'text-ink hover:text-terracotta-pill']}>{n}</a>
       ),

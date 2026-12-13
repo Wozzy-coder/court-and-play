@@ -29,11 +29,11 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
 ---
 
 {lead && (
-  <section id="top-headlines" aria-label="トップ・ヘッドライン" class="py-10 lg:py-14 border-b border-ink/15">
+  <section id="top-headlines" aria-label="トップ・ヘッドライン" class="py-10 lg:py-14 border-b border-line">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
       <LeadStory item={lead} level={sport ? 2 : 1} />
       {subs.length > 0 && (
-        <div class="lg:col-span-5 lg:border-l lg:border-ink/15 lg:pl-8 divide-y divide-ink/15">
+        <div class="lg:col-span-5 lg:border-l lg:border-line lg:pl-8 divide-y divide-line">
           {subs.map((item) => <SubStory item={item} />)}
         </div>
       )}
@@ -43,7 +43,7 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
 
 <section id="latest-news" aria-labelledby="heading-latest-news" class="py-16 lg:py-20">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
-    <div class="border-b border-ink/15 pb-4">
+    <div class="border-b border-line pb-4">
       <SectionHeading id="heading-latest-news" eyebrow="LATEST NEWS" title={sport ? `${sport.label}の最新ニュース` : '最新ニュース一覧'} />
     </div>
     {latest.length > 0 ? (
@@ -57,11 +57,11 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
   </div>
 </section>
 
-<section id="events" aria-labelledby="heading-events" class="bg-sand-soft py-16 lg:py-20 border-y border-ink/10">
+<section id="events" aria-labelledby="heading-events" class="bg-surface py-16 lg:py-20 border-y border-line">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-8">
     <SectionHeading id="heading-events" eyebrow="TOURNAMENTS & EVENTS" title="大会・イベント" />
     {events.length > 0 ? (
-      <div class="border-t border-ink/15">
+      <div class="border-t border-line">
         {events.map((item) => <EventRow item={item} />)}
       </div>
     ) : (
@@ -82,7 +82,7 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
   </section>
 )}
 
-<section id="gear" aria-labelledby="heading-gear" class:list={['py-16 lg:py-20', { 'border-t border-ink/15': !sport }]}>
+<section id="gear" aria-labelledby="heading-gear" class:list={['py-16 lg:py-20', { 'border-t border-line': !sport }]}>
   <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
     <SectionHeading id="heading-gear" eyebrow="GEAR & EQUIPMENT" title="ギア・新製品情報" />
     {gear.length > 0 && (

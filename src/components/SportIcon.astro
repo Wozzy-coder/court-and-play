@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { sport, width = 72 } = Astro.props;
-const { key, color: c } = findSport(sport) ?? { key: '', color: '#665D55' };
+const { key, color: c } = findSport(sport) ?? { key: '', color: '#5C5C5C' };
 const KNOWN = ['pickleball', 'padel', 'beach-tennis', 'squash'];
 const height = Math.round((width * 48) / 72);
 ---

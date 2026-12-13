@@ -1,6 +1,6 @@
 ---
 // 記事画像。元サイトの画像URLを直接表示し（保存・複製しない）、
-// 画像が無い・読み込めない場合は競技色の幾何学SVGアイコン（砂色背景）を表示する。
+// 画像が無い・読み込めない場合は競技色の幾何学SVGアイコン（薄いグレーの背景）を表示する。
 import SportIcon from './SportIcon.astro';
 
 interface Props {
@@ -35,7 +35,7 @@ const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer', t
 
 <Wrapper
   {...linkAttrs}
-  class:list={['group relative block aspect-[16/9] overflow-hidden rounded-sm bg-sand-soft', className]}
+  class:list={['group relative block aspect-[16/9] overflow-hidden rounded-sm bg-surface', className]}
   data-article-image
 >
   {hasImage && (

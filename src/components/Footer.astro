@@ -13,11 +13,11 @@ const links = [
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-ink text-sand">
+<footer class="bg-header text-on-dark">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
     <div class="md:col-span-6 grid grid-cols-1 gap-4">
-      <span class="font-headline text-card-title text-sand tracking-wider">{SITE.name}</span>
-      <p class="font-body text-body-base text-sand-deep leading-relaxed max-w-prose text-pretty">
+      <span class="font-headline text-card-title text-on-dark tracking-wider">{SITE.name}</span>
+      <p class="font-body text-body-base text-on-dark-muted leading-relaxed max-w-prose text-pretty">
         ピックルボールやパデルを中心に、ラケットスポーツ・ニュースポーツの最新情報を自動収集して届ける独立系ライフスタイルメディアです。
       </p>
     </div>
@@ -25,10 +25,10 @@ const year = new Date().getFullYear();
     <div class="md:col-span-3 grid grid-cols-1 gap-3 content-start">
       {sports.length > 0 && (
         <>
-          <span class="font-body text-eyebrow uppercase text-sand-deep">SPORTS</span>
+          <span class="font-body text-eyebrow uppercase text-on-dark-muted">SPORTS</span>
           <nav aria-label="競技一覧" class="grid grid-cols-2 gap-2">
             {sports.map((s) => (
-              <a href={paths.sport(s.key)} class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">{s.label}</a>
+              <a href={paths.sport(s.key)} class="font-body text-ui-label text-on-dark hover:text-on-dark-muted transition-colors">{s.label}</a>
             ))}
           </nav>
         </>
@@ -38,15 +38,15 @@ const year = new Date().getFullYear();
     <div class="md:col-span-3 flex flex-col md:items-end justify-between gap-4">
       <nav aria-label="フッターメニュー" class="flex flex-wrap md:justify-end gap-x-6 gap-y-2">
         {links.map((l) => (
-          <a href={l.href} class="font-body text-ui-label text-sand hover:text-sand-deep transition-colors">{l.label}</a>
+          <a href={l.href} class="font-body text-ui-label text-on-dark hover:text-on-dark-muted transition-colors">{l.label}</a>
         ))}
       </nav>
-      <p class="font-body text-pill text-sand-deep tabular-nums">© {year} {SITE.name}</p>
+      <p class="font-body text-pill text-on-dark-muted tabular-nums">© {year} {SITE.name}</p>
     </div>
 
-    <div class="md:col-span-12 pt-6 border-t border-sand/15 grid grid-cols-1 sm:grid-cols-2 gap-2">
-      <p class="font-body text-pill text-sand-deep">※掲載記事の見出し・画像の著作権は各媒体に帰属します</p>
-      <p class="font-body text-pill text-sand-deep sm:text-right">※一部にアフィリエイト広告（PR）を含みます</p>
+    <div class="md:col-span-12 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <p class="font-body text-pill text-on-dark-muted">※掲載記事の見出し・画像の著作権は各媒体に帰属します</p>
+      <p class="font-body text-pill text-on-dark-muted sm:text-right">※一部にアフィリエイト広告（PR）を含みます</p>
     </div>
   </div>
 </footer>

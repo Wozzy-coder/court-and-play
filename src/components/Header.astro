@@ -27,17 +27,17 @@ const subnav = [
 ];
 ---
 
-<header class="sticky top-0 z-30 bg-sand">
+<header class="sticky top-0 z-30 bg-header text-on-dark">
   <!-- 上段（グローバルバー） -->
-  <div class="border-b border-ink/15">
+  <div class="border-b border-white/15">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="flex items-center justify-between py-4 gap-4">
         <a
           href={paths.home()}
-          class="flex flex-wrap items-baseline gap-x-3 gap-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta-pill rounded"
+          class="flex flex-wrap items-baseline gap-x-3 gap-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark rounded"
         >
-          <span class="font-headline text-card-title text-ink tracking-wider">{SITE.name}</span>
-          <span class="font-body text-pill text-muted-ink">{SITE.tagline}</span>
+          <span class="font-headline text-card-title text-on-dark tracking-wider">{SITE.name}</span>
+          <span class="font-body text-pill text-on-dark-muted">{SITE.tagline}</span>
         </a>
 
         <nav aria-label="グローバルナビゲーション" class="hidden md:flex items-center gap-7">
@@ -46,8 +46,8 @@ const subnav = [
               href={m.href}
               aria-current={m.key === active ? 'page' : undefined}
               class:list={[
-                'font-body text-ui-label hover:text-terracotta-pill transition-colors',
-                m.key === active ? 'text-terracotta-pill' : 'text-ink',
+                'py-1 border-b font-body text-ui-label text-on-dark transition-colors',
+                m.key === active ? 'border-on-dark' : 'border-transparent hover:border-on-dark-muted',
               ]}
             >{m.label}</a>
           ))}
@@ -59,7 +59,7 @@ const subnav = [
           aria-label="メニューを開く"
           aria-expanded="false"
           aria-controls="mobile-nav"
-          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-ink hover:bg-sand-soft transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-terracotta-pill"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-on-dark hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-dark"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
@@ -67,13 +67,13 @@ const subnav = [
         </button>
       </div>
 
-      <nav id="mobile-nav" aria-label="モバイルナビゲーション" class="hidden md:hidden pb-4 pt-2 border-t border-ink/10">
+      <nav id="mobile-nav" aria-label="モバイルナビゲーション" class="hidden md:hidden pb-4 pt-2 border-t border-white/15">
         <div class="grid grid-cols-1 gap-2">
           {menu.map((m) => (
             <a
               href={m.href}
               aria-current={m.key === active ? 'page' : undefined}
-              class="py-2 px-2 font-body text-ui-label text-ink hover:text-terracotta-pill"
+              class="py-2 px-2 font-body text-ui-label text-on-dark hover:text-on-dark-muted"
             >{m.label}</a>
           ))}
         </div>
@@ -82,18 +82,18 @@ const subnav = [
   </div>
 
   <!-- 下段（競技別サブナビゲーション） -->
-  <div class="bg-sand-soft/70 border-b border-ink/15">
+  <div class="border-b border-white/15">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <nav aria-label="競技別サブナビゲーション" class="flex items-center gap-6 overflow-x-auto no-scrollbar">
         {subnav.map((s, i) => (
           <>
-            {i > 0 && <span class="text-ink/20 select-none" aria-hidden="true">|</span>}
+            {i > 0 && <span class="text-white/30 select-none" aria-hidden="true">|</span>}
             <a
               href={s.href}
               aria-current={s.key === currentSport ? 'page' : undefined}
               class:list={[
                 'shrink-0 py-3 border-b-2 font-body text-ui-label transition-colors',
-                s.key === currentSport ? 'border-terracotta-pill text-ink' : 'border-transparent text-muted-ink hover:text-ink',
+                s.key === currentSport ? 'border-on-dark text-on-dark' : 'border-transparent text-on-dark hover:border-on-dark-muted',
               ]}
             >
               {s.label}
