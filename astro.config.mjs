@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import { externalLinks, affiliateSlots } from './src/lib/markdown-plugins.mjs';
 
 // ---------------------------------------------------------------
 // サイトURLはここで1か所だけ設定する。
@@ -34,6 +36,10 @@ export default defineConfig({
       filter: (page) => !DRAFT_PAGES.some((p) => page.endsWith(`${BASE}${p}`)),
     }),
   ],
+  markdown: {
+    // ガイド本文の外部リンクに target/rel を付け、{{AFFILIATE: …}} の目印を枠で表示する
+    processor: satteri({ hastPlugins: [externalLinks, affiliateSlots] }),
+  },
   vite: {
     plugins: [tailwindcss()],
   },

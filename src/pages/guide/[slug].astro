@@ -1,16 +1,39 @@
 ---
-// はじめてガイド（本文は後のフェーズで作る。今は見出しだけの仮ページ）
+// はじめてガイド。本文は src/content/guides/<slug>.md。
+// draft: true のあいだは公開サイトに「準備中」と表示する（npm run dev では本文を表示）。
+import { getEntry, render } from 'astro:content';
 import TextPage from '../../layouts/TextPage.astro';
 import { BEGINNER_GUIDES, type BeginnerGuide } from '../../config/guides';
 import { paths } from '../../lib/paths';
+import { showDrafts } from '../../lib/drafts';
 
 export function getStaticPaths() {
   return BEGINNER_GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
 }
 const { guide } = Astro.props as { guide: BeginnerGuide };
+const entry = await getEntry('guides', guide.slug);
+const published = !!entry && !entry.data.draft;
+const visible = !!entry && (published || showDrafts());
+const { Content } = visible && entry ? await render(entry) : { Content: null };
 ---
 
-<TextPage eyebrow={`BEGINNER'S GUIDE ${guide.number}`} title={guide.title} description={guide.description} lead={guide.description} noindex>
-  <p>このガイドは現在準備中です。公開まで、いましばらくお待ちください。</p>
-  <p><a href={paths.home()}>トップページへ戻る</a></p>
+<TextPage
+  eyebrow={`BEGINNER'S GUIDE ${guide.number}`}
+  title={entry?.data.title ?? guide.title}
+  description={entry?.data.description ?? guide.description}
+  lead={entry?.data.description ?? guide.description}
+  noindex={!published}
+>
+  {Content ? (
+    <>
+      {!published && <p class="draft-note">下書き（公開サイトには表示されません）</p>}
+      <Content />
+      {entry?.data.updated && <p class="text-meta text-muted-ink">最終更新 {entry.data.updated.toISOString().slice(0, 10).replaceAll('-', '.')}</p>}
+    </>
+  ) : (
+    <>
+      <p>このガイドは現在準備中です。公開まで、いましばらくお待ちください。</p>
+      <p><a href={paths.home()}>トップページへ戻る</a></p>
+    </>
+  )}
 </TextPage>

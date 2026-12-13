@@ -1,4 +1,5 @@
-// はじめてガイドと、ギアのPRガイドの一覧（本文は後のフェーズで作る）
+// はじめてガイドと、ギアのPRガイドの一覧（カード表示用）。
+// 本文は src/content/guides/ と src/content/gear/ の Markdown。
 
 export interface BeginnerGuide {
   slug: string;
@@ -21,7 +22,7 @@ export const BEGINNER_GUIDES: BeginnerGuide[] = [
     slug: 'padel',
     number: '02',
     title: 'パデルとは',
-    description: 'ガラス壁を使う楽しさと、スペイン発祥の社交的な魅力。',
+    description: 'ガラス壁を使う楽しさと、いつも2対2で楽しむ社交的な魅力。',
     accent: 'padel',
   },
   {

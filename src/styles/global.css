@@ -127,4 +127,40 @@
     font-size: var(--text-ui-label);
     color: var(--color-muted-ink);
   }
+  & strong {
+    font-weight: 700;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-ui-label);
+  }
+  & th,
+  & td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid color-mix(in oklab, var(--color-ink) 15%, transparent);
+  }
+  & th {
+    background: var(--color-sand-soft);
+    font-weight: 700;
+  }
+  /* 商品リンクを入れる場所の目印（下書き確認用） */
+  & .affiliate-slot {
+    padding: 0.75rem 1rem;
+    border: 1px dashed color-mix(in oklab, var(--color-ink) 35%, transparent);
+    border-radius: 0.375rem;
+    font-size: var(--text-ui-label);
+    color: var(--color-muted-ink);
+  }
+  /* 下書き表示中の注意書き（npm run dev のときだけ表示） */
+  & .draft-note {
+    width: fit-content;
+    padding: 0.25rem 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--color-sand-soft);
+    font-size: var(--text-ui-label);
+    color: var(--color-muted-ink);
+  }
 }
