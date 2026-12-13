@@ -8,10 +8,12 @@
   "date": "2026-12-13T04:57:39+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-13T06:59:00+09:00"
+  "collected": "2026-12-13T06:59:00+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "abab5879337e",
@@ -25,7 +27,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/PIckleball-Slam-5.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/PIckleball-Slam-5.png",
+  "image_status": "ok"
  },
  {
   "id": "8fbfbdb905e1",
@@ -39,7 +43,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/ignatowich-RPM-paddle-1.jpg",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/ignatowich-RPM-paddle-1.jpg",
+  "image_status": "ok"
  },
  {
   "id": "c993b317b0ae",
@@ -50,10 +56,12 @@
   "date": "2026-12-11T11:29:34+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "8549f99e2a40",
@@ -64,10 +72,12 @@
   "date": "2026-12-11T09:50:38+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "187734638717",
@@ -81,7 +91,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/What-Did-I-Miss---Hollywood-graphic-2400x1200.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/What-Did-I-Miss---Hollywood-graphic-2400x1200.png",
+  "image_status": "ok"
  },
  {
   "id": "2d9ee81ebac1",
@@ -95,7 +107,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Ben-Johns-100-million-paddle.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Ben-Johns-100-million-paddle.png",
+  "image_status": "ok"
  },
  {
   "id": "bf2d9263977a",
@@ -106,10 +120,12 @@
   "date": "2026-12-10T16:20:02+09:00",
   "sport": "squash",
   "category": "news",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "e83db37c3f36",
@@ -123,7 +139,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Franklin-WHIP-Pickleball-Paddles-1.jpg",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Franklin-WHIP-Pickleball-Paddles-1.jpg",
+  "image_status": "ok"
  },
  {
   "id": "ec72faef2d47",
@@ -137,7 +155,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Cypher-pickleball-shoes.jpg",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Cypher-pickleball-shoes.jpg",
+  "image_status": "ok"
  },
  {
   "id": "e1a1c4e00dff",
@@ -148,10 +168,12 @@
   "date": "2026-12-10T00:00:44+09:00",
   "sport": "squash",
   "category": "news",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "3975cc77a0b6",
@@ -165,7 +187,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Neon-Pickleball-and-Shadowed-Baseball.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Neon-Pickleball-and-Shadowed-Baseball.png",
+  "image_status": "ok"
  },
  {
   "id": "9476cb9763c4",
@@ -176,10 +200,12 @@
   "date": "2026-12-09T17:24:27+09:00",
   "sport": "squash",
   "category": "news",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "c385b04e4bc9",
@@ -193,7 +219,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Pickleball-Backflip-Winner.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/Pickleball-Backflip-Winner.png",
+  "image_status": "ok"
  },
  {
   "id": "a4a4d1d87a1f",
@@ -207,7 +235,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/2.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/2.png",
+  "image_status": "ok"
  },
  {
   "id": "6fa540e5dc09",
@@ -221,7 +251,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/2026/12/Untitled-design--3-.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/2026/12/Untitled-design--3-.png",
+  "image_status": "ok"
  },
  {
   "id": "b4d82691f81a",
@@ -232,10 +264,12 @@
   "date": "2026-12-07T17:45:58+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "1ca0ebb68683",
@@ -246,10 +280,12 @@
   "date": "2026-12-07T12:33:41+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "9218c2a99085",
@@ -260,10 +296,12 @@
   "date": "2026-12-07T09:56:18+09:00",
   "sport": "squash",
   "category": "news",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "93863c1e0978",
@@ -277,7 +315,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/2026/12/6abbdbd077a0975ebca3b2b4_APP-Tour-Default-OG-1200x630.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/2026/12/6abbdbd077a0975ebca3b2b4_APP-Tour-Default-OG-1200x630.png",
+  "image_status": "ok"
  },
  {
   "id": "4654c84a93cb",
@@ -291,7 +331,9 @@
   "image": "https://i.ytimg.com/vi/Lo-gUZ9xbYg/maxresdefault.jpg",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://i.ytimg.com/vi/Lo-gUZ9xbYg/maxresdefault.jpg",
+  "image_status": "ok"
  },
  {
   "id": "ed11112a5156",
@@ -305,7 +347,9 @@
   "image": "https://i.ytimg.com/vi/IatM05IJ624/maxresdefault.jpg",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://i.ytimg.com/vi/IatM05IJ624/maxresdefault.jpg",
+  "image_status": "ok"
  },
  {
   "id": "d4f8c016da44",
@@ -319,7 +363,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/ALREADY-WASHED_.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/12/ALREADY-WASHED_.png",
+  "image_status": "ok"
  },
  {
   "id": "979855166583",
@@ -333,7 +379,9 @@
   "image": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/11/Good-Get-Hero.png",
   "image_checked": true,
   "feed": "The Dink",
-  "collected": "2026-12-12T13:54:28+09:00"
+  "collected": "2026-12-12T13:54:28+09:00",
+  "image_candidate": "https://storage.ghost.io/c/45/ce/45ce2f4d-9511-4400-98d3-c405b89e366a/content/images/size/w1200/2026/11/Good-Get-Hero.png",
+  "image_status": "ok"
  },
  {
   "id": "06fd4f722663",
@@ -344,10 +392,12 @@
   "date": "2026-12-03T17:05:54+09:00",
   "sport": "squash",
   "category": "event",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "4d7843212005",
@@ -358,10 +408,12 @@
   "date": "2026-12-02T16:50:20+09:00",
   "sport": "squash",
   "category": "news",
-  "image": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本スカッシュ協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://squash.or.jp/common/img/img_fb.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "0eb4afbdfb21",
@@ -375,7 +427,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/32/144389-32-3de95494f20dba43b29b6a5841a540a8-1182x1585.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/32/144389-32-3de95494f20dba43b29b6a5841a540a8-1182x1585.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "06e57b6c19c0",
@@ -389,7 +443,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/152/23667-152-6b389896fbda2385ea72af4805d93027-3162x1446.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/152/23667-152-6b389896fbda2385ea72af4805d93027-3162x1446.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "7b319b47c338",
@@ -400,10 +456,12 @@
   "date": "2026-10-29T19:00:05+09:00",
   "sport": "padel",
   "category": "news",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "6e50c032d67e",
@@ -414,10 +472,12 @@
   "date": "2026-10-17T19:28:04+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "f377f9a254bb",
@@ -428,10 +488,12 @@
   "date": "2026-10-14T11:14:57+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "c515ae3655a3",
@@ -442,10 +504,12 @@
   "date": "2026-10-04T17:27:13+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "06fcf20fc38e",
@@ -459,7 +523,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/29/144389-29-3acae93f96d067b715beada9da22237d-3000x2001.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/29/144389-29-3acae93f96d067b715beada9da22237d-3000x2001.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "71c161ef3d9f",
@@ -470,10 +536,12 @@
   "date": "2026-09-13T22:00:06+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "8af80b5920df",
@@ -484,10 +552,12 @@
   "date": "2026-08-07T14:39:40+09:00",
   "sport": "padel",
   "category": "news",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "e1adf5f61eed",
@@ -498,10 +568,12 @@
   "date": "2026-07-25T21:18:36+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "dd8875f2aa4e",
@@ -512,10 +584,12 @@
   "date": "2026-07-22T10:21:12+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "fe22619daa4e",
@@ -526,10 +600,12 @@
   "date": "2026-07-21T00:11:17+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "0ee09d1ef363",
@@ -540,10 +616,12 @@
   "date": "2026-07-19T15:59:44+09:00",
   "sport": "padel",
   "category": "event",
-  "image": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image": "",
   "image_checked": true,
   "feed": "日本パデル協会",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://www.japanpadel.com/wp-content/uploads/2020/07/JPA-1100x660-1.jpg",
+  "image_status": "共通画像"
  },
  {
   "id": "95e0bae62908",
@@ -557,7 +635,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/28/144389-28-97b8d702baead88eb3de9cefc216c472-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/28/144389-28-97b8d702baead88eb3de9cefc216c472-3900x3900.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "8aa26c044117",
@@ -571,7 +651,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/150/23667-150-11205dd8a6a262ffbf2526895a31e53a-414x406.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/150/23667-150-11205dd8a6a262ffbf2526895a31e53a-414x406.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "ba90147a5c34",
@@ -585,7 +667,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/149/23667-149-df4bffed2cfbce578a88ac74f8621aef-1287x496.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/149/23667-149-df4bffed2cfbce578a88ac74f8621aef-1287x496.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "396322d4dc9d",
@@ -599,7 +683,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/27/144389-27-45aa0c6c0710ce25d44261fde7eea447-1535x1024.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/27/144389-27-45aa0c6c0710ce25d44261fde7eea447-1535x1024.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "764024aaf718",
@@ -613,7 +699,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/25/144389-25-1310c8bd9428469683bf5d2795f96fa3-1280x507.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/25/144389-25-1310c8bd9428469683bf5d2795f96fa3-1280x507.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "290a968988c2",
@@ -627,7 +715,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/148/23667-148-d5f78ab6186e5d7ef3747b0683facd77-1424x745.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/148/23667-148-d5f78ab6186e5d7ef3747b0683facd77-1424x745.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "d4f06b211c83",
@@ -641,7 +731,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/147/23667-147-7141fe6f8d83b272687eb0fd6a54fd53-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/147/23667-147-7141fe6f8d83b272687eb0fd6a54fd53-3900x2600.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "ef44a44b792d",
@@ -655,7 +747,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/146/23667-146-02d4fcc13b1ef7d89c13a6340bfd08c6-170x80.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/146/23667-146-02d4fcc13b1ef7d89c13a6340bfd08c6-170x80.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "200a54c22f04",
@@ -669,7 +763,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/145/23667-145-5f9c1279761a226c50b3055dfc1a952d-1428x748.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/145/23667-145-5f9c1279761a226c50b3055dfc1a952d-1428x748.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "7307abde80bf",
@@ -683,7 +779,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/24/144389-24-213f1396e236cecbedb584d55ae1f73a-954x1000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/24/144389-24-213f1396e236cecbedb584d55ae1f73a-954x1000.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "ce40b0b47a63",
@@ -697,7 +795,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/144/23667-144-d19d4d5ced2c274fc517b6cbc721611c-1428x748.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/144/23667-144-d19d4d5ced2c274fc517b6cbc721611c-1428x748.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "5ca38be140fa",
@@ -711,7 +811,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/142/23667-142-55cef05a1634081edc91bdd623dc36ec-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/142/23667-142-55cef05a1634081edc91bdd623dc36ec-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "d60c699e63a9",
@@ -725,7 +827,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/23667/143/23667-143-00dc32d4572fea5c4b19829d84312b85-1376x768.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（日本パデル協会）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/23667/143/23667-143-00dc32d4572fea5c4b19829d84312b85-1376x768.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "b2165e4cf268",
@@ -739,7 +843,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/22/144389-22-4a486a739fe372da21c6ad69638e3282-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/22/144389-22-4a486a739fe372da21c6ad69638e3282-1477x1108.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "dc551331f2b9",
@@ -753,7 +859,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/21/144389-21-156e575742cd4fe8ada675b03af00a75-1536x1024.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/21/144389-21-156e575742cd4fe8ada675b03af00a75-1536x1024.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "c0165e45fa0d",
@@ -767,7 +875,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/20/144389-20-55d76a01aae45077ff0a6a17b1b260ed-1080x1440.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/20/144389-20-55d76a01aae45077ff0a6a17b1b260ed-1080x1440.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "2a335ee45ad3",
@@ -781,7 +891,9 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/19/144389-19-dfea42dd13b6c6d0287e2d1ead1e4c95-1590x302.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/19/144389-19-dfea42dd13b6c6d0287e2d1ead1e4c95-1590x302.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  },
  {
   "id": "3eb51b654063",
@@ -795,6 +907,8 @@
   "image": "https://prcdn.freetls.fastly.net/release_image/144389/18/144389-18-4c418623215fd56228ff63b8960f6f36-1240x550.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
   "image_checked": true,
   "feed": "PR TIMES（ピックルボール日本連盟）",
-  "collected": "2026-12-12T14:15:01+09:00"
+  "collected": "2026-12-12T14:15:01+09:00",
+  "image_candidate": "https://prcdn.freetls.fastly.net/release_image/144389/18/144389-18-4c418623215fd56228ff63b8960f6f36-1240x550.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260",
+  "image_status": "ok"
  }
 ]
