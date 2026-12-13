@@ -1,0 +1,33 @@
+---
+// まとめ記事の題字の帯。上下を太さの違う2本の罫線（上3px・下1px）で挟み、
+// 左に「DAILY DIGEST」、中央に日付、右に朝刊・夕刊。その下にまとめのタイトル。
+import { newspaperDate, editionLabel, type Digest } from '../../lib/digests';
+
+interface Props {
+  digest: Digest;
+  /** タイトルの見出しレベル（個別ページは 1） */
+  level?: 1 | 2;
+  /** タイトルのリンク先（トップページでは個別ページへ） */
+  href?: string;
+  id?: string;
+}
+const { digest, level = 2, href, id } = Astro.props;
+const Title = level === 1 ? 'h1' : 'h2';
+const edition = editionLabel(digest.slot);
+---
+
+<header>
+  <div class="grid grid-cols-[auto_1fr_auto] sm:grid-cols-[1fr_auto_1fr] items-center gap-3 border-t-[3px] border-b border-header py-2.5 font-body">
+    <p class="leading-tight whitespace-nowrap">
+      <span class="block text-[11px] sm:text-[13px] font-bold tracking-[0.12em] sm:tracking-[0.2em] text-ink">DAILY DIGEST</span>
+      <span class="block text-[11px] sm:text-pill text-muted-ink">デイリーダイジェスト</span>
+    </p>
+    <p class="text-[13px] sm:text-ui-label text-ink tabular-nums text-center">
+      <time datetime={digest.published}>{newspaperDate(digest.published)}</time>
+    </p>
+    <p class="text-right text-[15px] sm:text-card-title font-bold text-ink">{edition}</p>
+  </div>
+  <Title id={id} class="mt-4 font-headline font-bold text-[20px] lg:text-[22px] leading-[1.4] text-ink lg:truncate" title={digest.title}>
+    {href ? <a href={href} class="hover:text-terracotta-pill transition-colors">{digest.title}</a> : digest.title}
+  </Title>
+</header>

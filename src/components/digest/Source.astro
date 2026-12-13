@@ -1,0 +1,15 @@
+---
+// まとめ記事の各項目の出典（媒体名と元記事へのリンク）
+import type { DigestItem } from '../../lib/digests';
+interface Props {
+  item: DigestItem;
+}
+const { item } = Astro.props;
+---
+
+<p class="font-body text-ui-label text-muted-ink">
+  出典：
+  <a href={item.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-terracotta-pill">
+    {item.source || '元記事'}<span aria-hidden="true"> ↗</span><span class="sr-only">（元記事を新しいタブで開く）</span>
+  </a>
+</p>

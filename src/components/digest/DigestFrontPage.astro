@@ -1,0 +1,131 @@
+---
+// トップページの一番上に出す、最新のまとめ記事（新聞の1面のような組み方）。
+// PC（lg 以上）: 左4カラム＝トップ記事、中央5カラム＝写真付き記事、右3カラム＝そのほかの話題。その下に残りの見出しを4列で。
+// スマホ: 題字 → 写真 → トップ記事 → そのほかの話題 → 残りの見出し（5本まで）。
+// 見出しはすべて個別ページの該当箇所（#item-番号）へのリンク。外部の元記事へのリンクは画像と出典だけ。
+import SportPill from '../SportPill.astro';
+import ArticleImage from '../ArticleImage.astro';
+import DigestMasthead from './DigestMasthead.astro';
+import RegionTag from './RegionTag.astro';
+import { digestSport, imageFor, itemAnchor, leadSentences, type Digest, type DigestItem } from '../../lib/digests';
+import { paths } from '../../lib/paths';
+
+interface Props {
+  digest: Digest;
+}
+const { digest } = Astro.props;
+const page = paths.digest(digest.id);
+
+type Entry = { item: DigestItem; n: number; href: string; sport?: string; image: string };
+const entries: Entry[] = digest.items.map((item, i) => ({
+  item,
+  n: i + 1,
+  href: `${page}#${itemAnchor(i + 1)}`,
+  sport: digestSport(item.sport)?.key,
+  image: imageFor(item.url),
+}));
+
+const top = entries[0];
+// 写真：トップ記事に画像があればそれ、無ければ画像のある次の記事。どれにも無ければトップ記事（競技色の図形を表示）
+const photo = entries.find((e) => e.image) ?? top;
+const rest = entries.filter((e) => e !== top && e !== photo);
+const others = rest.slice(0, 4);
+const remaining = rest.slice(4);
+const PC_MAX = 8;
+const SP_MAX = 5;
+---
+
+{top && (
+  <section aria-labelledby="heading-digest" class="py-10 lg:py-12 border-b border-line">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <DigestMasthead digest={digest} href={page} id="heading-digest" />
+
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0">
+        {/* トップ記事 */}
+        <article class="order-2 lg:order-1 lg:col-span-4 lg:pr-7 grid grid-cols-1 gap-4 content-start">
+          {top.sport && <div><SportPill sport={top.sport} /></div>}
+          <h3 class="font-headline font-bold text-[24px] lg:text-[32px] leading-[1.3] text-ink">
+            <a href={top.href} class="hover:text-terracotta-pill transition-colors">{top.item.heading}</a>
+          </h3>
+          {top.item.body && <p class="font-body text-body-base text-muted-ink">{leadSentences(top.item.body)}</p>}
+          <a href={page} class="w-fit font-body text-ui-label font-bold text-ink underline underline-offset-4 hover:text-terracotta-pill">全文を読む →</a>
+        </article>
+
+        {/* 写真付き記事 */}
+        <article class="order-1 lg:order-2 lg:col-span-5 lg:px-7 lg:border-l border-line content-start">
+          <figure>
+            <ArticleImage
+              src={photo.image}
+              alt={photo.item.heading}
+              sport={photo.sport ?? ''}
+              href={photo.image ? photo.item.url : undefined}
+              iconWidth={120}
+              hoverClass=""
+              priority="high"
+              sizes="(min-width: 1024px) 480px, 100vw"
+              aspect="aspect-[3/2]"
+            />
+            {photo.image && (
+              <figcaption class="mt-1.5 font-body text-pill text-muted-ink">
+                写真：<a href={photo.item.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-ink">{photo.item.source || '元記事'}<span class="sr-only">（元記事を新しいタブで開く）</span></a>
+              </figcaption>
+            )}
+          </figure>
+          <div class="mt-3 bg-surface px-5 py-5 grid grid-cols-1 gap-3 justify-items-center text-center">
+            {photo.sport && <SportPill sport={photo.sport} />}
+            <h3 class="font-headline font-bold text-card-title text-ink">
+              <a href={photo.href} class="hover:text-terracotta-pill transition-colors">{photo.item.heading}</a>
+            </h3>
+          </div>
+        </article>
+
+        {/* そのほかの話題 */}
+        {others.length > 0 && (
+          <section aria-labelledby="heading-digest-others" class="order-3 lg:col-span-3 lg:pl-7 lg:border-l border-line border-t lg:border-t-0 pt-6 lg:pt-0">
+            <h3 id="heading-digest-others" class="font-body text-ui-label font-bold text-ink pb-2 border-b-2 border-header">そのほかの話題</h3>
+            <ul class="divide-y divide-line">
+              {others.map((e) => (
+                <li class="py-4 grid grid-cols-1 gap-2">
+                  <div class="flex items-center gap-2">
+                    {e.sport && <SportPill sport={e.sport} />}
+                    <RegionTag region={e.item.region} />
+                  </div>
+                  <a href={e.href} class="font-headline font-bold text-sub-title text-ink hover:text-terracotta-pill transition-colors">{e.item.heading}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      {/* 残りの見出し（PCは4列で最大8本、スマホは最大5本） */}
+      {remaining.length > 0 && (
+        <section aria-label="ほかの見出し" class="mt-8 lg:mt-10">
+          <ul class="grid grid-cols-1 lg:grid-cols-4 border-t border-header">
+            {remaining.slice(0, PC_MAX).map((e, i) => (
+              <li class:list={['py-4 border-b border-line grid grid-cols-1 gap-2 content-start lg:px-5 lg:border-l lg:nth-[4n+1]:border-l-0 lg:nth-[4n+1]:pl-0', { 'max-lg:hidden': i >= SP_MAX }]}>
+                <div class="flex items-center gap-2">
+                  {e.sport && <SportPill sport={e.sport} />}
+                  <RegionTag region={e.item.region} />
+                </div>
+                <a href={e.href} class="font-headline font-bold text-sub-title text-ink hover:text-terracotta-pill transition-colors">{e.item.heading}</a>
+              </li>
+            ))}
+          </ul>
+          {remaining.length > SP_MAX && (
+            <p class:list={['mt-4 font-body text-ui-label', { 'lg:hidden': remaining.length <= PC_MAX }]}>
+              <a href={page} class="text-ink underline underline-offset-4 hover:text-terracotta-pill">
+                ほか<span class="lg:hidden">{remaining.length - SP_MAX}</span><span class="max-lg:hidden">{remaining.length - PC_MAX}</span>本は全文で →
+              </a>
+            </p>
+          )}
+        </section>
+      )}
+
+      <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-x-6 gap-y-2 font-body text-pill text-muted-ink">
+        {digest.ai_generated && <p>AIが自動作成したまとめ記事です。誤りは<a href={paths.contact()} class="underline underline-offset-2 text-ink hover:text-terracotta-pill">お問い合わせ</a>からお知らせください</p>}
+        <a href={paths.digests()} class="text-ui-label text-ink underline underline-offset-4 hover:text-terracotta-pill">過去のまとめ一覧 →</a>
+      </div>
+    </div>
+  </section>
+)}

@@ -1,5 +1,6 @@
 // まとめ記事（data/digests/*.json）を読み込む。フォルダが空でも動く。
 import { findSport } from '../config/sports';
+import collected from '../../data/items.json';
 
 export interface DigestItem {
   region: string;
@@ -96,3 +97,40 @@ export function slotLabel(slot: string): string {
 
 /** 競技キーが分からないときは undefined（ラベルを出さない） */
 export const digestSport = (key: string) => findSport(key);
+
+// ---------------------------------------------------------------- 新聞風レイアウト用
+
+const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
+/** 2026-12-14T09:00:00+09:00 → 2026年12月14日（月）（日本時間） */
+export function newspaperDate(published: string): string {
+  const d = new Date(Date.parse(published) + 9 * 3600 * 1000);
+  return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${WEEKDAYS[d.getUTCDay()]}）`;
+}
+
+/** am → 朝刊、pm → 夕刊 */
+export function editionLabel(slot: string): string {
+  return slot === 'am' ? '朝刊' : slot === 'pm' ? '夕刊' : '';
+}
+
+export const regionLabel = (region: string) => (region === 'jp' ? '国内' : '海外');
+
+/** 本文（自社が書いた文章）の最初の n 文 */
+export function leadSentences(body: string, n = 3): string {
+  const sentences = body.replace(/\s*\n+\s*/g, '').match(/[^。！？]+[。！？]?/g) ?? [];
+  return sentences.slice(0, n).join('');
+}
+
+/** まとめ記事の中の位置（1から）。記事内リンク #item-番号 に使う */
+export const itemAnchor = (n: number) => `item-${n}`;
+
+/**
+ * 元記事の画像URL。data/items.json で URL が一致する記事の画像URLをそのまま返す（保存・複製しない）。
+ * 共通画像・画像停止の媒体などで画像が無いときは空文字。
+ */
+const IMAGE_BY_URL = new Map(
+  (collected as { url: string; image?: string; source_url?: string }[])
+    .filter((i) => i.image)
+    .map((i) => [i.url, i.image!] as const),
+);
+export const imageFor = (url: string): string => IMAGE_BY_URL.get(url) ?? '';

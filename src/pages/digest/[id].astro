@@ -1,10 +1,17 @@
 ---
-// まとめ記事の個別ページ
+// まとめ記事の個別ページ（新聞風）。題字の帯 → 注意書き → 1本目（大きな写真と大見出し）→ 国内・海外の記事。
+// 各記事に id="item-番号"。画像は data/items.json の元記事の画像URLを直接表示し、媒体名と元記事リンクを付ける。
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
+import SportPill from '../../components/SportPill.astro';
+import ArticleImage from '../../components/ArticleImage.astro';
 import DigestNotice from '../../components/DigestNotice.astro';
-import DigestItems from '../../components/DigestItems.astro';
-import { getDigests, formatDigestDate, slotLabel, type Digest } from '../../lib/digests';
+import DigestMasthead from '../../components/digest/DigestMasthead.astro';
+import RegionTag from '../../components/digest/RegionTag.astro';
+import Source from '../../components/digest/Source.astro';
+import {
+  getDigests, digestSport, imageFor, itemAnchor, newspaperDate, editionLabel, regionLabel,
+  type Digest, type DigestItem,
+} from '../../lib/digests';
 import { paths } from '../../lib/paths';
 
 export function getStaticPaths() {
@@ -15,25 +22,98 @@ export function getStaticPaths() {
   }));
 }
 const { digest, newer, older } = Astro.props as { digest: Digest; newer?: Digest; older?: Digest };
-const date = `${formatDigestDate(digest.published)}　${slotLabel(digest.slot)}`;
+
+type Entry = { item: DigestItem; n: number; sport?: string; image: string; paras: string[] };
+const entries: Entry[] = digest.items.map((item, i) => ({
+  item,
+  n: i + 1,
+  sport: digestSport(item.sport)?.key,
+  image: imageFor(item.url),
+  paras: item.body ? item.body.split(/\n+/) : [],
+}));
+const [lead, ...rest] = entries;
+const groups = [
+  { key: 'jp', label: regionLabel('jp'), entries: rest.filter((e) => e.item.region === 'jp') },
+  { key: 'overseas', label: regionLabel('overseas'), entries: rest.filter((e) => e.item.region !== 'jp') },
+].filter((g) => g.entries.length > 0);
+const num = (n: number) => String(n).padStart(2, '0');
+const description = digest.intro || `${newspaperDate(digest.published)}${editionLabel(digest.slot)}のニュースまとめ`;
 ---
 
-<SiteLayout title={digest.title} description={digest.intro || `${date}のニュースまとめ`} type="article" publishedTime={digest.published}>
-  <PageIntro eyebrow="DAILY DIGEST" title={digest.title}>
-    <p class="font-body text-ui-label text-muted-ink tabular-nums"><time datetime={digest.published}>{date}</time></p>
-    <DigestNotice aiGenerated={digest.ai_generated} />
-    {digest.intro && <p class="font-body text-body-base text-ink max-w-prose text-pretty">{digest.intro}</p>}
-  </PageIntro>
-  <section class="py-12 lg:py-16">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-    <div class="max-w-3xl grid grid-cols-1 gap-12">
-      <DigestItems items={digest.items} level={2} />
-      <nav aria-label="ほかのまとめ" class="flex flex-wrap justify-between gap-4 pt-6 border-t border-line font-body text-ui-label">
-        {newer ? <a href={paths.digest(newer.id)} class="text-ink hover:text-terracotta-pill">← 新しいまとめ</a> : <span></span>}
-        <a href={paths.digests()} class="text-ink hover:text-terracotta-pill">まとめ一覧</a>
-        {older ? <a href={paths.digest(older.id)} class="text-ink hover:text-terracotta-pill">前のまとめ →</a> : <span></span>}
-      </nav>
+<SiteLayout title={digest.title} description={description} type="article" publishedTime={digest.published}>
+  <article class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-12">
+    <DigestMasthead digest={digest} level={1} />
+    <div class="mt-5 grid grid-cols-1 gap-4">
+      <DigestNotice aiGenerated={digest.ai_generated} />
+      {digest.intro && <p class="font-body text-body-base text-muted-ink max-w-[40em]">{digest.intro}</p>}
     </div>
-    </div>
-  </section>
+
+    {lead && (
+      <section id={itemAnchor(lead.n)} class="mt-8 pt-8 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 scroll-mt-32">
+        <figure class="lg:col-span-7">
+          <ArticleImage
+            src={lead.image}
+            alt={lead.item.heading}
+            sport={lead.sport ?? ''}
+            href={lead.image ? lead.item.url : undefined}
+            iconWidth={140}
+            hoverClass=""
+            priority="high"
+            sizes="(min-width: 1024px) 640px, 100vw"
+            aspect="aspect-[3/2]"
+          />
+          {lead.image && (
+            <figcaption class="mt-1.5 font-body text-pill text-muted-ink">写真：{lead.item.source || '元記事'}</figcaption>
+          )}
+        </figure>
+        <div class="lg:col-span-5 grid grid-cols-1 gap-4 content-start">
+          <div class="flex items-center gap-3">
+            <span class="font-headline font-bold text-card-title text-ink tabular-nums">{num(lead.n)}</span>
+            {lead.sport && <SportPill sport={lead.sport} />}
+            <RegionTag region={lead.item.region} />
+          </div>
+          <h2 class="font-headline font-bold text-[24px] lg:text-[32px] leading-[1.3] text-ink">{lead.item.heading}</h2>
+          {lead.paras.map((p) => <p class="font-body text-body-base text-ink max-w-[40em]">{p}</p>)}
+          <Source item={lead.item} />
+        </div>
+      </section>
+    )}
+
+    {groups.map((g) => (
+      <section aria-labelledby={`region-${g.key}`} class="mt-12">
+        <h2 id={`region-${g.key}`} class="font-headline font-bold text-card-title text-ink pb-2 border-b-2 border-header">{g.label}</h2>
+        <ol class="divide-y divide-line">
+          {g.entries.map((e) => (
+            <li id={itemAnchor(e.n)} class="py-7 scroll-mt-32 grid grid-cols-1 sm:grid-cols-[3rem_1fr] gap-x-4 gap-y-3">
+              <span class="font-headline font-bold text-card-title text-muted-ink tabular-nums" aria-hidden="true">{num(e.n)}</span>
+              <div class:list={['grid grid-cols-1 gap-4', { 'lg:grid-cols-[minmax(0,40em)_200px] lg:gap-x-8': e.image }]}>
+                {e.image && (
+                  <figure class="lg:col-start-2 lg:row-start-1 lg:row-span-2 w-full max-w-[320px] lg:max-w-none">
+                    <ArticleImage src={e.image} alt={e.item.heading} sport={e.sport ?? ''} href={e.item.url} hoverClass="" sizes="(min-width: 1024px) 200px, 320px" />
+                    <figcaption class="mt-1 font-body text-pill text-muted-ink">写真：{e.item.source || '元記事'}</figcaption>
+                  </figure>
+                )}
+                <div class="lg:col-start-1 lg:row-start-1 grid grid-cols-1 gap-3 max-w-[40em] content-start">
+                  <div class="flex items-center gap-2">
+                    <span class="sr-only">{e.n}本目</span>
+                    {e.sport && <SportPill sport={e.sport} />}
+                    <RegionTag region={e.item.region} />
+                  </div>
+                  <h3 class="font-headline font-bold text-card-title text-ink">{e.item.heading}</h3>
+                  {e.paras.map((p) => <p class="font-body text-body-base text-ink">{p}</p>)}
+                  <Source item={e.item} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    <nav aria-label="ほかのまとめ" class="mt-10 flex flex-wrap justify-between gap-4 pt-6 border-t border-line font-body text-ui-label">
+      {newer ? <a href={paths.digest(newer.id)} class="text-ink hover:text-terracotta-pill">← 新しいまとめ</a> : <span></span>}
+      <a href={paths.digests()} class="text-ink hover:text-terracotta-pill">まとめ一覧</a>
+      {older ? <a href={paths.digest(older.id)} class="text-ink hover:text-terracotta-pill">前のまとめ →</a> : <span></span>}
+    </nav>
+  </article>
 </SiteLayout>

@@ -1,0 +1,10 @@
+---
+// 「国内」「海外」の小さな表示
+import { regionLabel } from '../../lib/digests';
+interface Props {
+  region: string;
+}
+const { region } = Astro.props;
+---
+
+<span class="inline-block px-1.5 border border-line rounded-sm font-body text-pill text-muted-ink">{regionLabel(region)}</span>
