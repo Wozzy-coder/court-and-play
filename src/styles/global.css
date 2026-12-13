@@ -19,8 +19,9 @@
   --color-mustard-pill: #7A5B22;
 
   /* 書体 */
-  --font-headline: "Zen Maru Gothic", sans-serif;
-  --font-body: "Zen Kaku Gothic New", sans-serif;
+  /* 見出し・本文とも Noto Sans JP。読み込む太さは 400（本文）と 700（見出し）だけ */
+  --font-headline: "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", sans-serif;
 
   /* 文字サイズ */
   --text-lead-title: 26px;
@@ -50,16 +51,16 @@
 
   --text-ui-label: 14px;
   --text-ui-label--line-height: 20px;
-  --text-ui-label--font-weight: 500;
+  --text-ui-label--font-weight: 400;
 
   --text-eyebrow: 12px;
   --text-eyebrow--line-height: 16px;
   --text-eyebrow--letter-spacing: 0.2em;
-  --text-eyebrow--font-weight: 500;
+  --text-eyebrow--font-weight: 400;
 
   --text-pill: 12px;
   --text-pill--line-height: 16px;
-  --text-pill--font-weight: 500;
+  --text-pill--font-weight: 400;
 }
 
 @layer base {
