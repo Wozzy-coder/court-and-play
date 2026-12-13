@@ -17,6 +17,17 @@ const SITE = 'https://wozzy-coder.github.io';
 const BASE = '/court-and-play';
 
 // 本文が準備中（noindex）のページはサイトマップに載せない。本文を公開したら、ここから外す。
+// @astrojs/sitemap は sitemap-index.xml を作る。分かりやすい sitemap.xml という名前でも置く（中身は同じ）。
+const sitemapAlias = {
+  name: 'sitemap-alias',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      const index = new URL('sitemap-index.xml', dir);
+      if (fs.existsSync(index)) fs.copyFileSync(index, new URL('sitemap.xml', dir));
+    },
+  },
+};
+
 // まとめ記事がまだ1本も無いあいだは、一覧ページ（noindex）をサイトマップに載せない。
 const HAS_DIGESTS = fs.existsSync('data/digests') && fs.readdirSync('data/digests').some((f) => f.endsWith('.json'));
 
@@ -37,6 +48,7 @@ export default defineConfig({
         !DRAFT_PAGES.some((p) => page.endsWith(`${BASE}${p}`)) &&
         (HAS_DIGESTS || !page.endsWith(`${BASE}/digest/`)),
     }),
+    sitemapAlias, // sitemap() の後に置く（sitemap-index.xml ができてから複製する）
   ],
   markdown: {
     // ガイド本文の外部リンクに target/rel を付け、{{AFFILIATE: …}} の目印を枠で表示し、HTMLコメント（編集メモ）を出力しない

@@ -1,40 +1,49 @@
 ---
 import '../styles/global.css';
+import Analytics from '../components/Analytics.astro';
+import { SITE } from '../config/site';
 
 export interface Props {
   /** ページタイトル（サイト名は自動で後ろに付く） */
   title?: string;
   /** ページの説明（meta description / og:description） */
   description?: string;
-  /** OGP画像。サイト内の画像パス（例: /og/default.png）または絶対URL */
+  /** OGP画像。サイト内の画像パス（例: /og/default.png）または絶対URL。省略時はサイト共通の画像 */
   image?: string;
+  /** OGP画像の代替テキスト */
+  imageAlt?: string;
   /** canonical URL。省略時は現在のページのURL */
   canonical?: string;
   /** og:type */
   type?: 'website' | 'article';
   /** 検索エンジンに載せないページなら true */
   noindex?: boolean;
+  /** 記事の公開日時（ISO 8601）。type が article のときに使う */
+  publishedTime?: string;
 }
 
-const SITE_NAME = 'COURT & PLAY';
-const DEFAULT_DESCRIPTION =
-  'ピックルボール、パデル、ビーチテニス、スカッシュのニュース・大会情報・新製品情報をまとめて届ける、大人のための新しいスポーツメディア。';
+const SITE_NAME = SITE.name;
+const DEFAULT_DESCRIPTION = SITE.description;
+/** サイト共通の OGP 画像（scripts/brand/make_images.py で作る） */
+const DEFAULT_IMAGE = '/og/default.png';
+const FONTS_CSS = 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap';
 
 const {
   title,
   description = DEFAULT_DESCRIPTION,
-  image,
+  image = DEFAULT_IMAGE,
+  imageAlt = `${SITE.name}　${SITE.tagline}`,
   canonical,
   type = 'website',
   noindex = false,
+  publishedTime,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | ${SITE.tagline}`;
 const canonicalURL = new URL(canonical ?? Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const imageURL = image
-  ? new URL(/^https?:\/\//.test(image) ? image : `${base}${image}`, Astro.site).href
-  : undefined;
+const imageURL = new URL(/^https?:\/\//.test(image) ? image : `${base}${image}`, Astro.site).href;
+const isDefaultImage = image === DEFAULT_IMAGE;
 ---
 
 <!doctype html>
@@ -49,9 +58,12 @@ const imageURL = image
     <link rel="canonical" href={canonicalURL.href} />
     {noindex && <meta name="robots" content="noindex" />}
 
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="icon" href={`${base}/favicon.ico`} />
-    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
+    <meta name="theme-color" content="#111111" />
+    <link rel="sitemap" href={`${base}/sitemap.xml`} />
 
     <!-- OGP -->
     <meta property="og:site_name" content={SITE_NAME} />
@@ -60,17 +72,23 @@ const imageURL = image
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL.href} />
-    {imageURL && <meta property="og:image" content={imageURL} />}
-    <meta name="twitter:card" content={imageURL ? 'summary_large_image' : 'summary'} />
+    <meta property="og:image" content={imageURL} />
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={imageAlt} />
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
 
-    <!-- Google Fonts -->
+    <!-- Google Fonts（表示を止めないよう、読み込み終わってから適用する。JavaScript が無いときは通常の読み込み） -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="style" href={FONTS_CSS} onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href={FONTS_CSS} /></noscript>
 
+    <Analytics />
     <slot name="head" />
   </head>
   <body class="bg-page text-ink font-body antialiased selection:bg-terracotta-pill selection:text-white">

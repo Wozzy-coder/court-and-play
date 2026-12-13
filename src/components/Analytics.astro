@@ -1,0 +1,22 @@
+---
+// アクセス解析のタグ。ID は src/config/site.ts の analytics で設定する（空なら何も出さない）
+import { SITE } from '../config/site';
+
+const { cloudflareToken, ga4MeasurementId } = SITE.analytics;
+const cfBeacon = JSON.stringify({ token: cloudflareToken });
+---
+
+{cloudflareToken && (
+  <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={cfBeacon}></script>
+)}
+{ga4MeasurementId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4MeasurementId}`}></script>
+    <script is:inline define:vars={{ id: ga4MeasurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', id);
+    </script>
+  </>
+)}

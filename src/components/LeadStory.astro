@@ -25,7 +25,7 @@ const Heading = level === 1 ? 'h1' : 'h2';
     ]}
     style={sportStyle(getSport(item.sport))}
   >
-    <ArticleImage src={item.image} alt={item.title} sport={item.sport} iconWidth={72} hoverClass="group-hover:scale-[1.015]" />
+    <ArticleImage src={item.image} alt={item.title} sport={item.sport} iconWidth={72} hoverClass="group-hover:scale-[1.015]" priority="high" sizes="(min-width: 1024px) 58vw, 100vw" />
     <div class="grid grid-cols-1 gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <SportPill sport={item.sport} size="lg" />

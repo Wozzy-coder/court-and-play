@@ -2,6 +2,7 @@
 // 記事画像。元サイトの画像URLを直接表示し（保存・複製しない）、
 // 画像が無い・読み込めない場合は競技色の幾何学SVGアイコン（薄いグレーの背景）を表示する。
 import SportIcon from './SportIcon.astro';
+import { imageSources } from '../lib/image-url';
 
 interface Props {
   /** 元サイトの画像URL（空なら代替アイコン） */
@@ -15,6 +16,13 @@ interface Props {
   iconWidth?: number;
   /** ホバー時の拡大率クラス */
   hoverClass?: string;
+  /**
+   * 画面の最初に見える画像の読み込み方。
+   * 'high': すぐに・優先して読み込む（ページで一番大きく見える画像）／'eager': すぐに読み込む／省略: 見えるまで遅らせる
+   */
+  priority?: 'high' | 'eager';
+  /** 表示幅の目安（srcset から大きさを選ぶのに使う） */
+  sizes?: string;
   class?: string;
 }
 
@@ -25,10 +33,13 @@ const {
   href,
   iconWidth = 72,
   hoverClass = 'group-hover:scale-[1.02]',
+  priority,
+  sizes = '(min-width: 768px) 33vw, 100vw',
   class: className = '',
 } = Astro.props;
 
 const hasImage = Boolean(src && src.trim());
+const img = hasImage ? imageSources(src!.trim()) : { src: '' };
 const Wrapper = href ? 'a' : 'div';
 const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer', tabindex: -1, 'aria-hidden': 'true' } : {};
 ---
@@ -40,9 +51,12 @@ const linkAttrs = href ? { href, target: '_blank', rel: 'noopener noreferrer', t
 >
   {hasImage && (
     <img
-      src={src}
+      src={img.src}
+      srcset={img.srcset}
+      sizes={img.srcset ? sizes : undefined}
       alt={alt}
-      loading="lazy"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority === 'high' ? 'high' : undefined}
       decoding="async"
       referrerpolicy="no-referrer"
       class:list={['absolute inset-0 h-full w-full object-cover rounded-sm transition-transform duration-300', hoverClass]}

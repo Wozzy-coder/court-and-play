@@ -2,6 +2,11 @@
 import TextPage from '../layouts/TextPage.astro';
 import { SITE } from '../config/site';
 import { paths } from '../lib/paths';
+
+const tools = [
+  SITE.analytics.cloudflareToken && 'Cloudflare Web Analytics（Cloudflare, Inc.）',
+  SITE.analytics.ga4MeasurementId && 'Google アナリティクス（Google LLC）',
+].filter(Boolean);
 ---
 
 <TextPage
@@ -12,6 +17,7 @@ import { paths } from '../lib/paths';
 >
   <h2>アクセス解析について</h2>
   <p>当サイトでは、サイトの利用状況を把握して改善に役立てるため、アクセス解析ツールを利用する場合があります。アクセス解析ツールは、閲覧したページ、利用している端末やブラウザの種類などの情報を、個人を特定しない形で収集します。収集された情報は、各ツール提供者のプライバシーポリシーに基づいて管理されます。</p>
+  {tools.length > 0 && <p>現在利用しているアクセス解析ツール：{tools.join('、')}</p>}
 
   <h2>Cookie（クッキー）について</h2>
   <p>アクセス解析ツールや広告サービスは、情報収集のためにCookieを使用する場合があります。Cookieは、ブラウザの設定で無効にすることができます。無効にした場合も、当サイトの閲覧に支障はありません。</p>

@@ -11,13 +11,15 @@ interface Props {
   firstUrl: string;
 }
 const { page, firstUrl } = Astro.props;
+// 一覧の最初の画像（ページで最初に大きく見える画像）だけ、優先して読み込む
+const firstImage = page.data.findIndex((i) => i.image);
 ---
 
 <section class="py-12 lg:py-16">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-12">
     {page.data.length > 0 ? (
       <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
-        {page.data.map((item) => <NewsCard item={item} />)}
+        {page.data.map((item, i) => <NewsCard item={item} level={2} priority={i === firstImage ? 'high' : undefined} />)}
       </div>
     ) : (
       <EmptyNote />

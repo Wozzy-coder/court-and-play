@@ -26,7 +26,7 @@ const pageLabel = page.currentPage > 1 ? `（${page.currentPage}ページ目）`
 
 <SiteLayout
   title={`${sport.label}のニュース一覧${pageLabel}`}
-  description={`${sport.label}に関するニュースを新しい順に掲載しています。`}
+  description={`${sport.label}に関するニュースを新しい順に掲載しています${pageLabel}。`}
   currentSport={sport.key}
   active="news"
 >

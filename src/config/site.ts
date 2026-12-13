@@ -15,4 +15,15 @@ export const SITE = {
   updateSchedule: '1時間ごと',
   /** 1ページあたりのニュース件数 */
   pageSize: 30,
+
+  /**
+   * アクセス解析。使うものの ID を入れると、全ページの <head> にタグが入る（空のあいだは何も入らない）。
+   * どちらか一方で十分。両方入れると両方のタグが入る。
+   */
+  analytics: {
+    /** Cloudflare Web Analytics のトークン（ダッシュボードの「JS Snippet」にある token の値） */
+    cloudflareToken: '',
+    /** Google Analytics 4 の測定ID（例: G-XXXXXXXXXX） */
+    ga4MeasurementId: '',
+  },
 };

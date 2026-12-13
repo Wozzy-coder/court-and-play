@@ -18,7 +18,7 @@ const { digest, newer, older } = Astro.props as { digest: Digest; newer?: Digest
 const date = `${formatDigestDate(digest.published)}　${slotLabel(digest.slot)}`;
 ---
 
-<SiteLayout title={digest.title} description={digest.intro || `${date}のニュースまとめ`}>
+<SiteLayout title={digest.title} description={digest.intro || `${date}のニュースまとめ`} type="article" publishedTime={digest.published}>
   <PageIntro eyebrow="DAILY DIGEST" title={digest.title}>
     <p class="font-body text-ui-label text-muted-ink tabular-nums"><time datetime={digest.published}>{date}</time></p>
     <DigestNotice aiGenerated={digest.ai_generated} />
