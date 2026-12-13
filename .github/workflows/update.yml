@@ -4,9 +4,14 @@
 #   data/items.json が変わったときだけコミット＆プッシュし、同じ実行の中でビルドと公開まで行う。
 #   （GITHUB_TOKEN でのプッシュでは別のワークフローが起動しないため、公開まで1つの実行で済ませる）
 # - 日本時間 7時台・18時台の収集: 記事が増えていなくてもビルドして公開する（主役記事の「直近7日」を更新するため）
-# - 手動実行（Actions 画面の Run workflow）: 収集してから、必ずビルドして公開する
+# - 手動実行（Actions 画面の Run workflow、mode=manual）: 収集してから、必ずビルドして公開する
+# - 外部サービス（cron-job.org）からの起動（workflow_dispatch、mode=scheduled）: 定時実行と同じ動き。
+#   GitHub の schedule は混雑で遅れたり飛ばされたりするため、毎時5分に外から起動して補う。
+#   schedule も残しているので、同じ時間帯に2回動くことがある（同時には動かず、2回目は変更なしで終わる）
 # - main へのプッシュ: 収集はせず、ビルドして公開する
 name: update
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' && format('update ({0})', inputs.mode) || 'update' }}
 
 on:
   schedule:
@@ -14,6 +19,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "scheduled: 定時実行と同じ（記事が増えたときと7時・18時台だけ公開） / manual: 必ず公開"
+        type: choice
+        options: [manual, scheduled]
+        default: manual
 
 permissions:
   contents: write # 収集結果のコミット＆プッシュ
@@ -87,11 +98,21 @@ jobs:
 
       - name: 公開するか決める
         id: decide
+        env:
+          CHANGED: ${{ steps.commit.outputs.changed }}
+          EVENT: ${{ github.event_name }}
+          MODE: ${{ inputs.mode }}
         run: |
           hour=$(TZ=Asia/Tokyo date +%H)
-          if [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+          # 手動実行（mode が manual または未指定）のときだけ、必ず公開する
+          manual=false
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$MODE" != "scheduled" ]; then
+            manual=true
+          fi
+          echo "起動: $EVENT${MODE:+（mode=$MODE）}"
+          if [ "$CHANGED" = "true" ]; then
             reason="記事が変わったため"
-          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          elif [ "$manual" = "true" ]; then
             reason="手動実行のため"
           elif [ "$hour" = "07" ] || [ "$hour" = "18" ]; then
             reason="定時公開（日本時間 ${hour}時台）のため"
