@@ -188,8 +188,9 @@
   "_max_age_days": "公開からこの日数を過ぎた記事は取り込まず、保存済みの記事からも外す。0 で制限なし",
   "max_age_days": 365,
   "ogp": {
-    "_note": "1回の実行で og:image を取りに行く最大件数と、同じサイトへのアクセス間隔（秒）",
+    "_note": "1回の実行で og:image を取りに行く・画像URLを確かめる最大件数、同じサイトへのアクセス間隔（秒）、共通画像とみなす件数（同じ収集元でこの件数以上の記事が同じ画像URLなら使わない。0 で判定しない）",
     "max_per_run": 80,
-    "interval_seconds": 1.5
+    "interval_seconds": 1.5,
+    "shared_image_threshold": 3
   }
 }

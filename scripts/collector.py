@@ -142,13 +142,31 @@ class Http:
                 time.sleep(rest)
         self.last_access[host] = time.monotonic()
 
-    def _open(self, url: str):
+    def _open(self, url: str, method: str = "GET", headers: dict | None = None):
         self._wait(host_of(url))
-        req = urllib.request.Request(url, headers={"User-Agent": self.ua, "Accept-Language": "ja,en;q=0.8"})
+        h = {"User-Agent": self.ua, "Accept-Language": "ja,en;q=0.8", **(headers or {})}
+        req = urllib.request.Request(url, headers=h, method=method)
         return urllib.request.urlopen(req, timeout=TIMEOUT)
 
+    def head(self, url: str) -> tuple[int, str]:
+        """HTTPステータスと Content-Type を返す（本文は受け取らない）。
+        HEAD を受け付けないサーバーには、先頭1バイトだけを要求して確かめる。"""
+        for method, headers in (("HEAD", None), ("GET", {"Range": "bytes=0-0"})):
+            try:
+                with self._open(url, method=method, headers=headers) as r:
+                    return r.status, r.headers.get("Content-Type", "")
+            except urllib.error.HTTPError as e:
+                if method == "HEAD" and e.code in (403, 405, 501):
+                    continue  # HEAD を断るサーバーがあるので GET で確かめ直す
+                return e.code, ""
+        return 0, ""
+
     def allowed(self, url: str) -> bool:
-        """robots.txt で取得が認められているか。robots.txt が無い（404）なら許可とみなす。"""
+        """robots.txt で取得が認められているか。
+
+        RFC 9309 に従い、robots.txt が 4xx（404・403 など。429 を除く）で返らないときは「制限なし」とみなす。
+        429・5xx・接続失敗のときは確認できないので、取りに行かない。
+        """
         parts = urllib.parse.urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin not in self.robots:
@@ -157,10 +175,10 @@ class Http:
                 with self._open(origin + "/robots.txt") as r:
                     rp.parse(r.read().decode("utf-8", errors="replace").splitlines())
             except urllib.error.HTTPError as e:
-                if e.code in (401, 403):
-                    rp.disallow_all = True  # 取得を拒否されている
+                if 400 <= e.code < 500 and e.code != 429:
+                    rp.allow_all = True  # robots.txt が無い（CDN などはファイルが無いと 403 を返すこともある）
                 else:
-                    rp.allow_all = True  # robots.txt が無い
+                    rp = None  # 一時的なエラーで確認できない
             except Exception:
                 rp = None  # 確認できないときは取りに行かない
             self.robots[origin] = rp
@@ -500,27 +518,91 @@ def apply_blocklists(items: list[dict], source_block: list[str], image_block: li
     return kept
 
 
-def fill_images(items: list[dict], http: Http, image_block: list[str], limit: int) -> None:
-    """まだ確認していない記事（新しい順）について og:image のURLを取る。"""
-    targets = [i for i in items if not i.get("image_checked")]
-    targets.sort(key=lambda i: i["date"], reverse=True)
-    if not targets:
-        return
-    log(f"og:image を確認します（{min(len(targets), limit)}件 / 未確認 {len(targets)}件）")
-    stats: dict[str, int] = {}
-    for item in targets[:limit]:
-        urls = [item["url"]] + ([item["source_url"]] if item.get("source_url") else [])
-        if any(domain_matches(u, image_block) for u in urls):
-            status = "画像停止の依頼あり"
-        else:
-            image, status = find_og_image(http, item["url"])
-            if image and domain_matches(image, image_block):
+def verify_image(http: Http, url: str) -> tuple[bool, str]:
+    """画像URLが実際に開けるか（200 で画像が返るか）を確かめる。画像そのものはダウンロードしない。"""
+    if not http.allowed(url):
+        return False, "robots.txt で禁止（画像）"
+    try:
+        status, ctype = http.head(url)
+    except Exception as e:
+        return False, f"開けない（{type(e).__name__}）"
+    if status not in (200, 206):
+        return False, f"開けない（HTTP {status}）"
+    if ctype and not ctype.lower().startswith("image/"):
+        return False, f"画像ではない（{ctype.split(';')[0]}）"
+    return True, "ok"
+
+
+def _count(stats: dict[str, int], status: str) -> None:
+    key = status.split("（")[0]
+    stats[key] = stats.get(key, 0) + 1
+
+
+def fill_images(items: list[dict], http: Http, image_block: list[str], limit: int, shared_threshold: int = 3) -> None:
+    """記事の画像URLを決める。
+
+    1. まだ確認していない記事（新しい順）について、記事ページから og:image のURLを取る
+    2. 同じ収集元の記事の多くが同じ画像URLを使っていたら、記事ごとの写真ではなくサイトの共通画像とみなして使わない
+    3. 画像URLが実際に開けるか（HEAD で 200 が返るか）を確かめ、開けないものは使わない
+
+    image_candidate: 記事ページで見つけた画像URL（使わないと決めた場合も残す。共通画像の判定に使う）
+    image          : サイトに表示する画像URL（使わない場合は空）
+    image_status   : ok / 共通画像 / 開けない（HTTP 404）など
+    """
+    # 以前の形式のデータ（image だけを持つ記事）を移行する
+    for i in items:
+        if i.get("image") and "image_candidate" not in i:
+            i["image_candidate"] = i["image"]
+
+    # 1. og:image の取得
+    targets = sorted((i for i in items if not i.get("image_checked")), key=lambda i: i["date"], reverse=True)
+    if targets:
+        log(f"og:image を確認します（{min(len(targets), limit)}件 / 未確認 {len(targets)}件）")
+        stats: dict[str, int] = {}
+        for item in targets[:limit]:
+            urls = [item["url"]] + ([item["source_url"]] if item.get("source_url") else [])
+            if any(domain_matches(u, image_block) for u in urls):
                 image, status = "", "画像停止の依頼あり"
+            else:
+                image, status = find_og_image(http, item["url"])
+                if image and domain_matches(image, image_block):
+                    image, status = "", "画像停止の依頼あり"
+            item["image_candidate"] = image
             item["image"] = image
-        item["image_checked"] = True
-        key = status.split("（")[0]
-        stats[key] = stats.get(key, 0) + 1
-    log("  " + " / ".join(f"{k} {v}件" for k, v in stats.items()))
+            item["image_status"] = "未確認" if image else status
+            item["image_checked"] = True
+            _count(stats, status)
+        log("  " + " / ".join(f"{k} {v}件" for k, v in stats.items()))
+
+    # 2. 共通画像（同じ収集元で shared_threshold 件以上の記事が同じ画像URL）は使わない
+    if shared_threshold > 0:
+        counts: dict[tuple[str, str], int] = {}
+        for i in items:
+            if i.get("image_candidate"):
+                key = (i.get("feed", ""), i["image_candidate"])
+                counts[key] = counts.get(key, 0) + 1
+        shared = 0
+        for i in items:
+            if i.get("image") and counts.get((i.get("feed", ""), i.get("image_candidate", "")), 0) >= shared_threshold:
+                i["image"] = ""
+                i["image_status"] = "共通画像"
+                shared += 1
+        if shared:
+            log(f"  共通画像のため使わない画像: {shared}件")
+
+    # 3. 画像URLが開けるかを確かめる（確認済み ok のものは除く）
+    to_verify = sorted((i for i in items if i.get("image") and i.get("image_status") != "ok"),
+                       key=lambda i: i["date"], reverse=True)
+    if to_verify:
+        log(f"画像URLが開けるか確かめます（{min(len(to_verify), limit)}件 / 未確認 {len(to_verify)}件）")
+        stats = {}
+        for item in to_verify[:limit]:
+            ok, status = verify_image(http, item["image"])
+            item["image_status"] = status
+            if not ok:
+                item["image"] = ""
+            _count(stats, status)
+        log("  " + " / ".join(f"{k} {v}件" for k, v in stats.items()))
 
 
 def main() -> int:
@@ -549,7 +631,8 @@ def main() -> int:
     items = apply_blocklists(items, source_block, image_block)
     items = drop_old(items, cfg)
     if not args.no_ogp:
-        fill_images(items, http, image_block, int(ogp_cfg.get("max_per_run", 80)))
+        fill_images(items, http, image_block, int(ogp_cfg.get("max_per_run", 80)),
+                    int(ogp_cfg.get("shared_image_threshold", 3)))
 
     items.sort(key=lambda i: i["date"], reverse=True)
     max_items = int(cfg.get("max_items", 1000))
