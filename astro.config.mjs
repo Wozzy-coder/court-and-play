@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import fs from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
-import { externalLinks, affiliateSlots, stripComments } from './src/lib/markdown-plugins.mjs';
+import { externalLinks, affiliateSlots, stripComments, hidePendingPickups, illustrations } from './src/lib/markdown-plugins.mjs';
 
 // ---------------------------------------------------------------
 // サイトURLはここで1か所だけ設定する。
@@ -31,11 +31,8 @@ const sitemapAlias = {
 // まとめ記事がまだ1本も無いあいだは、一覧ページ（noindex）をサイトマップに載せない。
 const HAS_DIGESTS = fs.existsSync('data/digests') && fs.readdirSync('data/digests').some((f) => f.endsWith('.json'));
 
-const DRAFT_PAGES = [
-  '/gear/court-shoes/',
-  '/gear/pickleball-paddle/',
-  '/gear/padel-racket/',
-];
+// 検索に出さないページ（下書きのガイドなど）。公開したら外す。
+const DRAFT_PAGES = [];
 
 // https://astro.build/config
 export default defineConfig({
@@ -52,7 +49,7 @@ export default defineConfig({
   ],
   markdown: {
     // ガイド本文の外部リンクに target/rel を付け、{{AFFILIATE: …}} の目印を枠で表示し、HTMLコメント（編集メモ）を出力しない
-    processor: satteri({ hastPlugins: [externalLinks, affiliateSlots, stripComments] }),
+    processor: satteri({ hastPlugins: [hidePendingPickups, illustrations, externalLinks, affiliateSlots, stripComments] }),
   },
   vite: {
     plugins: [tailwindcss()],
