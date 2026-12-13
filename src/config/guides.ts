@@ -22,7 +22,7 @@ export const BEGINNER_GUIDES: BeginnerGuide[] = [
     slug: 'padel',
     number: '02',
     title: 'パデルとは',
-    description: 'ガラス壁を使う楽しさと、いつも2対2で楽しむ社交的な魅力。',
+    description: 'ガラス壁を使う楽しさと、基本は2対2のダブルスで楽しむ社交的な魅力。',
     accent: 'padel',
   },
   {

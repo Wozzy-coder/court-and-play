@@ -33,3 +33,21 @@ export const affiliateSlots = defineHastPlugin({
     },
   },
 });
+
+/**
+ * 本文中の HTML コメント（<!-- 要確認: … --> などの編集メモ）を公開ページの HTML に出さない。
+ * メモは Markdown ファイルにだけ残る。
+ */
+const COMMENT_ONLY = /^\s*(<!--[\s\S]*?-->\s*)+$/;
+const COMMENT_ANY = /<!--[\s\S]*?-->/g;
+export const stripComments = defineHastPlugin({
+  name: 'strip-comments',
+  comment(node, ctx) {
+    ctx.removeNode(node);
+  },
+  raw(node, ctx) {
+    const value = String(node.value ?? '');
+    if (COMMENT_ONLY.test(value)) ctx.removeNode(node);
+    else if (COMMENT_ANY.test(value)) ctx.setField(node, 'value', value.replace(COMMENT_ANY, ''));
+  },
+});

@@ -15,7 +15,7 @@ USA Pickleball の規則では、パドルの大きさは次のように決め�
 - 長さは17インチ（約43cm）以内
 - 厚さと重さには決まりがない
 
-公式の大会では、承認リストに載っているパドルを使う必要があります。<!-- 要確認: 日本国内の大会で使えるパドルの基準（USA Pickleball の承認リストに準じるか）を日本連盟の情報で確認 -->将来大会に出てみたい人は、「USA Pickleball Approved」の表示があるモデルを選んでおくと安心です。
+公式の大会では、承認リストに載っているパドルを使う必要があります。<!-- 要確認: 日本国内の大会で使えるパドルの基準（USA Pickleball の承認リストに準じるか）をPickleball Japan の情報で確認 -->将来大会に出てみたい人は、「USA Pickleball Approved」の表示があるモデルを選んでおくと安心です。
 
 ## 基準1：重さ
 
@@ -62,12 +62,14 @@ USA Pickleball の規則では、パドルの大きさは次のように決め�
 
 ### 家族や友人と気軽に遊びたい人
 
+<!-- 商品リンク追加時に、実際の商品仕様と照合して書き直すこと -->
 パドル2本とボールがそろったセットが便利です。軽めから中くらいの重さで、ワイド型やスタンダード型が扱いやすいでしょう。
 
 {{AFFILIATE: 入門向けパドルセット（パドル2本・ボール付き）}}
 
 ### サークルや体験会に通い始めた人
 
+<!-- 商品リンク追加時に、実際の商品仕様と照合して書き直すこと -->
 中くらいの重さで、自分の握りやすいグリップのものを。大会に興味があれば、USA Pickleball の承認モデルから選びます。
 
 {{AFFILIATE: 入門向けパドル（中くらいの重さ・スタンダード型）}}
@@ -76,12 +78,14 @@ USA Pickleball の規則では、パドルの大きさは次のように決め�
 
 ### 長く使える1本がほしい人
 
+<!-- 商品リンク追加時に、実際の商品仕様と照合して書き直すこと -->
 カーボンの打球面など、素材にこだわった中級向けのモデルも候補になります。
 
 {{AFFILIATE: 中級向けパドル（カーボン打球面）}}
 
 ## あわせてそろえたいもの
 
+<!-- 商品リンク追加時に、実際の商品仕様と照合して書き直すこと -->
 - **ボール**：体育館用（穴が大きめ）と屋外用（穴が小さめ）があります。
 
 {{AFFILIATE: 屋内用ボール}}
@@ -98,4 +102,4 @@ USA Pickleball の規則では、パドルの大きさは次のように決め�
 
 - [USA Pickleball Official Rulebook（2026年版・英語）](https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf)
 - [USA Pickleball Equipment Standards Manual（英語）](https://usapickleball.org/docs/rules/USAP-Equipment-Standards-Manual.pdf)
-- [ピックルボール日本連盟　ピックルボールとは](https://japanpickleball.org/pickleball/)
+- [Pickleball Japan　ピックルボールとは](https://japanpickleball.org/pickleball/)

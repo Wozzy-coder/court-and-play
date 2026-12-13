@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
-import { externalLinks, affiliateSlots } from './src/lib/markdown-plugins.mjs';
+import { externalLinks, affiliateSlots, stripComments } from './src/lib/markdown-plugins.mjs';
 
 // ---------------------------------------------------------------
 // サイトURLはここで1か所だけ設定する。
@@ -17,10 +17,6 @@ const BASE = '/court-and-play';
 
 // 本文が準備中（noindex）のページはサイトマップに載せない。本文を公開したら、ここから外す。
 const DRAFT_PAGES = [
-  '/guide/pickleball/',
-  '/guide/padel/',
-  '/guide/getting-started/',
-  '/guide/equipment/',
   '/gear/court-shoes/',
   '/gear/pickleball-paddle/',
   '/gear/padel-racket/',
@@ -37,8 +33,8 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    // ガイド本文の外部リンクに target/rel を付け、{{AFFILIATE: …}} の目印を枠で表示する
-    processor: satteri({ hastPlugins: [externalLinks, affiliateSlots] }),
+    // ガイド本文の外部リンクに target/rel を付け、{{AFFILIATE: …}} の目印を枠で表示し、HTMLコメント（編集メモ）を出力しない
+    processor: satteri({ hastPlugins: [externalLinks, affiliateSlots, stripComments] }),
   },
   vite: {
     plugins: [tailwindcss()],

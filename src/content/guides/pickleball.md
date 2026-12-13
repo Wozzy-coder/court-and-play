@@ -1,7 +1,7 @@
 ---
 title: ピックルボールとは
 description: 小さなコートと穴のあいた軽いボールで楽しむ、アメリカ生まれのラケットスポーツ。基本ルールと、初日からラリーが続きやすい魅力を解説します。
-draft: true
+draft: false
 updated: 2026-12-13
 ---
 
@@ -9,9 +9,9 @@ updated: 2026-12-13
 
 ## どこで生まれたスポーツ？
 
-ピックルボールは1965年、アメリカ・ワシントン州のベインブリッジ島で生まれました。ピックルボール日本連盟によると、考案したのはジョエル・プリチャード、ビル・ベル、バーニー・マッカラムの3人です。<!-- 要確認: 「夏休みに家族で遊ぶために作った」という誕生のエピソードを書く場合は、日本連盟の歴史ページの表現に合わせる -->
+ピックルボールは1965年、アメリカ・ワシントン州のベインブリッジ島で生まれました。Pickleball Japan（一般財団法人ピックルボール日本連盟）によると、考案したのはジョエル・プリチャード、ビル・ベル、バーニー・マッカラムの3人です。<!-- 要確認: 「夏休みに家族で遊ぶために作った」という誕生のエピソードを書く場合は、Pickleball Japan の歴史ページの表現に合わせる -->
 
-アメリカでは老若男女が楽しむスポーツとして広がり、日本連盟のページでは、アメリカの競技人口が1,980万人（SFIA調べ）と紹介されています。<!-- 要確認: 1,980万人が何年の調査か -->日本でも体験会や大会が増えていて、日本連盟の会員数は6,650人（2026年12月1日時点）です。
+アメリカでは老若男女が楽しむスポーツとして広がり、Pickleball Japan のページでは、アメリカの競技人口が1,980万人（SFIA調べ）と紹介されています。<!-- 要確認: 1,980万人が何年の調査か -->日本でも体験会や大会が増えていて、Pickleball Japan の会員数は6,650人（2026年12月1日時点）です。
 
 ## コートと道具
 
@@ -57,16 +57,16 @@ updated: 2026-12-13
 
 ## まずは体験会から
 
-ピックルボール日本連盟のサイトには、全国の体験会の一覧が掲載されています。パドルを持っていない人でも参加できる会や、初心者歓迎のイベントもあります。参加する前に、持ち物や服装を主催者に確認しておくと安心です。
+Pickleball Japan のサイトには、全国の体験会の一覧が掲載されています。パドルを持っていない人でも参加できる会や、初心者歓迎のイベントもあります。参加する前に、持ち物や服装を主催者に確認しておくと安心です。
 
 始め方やコートの探し方は「[始め方・コート探し](../getting-started/)」、道具選びは「[最初の用具の選び方](../equipment/)」で紹介しています。
 
 ## 参考にした公式サイト
 
-- [ピックルボール日本連盟　ピックルボールとは](https://japanpickleball.org/pickleball/)
-- [ピックルボール日本連盟　歴史](https://japanpickleball.org/pickleball/history/)
-- [ピックルボール日本連盟　ルール](https://japanpickleball.org/pickleball/rule/)
-- [ピックルボール日本連盟　コート](https://japanpickleball.org/pickleball/court/)
-- [ピックルボール日本連盟　体験会](https://japanpickleball.org/official/trial-events/)
+- [Pickleball Japan　ピックルボールとは](https://japanpickleball.org/pickleball/)
+- [Pickleball Japan　歴史](https://japanpickleball.org/pickleball/history/)
+- [Pickleball Japan　ルール](https://japanpickleball.org/pickleball/rule/)
+- [Pickleball Japan　コート](https://japanpickleball.org/pickleball/court/)
+- [Pickleball Japan　体験会](https://japanpickleball.org/official/trial-events/)
 - [USA Pickleball Official Rulebook（2026年版・英語）](https://usapickleball.org/docs/rules/USAP-Official-Rulebook.pdf)
 - [USA Pickleball Equipment Standards Manual（英語）](https://usapickleball.org/docs/rules/USAP-Equipment-Standards-Manual.pdf)
