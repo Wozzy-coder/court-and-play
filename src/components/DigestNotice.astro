@@ -1,0 +1,14 @@
+---
+// まとめ記事の冒頭に出す注意書き（AIが自動作成した記事であること）
+import { paths } from '../lib/paths';
+interface Props {
+  aiGenerated: boolean;
+}
+const { aiGenerated } = Astro.props;
+---
+
+{aiGenerated && (
+  <p class="w-fit px-3 py-1.5 rounded bg-surface font-body text-pill text-muted-ink">
+    AIが自動作成したまとめ記事です。誤りは<a href={paths.contact()} class="underline underline-offset-2 text-ink hover:text-terracotta-pill">お問い合わせ</a>からお知らせください
+  </p>
+)}

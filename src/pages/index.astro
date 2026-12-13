@@ -1,9 +1,14 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomeSections from '../components/HomeSections.astro';
+import DigestFeature from '../components/DigestFeature.astro';
 import { getItems } from '../lib/items';
+import { getLatestDigest } from '../lib/digests';
+
+const digest = getLatestDigest();
 ---
 
 <SiteLayout active="top" currentSport="all">
+  {digest && <DigestFeature digest={digest} />}
   <HomeSections items={getItems()} />
 </SiteLayout>

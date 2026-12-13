@@ -28,7 +28,7 @@ const { Content } = visible && entry ? await render(entry) : { Content: null };
     <>
       {!published && <p class="draft-note">下書き（公開サイトには表示されません）</p>}
       <Content />
-      {entry?.data.updated && <p class="text-meta text-muted-ink">最終更新 {entry.data.updated.toISOString().slice(0, 10).replaceAll('-', '.')}</p>}
+      {entry?.data.updated && <p class="text-ui-label text-muted-ink">最終更新 {entry.data.updated.toISOString().slice(0, 10).replaceAll('-', '.')}</p>}
     </>
   ) : (
     <>

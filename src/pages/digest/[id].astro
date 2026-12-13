@@ -1,0 +1,39 @@
+---
+// まとめ記事の個別ページ
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import DigestNotice from '../../components/DigestNotice.astro';
+import DigestItems from '../../components/DigestItems.astro';
+import { getDigests, formatDigestDate, slotLabel, type Digest } from '../../lib/digests';
+import { paths } from '../../lib/paths';
+
+export function getStaticPaths() {
+  const all = getDigests();
+  return all.map((digest, i) => ({
+    params: { id: digest.id },
+    props: { digest, newer: all[i - 1], older: all[i + 1] },
+  }));
+}
+const { digest, newer, older } = Astro.props as { digest: Digest; newer?: Digest; older?: Digest };
+const date = `${formatDigestDate(digest.published)}　${slotLabel(digest.slot)}`;
+---
+
+<SiteLayout title={digest.title} description={digest.intro || `${date}のニュースまとめ`}>
+  <PageIntro eyebrow="DAILY DIGEST" title={digest.title}>
+    <p class="font-body text-ui-label text-muted-ink tabular-nums"><time datetime={digest.published}>{date}</time></p>
+    <DigestNotice aiGenerated={digest.ai_generated} />
+    {digest.intro && <p class="font-body text-body-base text-ink max-w-prose text-pretty">{digest.intro}</p>}
+  </PageIntro>
+  <section class="py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="max-w-3xl grid grid-cols-1 gap-12">
+      <DigestItems items={digest.items} level={2} />
+      <nav aria-label="ほかのまとめ" class="flex flex-wrap justify-between gap-4 pt-6 border-t border-line font-body text-ui-label">
+        {newer ? <a href={paths.digest(newer.id)} class="text-ink hover:text-terracotta-pill">← 新しいまとめ</a> : <span></span>}
+        <a href={paths.digests()} class="text-ink hover:text-terracotta-pill">まとめ一覧</a>
+        {older ? <a href={paths.digest(older.id)} class="text-ink hover:text-terracotta-pill">前のまとめ →</a> : <span></span>}
+      </nav>
+    </div>
+    </div>
+  </section>
+</SiteLayout>

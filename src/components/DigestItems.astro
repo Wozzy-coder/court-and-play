@@ -1,0 +1,43 @@
+---
+// まとめ記事の項目（日本 → 海外の順）。各項目に競技ラベル・媒体名・元記事リンクを付ける。
+import SportPill from './SportPill.astro';
+import { groupByRegion, digestSport, type DigestItem } from '../lib/digests';
+
+interface Props {
+  items: DigestItem[];
+  /** 「日本」「海外」の見出しレベル。項目の見出しはその1つ下 */
+  level?: 2 | 3;
+}
+const { items, level = 2 } = Astro.props;
+const GroupTag = level === 2 ? 'h2' : 'h3';
+const ItemTag = level === 2 ? 'h3' : 'h4';
+const groups = groupByRegion(items);
+---
+
+<div class="grid grid-cols-1 gap-10">
+  {groups.map((g) => (
+    <section aria-label={g.label} class="grid grid-cols-1 gap-2">
+      <GroupTag class="font-body text-eyebrow uppercase text-muted-ink pb-3 border-b border-line">{g.label}</GroupTag>
+      <ul class="divide-y divide-line">
+        {g.items.map((item) => {
+          const sport = digestSport(item.sport);
+          return (
+            <li class="py-6 grid grid-cols-1 gap-3">
+              {sport && <div><SportPill sport={sport.key} /></div>}
+              <ItemTag class="font-headline text-card-title text-ink text-balance">{item.heading}</ItemTag>
+              {item.body && item.body.split(/\n+/).map((para) => (
+                <p class="font-body text-body-base text-ink text-pretty">{para}</p>
+              ))}
+              <p class="font-body text-ui-label text-muted-ink">
+                出典：
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 hover:text-terracotta-pill">
+                  {item.source || '元記事'}<span aria-hidden="true"> ↗</span><span class="sr-only">（元記事を新しいタブで開く）</span>
+                </a>
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</div>

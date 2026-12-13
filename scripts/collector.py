@@ -220,12 +220,24 @@ def clean_text(s: str | None) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+SUMMARY_CHARS = 200
+
+
+def clean_summary(s: str | None) -> str:
+    """フィードの概要文から HTML を除き、先頭 SUMMARY_CHARS 字にする。
+    サイトには表示しない（まとめ記事を書くときの材料にだけ使う）。"""
+    text = clean_text(clean_text(s))  # 二重にエスケープされた HTML（&lt;p&gt; など）にも対応
+    text = re.sub(r"\[画像[^\]]*(\]|$)", " ", text)  # PR TIMES の「[画像: URL]」（途中で切れたものも）
+    text = re.sub(r"https?://\S+", " ", text)  # 本文中のむき出しのURL
+    return re.sub(r"\s+", " ", text).strip()[:SUMMARY_CHARS]
+
+
 def local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1].lower()
 
 
 def parse_feed(raw: bytes) -> list[dict]:
-    """RSS 2.0 / RSS 1.0 (RDF) / Atom を同じ形にそろえる。見出し・URL・日付・媒体名だけ。"""
+    """RSS 2.0 / RSS 1.0 (RDF) / Atom を同じ形にそろえる。見出し・URL・日付・媒体名と、概要文（先頭200字）。"""
     root = ET.fromstring(raw)
     kind = local(root.tag)
     items = []
@@ -241,6 +253,7 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "title": title,
                 "url": (it.findtext("link") or "").strip(),
                 "published": parse_date(it.findtext("pubDate") or it.findtext("dc:date", namespaces=NS)),
+                "summary": clean_summary(it.findtext("description")),
                 "source": source,
                 "source_url": source_url,
             })
@@ -250,6 +263,7 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "title": clean_text(it.findtext("rss1:title", namespaces=NS)),
                 "url": (it.findtext("rss1:link", namespaces=NS) or "").strip(),
                 "published": parse_date(it.findtext("dc:date", namespaces=NS)),
+                "summary": clean_summary(it.findtext("rss1:description", namespaces=NS)),
                 "source": "",
                 "source_url": "",
             })
@@ -263,6 +277,8 @@ def parse_feed(raw: bytes) -> list[dict]:
                 "url": (link.get("href", "") if link is not None else "").strip(),
                 "published": parse_date(it.findtext("atom:published", namespaces=NS)
                                         or it.findtext("atom:updated", namespaces=NS)),
+                "summary": clean_summary(it.findtext("atom:summary", namespaces=NS)
+                                         or it.findtext("atom:content", namespaces=NS)),
                 "source": "",
                 "source_url": "",
             })
@@ -475,6 +491,9 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
             key_url, key_title = normalize_url(e["url"]), normalize_title(title)
             if key_url in by_url or key_title in titles:
                 counts["dup"] += 1
+                known = by_url.get(key_url)
+                if known is not None and not known.get("summary") and e["summary"]:
+                    known["summary"] = e["summary"]  # 保存済みの記事にも概要文を補う
                 continue
             item = {
                 "id": item_id(e["url"]),
@@ -482,6 +501,7 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
                 "url": e["url"],
                 "source": e["source"] or feed.get("source") or name,
                 "source_url": e["source_url"],
+                "summary": e["summary"],  # まとめ記事の材料。サイトには表示しない
                 "date": e["published"] or now.isoformat(timespec="seconds"),
                 "sport": sport,
                 "category": classifier.category(title, feed),  # feeds.json の category があればそれに固定
