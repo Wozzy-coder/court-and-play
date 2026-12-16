@@ -1,0 +1,42 @@
+{
+  "id": "2026-12-16-pm",
+  "slot": "pm",
+  "published": "2026-12-16T18:00:00+09:00",
+  "title": "12月16日 夕方のまとめ：Ben Johns選手の去就をめぐる話題ほか",
+  "intro": "今朝以降に届いた新しい話題は4本でした。スカッシュ世界団体戦の続報と、アメリカのピックルボール界で注目を集めている話題を3つご紹介します。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "jp",
+      "sport": "squash",
+      "heading": "WSF世界選手権団体戦2026、大会レポートの4本目が公開",
+      "body": "日本スカッシュ協会が、WSF世界選手権団体戦2026の大会レポート第4弾を掲載しました。今朝お伝えした第3弾に続くもので、日本チームの戦いぶりを引き続き協会サイトで追うことができます。",
+      "source": "日本スカッシュ協会",
+      "url": "https://squash.or.jp/news/24388/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "Ben Johns選手の引退説、プロ選手の見方は「五分五分」",
+      "body": "SNSの投稿をきっかけに、Ben Johns選手が引退してプロのパデルに挑戦するのではないかという臆測が広がっています。The Dinkは、PPAツアーの別の選手が耳にしている話として、可能性は半々という見方を伝えています。現時点では本人の発表ではない点に注意が必要です。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/ben-johns-retirement-rumor-explained/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "同じレーティングなら、15歳と45歳は同じ部門で戦うべきか",
+      "body": "DUPRのレーティングが同じ4.0でも、年齢差の大きい選手どうしを同じ部門で組んでよいのか。The Dinkが、大会の年齢区分をめぐるこの問いについて、競技界の著名な関係者たちの意見を紹介しています。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pickleball-age-divisions-debate/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "Hyperspace Ventures、Pickleball Inc.に400万ドルを追加出資",
+      "body": "MLPのチーム「Palm Beach Royals」を保有するHyperspace Venturesが、Pickleball Inc.へ400万ドルの追加投資を行いました。記事では、Apolloによる出資と比べれば小さな規模だと位置づけています。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pickleball-inc-hyperspace-ventures-4m-investment/"
+    }
+  ]
+}
