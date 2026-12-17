@@ -58,8 +58,9 @@ const isDefaultImage = image === DEFAULT_IMAGE;
     <link rel="canonical" href={canonicalURL.href} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${base}/favicon-16.png`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32.png`} />
     <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}/site.webmanifest`} />
     <meta name="theme-color" content="#111111" />

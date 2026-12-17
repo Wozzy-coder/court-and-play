@@ -16,7 +16,7 @@ const year = new Date().getFullYear();
 <footer class="bg-header text-on-dark">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
     <div class="md:col-span-6 grid grid-cols-1 gap-4">
-      <span class="font-headline text-card-title text-on-dark tracking-wider">{SITE.name}</span>
+      <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/logo-dark.png`} alt={SITE.name} width="147" height="28" class="h-7 w-auto" />
       <p class="font-body text-body-base text-on-dark-muted leading-relaxed max-w-prose text-pretty">
         ピックルボールやパデルを中心に、ラケットスポーツ・ニュースポーツの最新情報を自動収集して届ける独立系ライフスタイルメディアです。
       </p>

@@ -36,7 +36,7 @@ const subnav = [
           href={paths.home()}
           class="flex flex-wrap items-baseline gap-x-3 gap-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-dark rounded"
         >
-          <span class="font-headline text-card-title text-on-dark tracking-wider">{SITE.name}</span>
+          <img src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/brand/logo-dark.png`} alt={SITE.name} width="157" height="30" class="h-5 sm:h-[30px] w-auto" />
         </a>
 
         <nav aria-label="グローバルナビゲーション" class="hidden md:flex items-center gap-7">
