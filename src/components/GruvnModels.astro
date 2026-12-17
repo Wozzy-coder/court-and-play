@@ -1,0 +1,43 @@
+---
+// ギアガイド（パドル記事）の「GRUVN 取り扱いモデル」枠。
+// 運営会社が GRUVN の国内代理店のため、見出しに「広告」ラベルと代理店である旨を必ず表示する。
+// published: true のモデルが1つも無いあいだは、枠ごと表示しない。
+import ProductCard from './ProductCard.astro';
+import { getGruvnProducts } from '../lib/products';
+
+const products = getGruvnProducts();
+---
+
+{products.length > 0 && (
+  <section class="gruvn-models" aria-labelledby="gruvn-models-title">
+    <h2 id="gruvn-models-title">
+      GRUVN 取り扱いモデル
+      <span class="ad-label">広告</span>
+    </h2>
+    <p class="note">当サイトの運営会社は GRUVN の国内代理店です。ここで紹介するモデルは当社の取り扱い商品です。</p>
+    <div class="gruvn-list">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+  </section>
+)}
+
+<style>
+  .gruvn-models > * + * {
+    margin-top: 1.25rem;
+  }
+  .ad-label {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+    color: var(--color-muted-ink);
+    font-size: var(--text-ui-label);
+    font-weight: 400;
+    vertical-align: middle;
+  }
+  .gruvn-list {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

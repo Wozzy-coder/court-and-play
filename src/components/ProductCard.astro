@@ -1,0 +1,119 @@
+---
+// 自社取り扱い商品のカード（ギアガイドの「取り扱いモデル」枠で使う）
+import SportIcon from './SportIcon.astro';
+import { productImageUrl, type Product } from '../lib/products';
+
+interface Props {
+  product: Product;
+}
+const { product: p } = Astro.props;
+const specs: [string, string][] = [
+  ['形', p.shape],
+  ['芯材の厚さ', `${p.core_mm}mm`],
+  ['重さ', `${p.weight_g}g`],
+  ['面の素材', p.surface],
+  ['おすすめのレベル', p.level],
+];
+---
+
+<article class="product-card">
+  <div class="product-media">
+    {p.image ? (
+      <img src={productImageUrl(p.image)} alt={`${p.series} ${p.name}`} loading="lazy" decoding="async" />
+    ) : (
+      <SportIcon sport="pickleball" width={96} />
+    )}
+  </div>
+  <div class="product-body">
+    <p class="product-series">{p.series}</p>
+    <h3 class="product-name">{p.name}</h3>
+    <dl class="product-specs">
+      {specs.map(([k, v]) => (
+        <div>
+          <dt>{k}</dt>
+          <dd>{v}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="product-suits"><span class="font-bold">こんな人に</span>　{p.suits}</p>
+    <h4 class="product-reason-title">筆者のおすすめ理由</h4>
+    <p class="product-reason">{p.author_reason}</p>
+    <a class="product-buy" href={p.buy_url} target="_blank" rel="noopener">購入ページを見る →</a>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-page);
+  }
+  @media (min-width: 640px) {
+    .product-card {
+      grid-template-columns: 10rem 1fr;
+    }
+  }
+  .product-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+  .product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .product-body > * + * {
+    margin-top: 0.75rem;
+  }
+  .product-series {
+    font-size: var(--text-ui-label);
+    color: var(--color-muted-ink);
+  }
+  .product-name {
+    margin-top: 0.25rem;
+    font-size: var(--text-card-title);
+    line-height: var(--text-card-title--line-height);
+  }
+  .product-specs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem 1rem;
+    font-size: var(--text-ui-label);
+  }
+  .product-specs dt {
+    color: var(--color-muted-ink);
+  }
+  .product-suits {
+    font-size: var(--text-ui-label);
+  }
+  .product-reason-title {
+    margin-top: 1.25rem;
+    font-size: var(--text-ui-label);
+    font-weight: 700;
+  }
+  .product-reason {
+    margin-top: 0.25rem;
+  }
+  .product-buy {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.375rem;
+    background: var(--color-ink);
+    color: var(--color-on-dark);
+    font-size: var(--text-ui-label);
+    text-decoration: none;
+  }
+  .product-buy:hover {
+    background: var(--color-header);
+    color: var(--color-on-dark);
+  }
+</style>
