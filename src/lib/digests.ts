@@ -1,6 +1,7 @@
 // まとめ記事（data/digests/*.json）を読み込む。フォルダが空でも動く。
 import { findSport } from '../config/sports';
 import collected from '../../data/items.json';
+import feedConfig from '../../scripts/feeds.json';
 
 export interface DigestItem {
   region: string;
@@ -9,6 +10,8 @@ export interface DigestItem {
   body: string;
   source: string;
   url: string;
+  /** 媒体の条件で「見出しとリンクだけ」の項目。body は空にしてあり、トップ記事にも選ばない */
+  headlineOnly: boolean;
 }
 
 export interface Digest {
@@ -25,6 +28,74 @@ const files = import.meta.glob<unknown>('../../data/digests/*.json', { eager: tr
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
 const isHttp = (u: string) => /^https?:\/\//.test(u);
+
+// ---------------------------------------------------------------- 媒体ごとの掲載条件（feeds.json の digest_mode）
+
+type Collected = { url: string; title: string; source: string; image?: string; digest_mode?: string };
+type FeedConf = { url: string; source?: string; digest_mode?: string; link_params?: Record<string, string> };
+const COLLECTED = collected as Collected[];
+
+const hostOf = (url: string) => {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+};
+
+/** 照合用のURL。utm_* などの計測用パラメータと # 以降を外す（collector.py の normalize_url と同じ考え方） */
+export function urlKey(url: string): string {
+  try {
+    const u = new URL(url);
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(utm_|fbclid|gclid)/i.test(k)) u.searchParams.delete(k);
+    }
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+const BY_KEY = new Map(COLLECTED.map((i) => [urlKey(i.url), i] as const));
+
+/** 見出しとリンクだけの媒体の host。照合できなかったときの保険（feeds.json の設定と、許可条件で決まっている媒体） */
+const HEADLINE_ONLY_FEEDS = (feedConfig.feeds as FeedConf[]).filter((f) => f.digest_mode === 'headline_only');
+const HEADLINE_ONLY_HOSTS = new Set(['pickleball-lab.jp', ...HEADLINE_ONLY_FEEDS.map((f) => hostOf(f.url))].filter(Boolean));
+const matchesHost = (host: string, h: string) => host === h || host.endsWith(`.${h}`);
+const headlineOnlyFeedFor = (host: string) => HEADLINE_ONLY_FEEDS.find((f) => matchesHost(host, hostOf(f.url)));
+
+/** link_params を付ける（? があれば & でつなぐ。既に付いていれば付け直さない） */
+function withLinkParams(url: string, params?: Record<string, string>): string {
+  if (!params) return url;
+  try {
+    const u = new URL(url);
+    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * 元記事が digest_mode "headline_only" の媒体なら、まとめ記事の本文を表示せず、
+ * 見出しは data/items.json の title に置き換え、媒体名と元記事リンクだけにする。
+ */
+function enforceSourcePolicy(item: Omit<DigestItem, 'headlineOnly'>): DigestItem {
+  const known = BY_KEY.get(urlKey(item.url));
+  const host = hostOf(item.url);
+  const byHost = [...HEADLINE_ONLY_HOSTS].some((h) => matchesHost(host, h));
+  if (known?.digest_mode !== 'headline_only' && !byHost) return { ...item, headlineOnly: false };
+  const feed = headlineOnlyFeedFor(host);
+  return {
+    ...item,
+    heading: known?.title || item.heading,
+    body: '',
+    source: known?.source || feed?.source || item.source,
+    url: known?.url || withLinkParams(item.url, feed?.link_params),
+    headlineOnly: true,
+  };
+}
 
 /** 形式が崩れたファイルや項目は表示しない（ビルドを止めない） */
 function normalize(raw: unknown, file: string): Digest | null {
@@ -50,7 +121,8 @@ function normalize(raw: unknown, file: string): Digest | null {
         url: str(i.url),
       };
     })
-    .filter((i) => i.heading && isHttp(i.url));
+    .filter((i) => i.heading && isHttp(i.url))
+    .map(enforceSourcePolicy);
   return {
     id,
     slot: str(d.slot),
@@ -125,12 +197,7 @@ export function leadSentences(body: string, n = 3): string {
 export const itemAnchor = (n: number) => `item-${n}`;
 
 /**
- * 元記事の画像URL。data/items.json で URL が一致する記事の画像URLをそのまま返す（保存・複製しない）。
+ * 元記事の画像URL。data/items.json で URL（utm などを外して照合）が一致する記事の画像URLをそのまま返す（保存・複製しない）。
  * 共通画像・画像停止の媒体などで画像が無いときは空文字。
  */
-const IMAGE_BY_URL = new Map(
-  (collected as { url: string; image?: string; source_url?: string }[])
-    .filter((i) => i.image)
-    .map((i) => [i.url, i.image!] as const),
-);
-export const imageFor = (url: string): string => IMAGE_BY_URL.get(url) ?? '';
+export const imageFor = (url: string): string => BY_KEY.get(urlKey(url))?.image ?? '';

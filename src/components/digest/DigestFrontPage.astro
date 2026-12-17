@@ -25,7 +25,8 @@ const entries: Entry[] = digest.items.map((item, i) => ({
   image: imageFor(item.url),
 }));
 
-const top = entries[0];
+// トップ記事：要約欄に出せる本文がある最初の項目（「見出しとリンクだけ」の媒体の項目は選ばない）
+const top = entries.find((e) => e.item.body && !e.item.headlineOnly) ?? entries.find((e) => !e.item.headlineOnly) ?? entries[0];
 // 写真：トップ記事に画像があればそれ、無ければ画像のある次の記事。どれにも無ければトップ記事（競技色の図形を表示）
 const photo = entries.find((e) => e.image) ?? top;
 const rest = entries.filter((e) => e !== top && e !== photo);
@@ -47,7 +48,7 @@ const SP_MAX = 5;
           <h3 class="font-headline font-bold text-[24px] lg:text-[32px] leading-[1.3] text-ink">
             <a href={top.href} class="hover:text-terracotta-pill transition-colors">{top.item.heading}</a>
           </h3>
-          {top.item.body && <p class="font-body text-body-base text-muted-ink">{leadSentences(top.item.body)}</p>}
+          {top.item.body && !top.item.headlineOnly && <p class="font-body text-body-base text-muted-ink">{leadSentences(top.item.body)}</p>}
           <a href={page} class="w-fit font-body text-ui-label font-bold text-ink underline underline-offset-4 hover:text-terracotta-pill">全文を読む →</a>
         </article>
 

@@ -34,6 +34,10 @@
 - アフィリエイトや広告を含むページ・枠には「PR」を表示する
 - 掲載停止の依頼窓口を必ず用意する
 
+## 媒体ごとの掲載条件
+- ピックルボール・ラボ：見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事でも見出しとリンクだけ。リンクに utm_source=court-and-play&utm_medium=referral を付ける（2026-12-14 許可）
+  - 設定は scripts/feeds.json の link_params / store_summary: false / digest_mode: "headline_only"。表示側の強制は src/lib/digests.ts
+
 ## 開発の進め方
 - 開発PCはWindows（PowerShell）。ローカルでは `python` コマンドを使う（GitHub Actions上では `python3` でよい）
 - 変更のたびに `npm run build` が通ることを確認する

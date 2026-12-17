@@ -2,8 +2,9 @@
 """COURT & PLAY のニュース自動収集スクリプト。
 
 scripts/feeds.json に書いた RSS 2.0 / RSS 1.0 / Atom のフィードを読み、
-記事の「見出し・URL・公開日・媒体名」だけを data/items.json に保存する。
-記事の本文・要約は取り込まない。
+記事の「見出し・URL・公開日・媒体名」と概要文（先頭200字。まとめ記事の材料で、サイトには出さない）を
+data/items.json に保存する。記事の本文は取り込まない。
+媒体ごとの掲載条件（feeds.json の link_params / store_summary / digest_mode）もここで反映する。
 
 新しく取り込んだ記事は、記事ページの <head> から og:image の「URLだけ」を取る
 （画像そのものはダウンロードしない）。取得前に robots.txt を確認し、
@@ -320,6 +321,9 @@ class Classifier:
         self.categories = [(k, Matcher(v)) for k, v in cats.items() if not k.startswith("_") and isinstance(v, list)]
 
     def sport(self, title: str, feed: dict) -> str | None:
+        fixed = feed.get("sport")
+        if fixed in self.sport_keys:
+            return fixed  # 収集元ごとに競技を固定（見出しに別の競技名があっても変えない）
         for key, match in self.sports:
             if match(title):
                 return key
@@ -338,12 +342,56 @@ class Classifier:
         return "news"
 
 
+TRACKING_PREFIXES = ("utm_", "fbclid", "gclid")
+
+
+def _is_tracking(key: str) -> bool:
+    return key.lower().startswith(TRACKING_PREFIXES)
+
+
 def normalize_url(url: str) -> str:
     """重複判定用。utm_* などの計測用パラメータと # 以降を除く。"""
     p = urllib.parse.urlsplit(url.strip())
-    query = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True)
-             if not k.lower().startswith(("utm_", "fbclid", "gclid"))]
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(p.query, keep_blank_values=True) if not _is_tracking(k)]
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path, urllib.parse.urlencode(query), ""))
+
+
+def strip_tracking(url: str) -> str:
+    """utm_* などの計測用パラメータだけを除いた URL（ほかのパラメータ・# 以降はそのまま）。
+    記事ページへアクセスするときに使う（収集ボットのアクセスを先方の流入計測に入れないため）。"""
+    p = urllib.parse.urlsplit(url)
+    if not p.query:
+        return url
+    kept = [part for part in p.query.split("&") if part and not _is_tracking(urllib.parse.unquote_plus(part.split("=", 1)[0]))]
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, "&".join(kept), p.fragment))
+
+
+def add_link_params(url: str, params: dict | None) -> str:
+    """媒体ごとの link_params（例: utm_source / utm_medium）をリンクの末尾に付ける。
+    URL に既に ? があれば & でつなぐ。# 以降はそのあとに残す。付け直しても重複しない。"""
+    if not params:
+        return url
+    base = strip_tracking(url) if any(_is_tracking(k) for k in params) else url
+    base, hash_mark, fragment = base.partition("#")
+    extra = urllib.parse.urlencode([(k, str(v)) for k, v in params.items()])
+    joined = base + ("&" if "?" in base else "?") + extra if not base.endswith(("?", "&")) else base + extra
+    return joined + (hash_mark + fragment if hash_mark else "")
+
+
+DIGEST_MODES = ("headline_only",)
+
+
+def apply_feed_policy(item: dict, feed: dict) -> None:
+    """媒体ごとの掲載条件（feeds.json の link_params / store_summary / digest_mode）を記事に反映する。
+    新しく取り込んだ記事にも、保存済みの記事にも毎回かける（条件を後から変えても揃う）。"""
+    item["url"] = add_link_params(item["url"], feed.get("link_params"))
+    if feed.get("store_summary") is False:
+        item["summary"] = ""  # 概要文を保存しない（items.json は公開リポジトリにあるため）
+    mode = feed.get("digest_mode")
+    if mode in DIGEST_MODES:
+        item["digest_mode"] = mode  # まとめ記事では見出しとリンクだけ
+    else:
+        item.pop("digest_mode", None)
 
 
 def normalize_title(title: str) -> str:
@@ -379,6 +427,7 @@ class OgImageParser(HTMLParser):
 
 def find_og_image(http: Http, url: str) -> tuple[str, str]:
     """(画像URL, 状態) を返す。画像はダウンロードせず、URLだけ。"""
+    url = strip_tracking(url)
     if not http.allowed(url):
         return "", "robots.txt で禁止"
     try:
@@ -449,6 +498,10 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
             source_block: list[str], state: dict | None = None) -> tuple[list[dict], list[dict]]:
     """フィードを読んで新しい記事を加える。(全記事, 新しく加えた記事) を返す。"""
     classifier = Classifier(cfg, sports)
+    feeds_by_name = {f.get("name", f.get("url", "?")): f for f in cfg.get("feeds", [])}
+    for i in existing:  # 保存済みの記事にも媒体ごとの掲載条件をかけ直す
+        if i.get("feed") in feeds_by_name:
+            apply_feed_policy(i, feeds_by_name[i["feed"]])
     by_url = {normalize_url(i["url"]): i for i in existing}
     titles = {normalize_title(i["title"]) for i in existing}
     now = dt.datetime.now(JST)
@@ -492,7 +545,8 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
             if key_url in by_url or key_title in titles:
                 counts["dup"] += 1
                 known = by_url.get(key_url)
-                if known is not None and not known.get("summary") and e["summary"]:
+                if (known is not None and not known.get("summary") and e["summary"]
+                        and feed.get("store_summary") is not False):
                     known["summary"] = e["summary"]  # 保存済みの記事にも概要文を補う
                 continue
             item = {
@@ -510,6 +564,7 @@ def collect(cfg: dict, sports: list[dict], existing: list[dict], http: Http,
                 "feed": name,
                 "collected": now.isoformat(timespec="seconds"),
             }
+            apply_feed_policy(item, feed)  # utm の付与・概要文を保存しない・まとめ記事は見出しだけ
             by_url[key_url] = item
             titles.add(key_title)
             added.append(item)
@@ -593,6 +648,15 @@ def fill_images(items: list[dict], http: Http, image_block: list[str], limit: in
             item["image_checked"] = True
             _count(stats, status)
         log("  " + " / ".join(f"{k} {v}件" for k, v in stats.items()))
+
+    # 1b. http:// の画像URLは https:// にする（サイトは https なので、http の画像は混在コンテンツとしてブロックされうる）。
+    #     https で開けるかは 3. で確かめ、開けなければ使わない
+    for i in items:
+        for key in ("image_candidate", "image"):
+            if i.get(key, "").startswith("http://"):
+                i[key] = "https://" + i[key][len("http://"):]
+                if key == "image":
+                    i["image_status"] = "未確認"
 
     # 2. 共通画像（同じ収集元で shared_threshold 件以上の記事が同じ画像URL）は使わない
     if shared_threshold > 0:

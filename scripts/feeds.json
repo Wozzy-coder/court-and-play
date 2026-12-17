@@ -6,7 +6,11 @@
     "sport_hint": "この競技専門のフィードなら競技キー。見出しに競技名が無くてもその競技として扱う。総合フィードは null（見出しに競技名がある記事だけ拾う）",
     "overseas": "海外の媒体なら true（ほかの分類に当てはまらない記事を「海外」にする）",
     "category": "この収集元の記事の分類を固定する（news / event / gear / facility / overseas）。省略時は見出しのキーワードで判定",
+    "sport": "競技を固定する競技キー。見出しに別の競技名（「パデルとの違い」など）があってもこの競技にする",
     "fetch_ogp": "記事ページから og:image を取るか。転送ページになる Googleニュースは false",
+    "link_params": "媒体の条件でリンクに付けるパラメータ（例: {\"utm_source\": \"court-and-play\"}）。url に ? があれば & でつなぐ。重複判定は utm を外した URL で行う",
+    "store_summary": "false で概要文（summary）を保存しない。items.json は公開リポジトリにあるため、媒体の条件で要約を持てないときに使う",
+    "digest_mode": "\"headline_only\" でまとめ記事では見出しとリンクだけ（本文・要約を書かない・表示しない）。items.json の各記事にも付ける",
     "enabled": "true で収集する",
     "note": "運営メモ（収集には使わない）。例: 許可待ち"
   },
@@ -97,25 +101,97 @@
       "name": "ピックルボール・ラボ（国内ニュース）",
       "source": "ピックルボール・ラボ",
       "url": "https://pickleball-lab.jp/blogs/japan-pickleball.atom",
+      "sport": "pickleball",
       "sport_hint": "pickleball",
-      "enabled": false,
-      "note": "許可待ち"
+      "category": "news",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
     },
     {
       "name": "ピックルボール・ラボ（海外ニュース）",
       "source": "ピックルボール・ラボ",
       "url": "https://pickleball-lab.jp/blogs/world-pickleball.atom",
+      "sport": "pickleball",
       "sport_hint": "pickleball",
-      "enabled": false,
-      "note": "許可待ち"
+      "category": "overseas",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
     },
     {
       "name": "ピックルボール・ラボ（ギアレビュー）",
       "source": "ピックルボール・ラボ",
       "url": "https://pickleball-lab.jp/blogs/gear-review.atom",
+      "sport": "pickleball",
       "sport_hint": "pickleball",
-      "enabled": false,
-      "note": "許可待ち"
+      "category": "gear",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
+    },
+    {
+      "name": "ピックルボール・ラボ（初心者ガイド）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/beginners-guide.atom",
+      "sport": "pickleball",
+      "sport_hint": "pickleball",
+      "category": "news",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
+    },
+    {
+      "name": "ピックルボール・ラボ（上達のコツ）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/tips-and-techniques.atom",
+      "sport": "pickleball",
+      "sport_hint": "pickleball",
+      "category": "news",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
+    },
+    {
+      "name": "ピックルボール・ラボ（コーチコラム）",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/coach-column.atom",
+      "sport": "pickleball",
+      "sport_hint": "pickleball",
+      "category": "news",
+      "link_params": {
+        "utm_source": "court-and-play",
+        "utm_medium": "referral"
+      },
+      "store_summary": false,
+      "digest_mode": "headline_only",
+      "enabled": true,
+      "note": "2026-12-14 掲載許可。見出し・媒体名・日付・画像のみ。要約は保存も表示もしない。まとめ記事は見出しとリンクだけ"
     }
   ],
   "exclude": [
