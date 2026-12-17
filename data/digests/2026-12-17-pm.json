@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-17-pm",
+  "slot": "pm",
+  "published": "2026-12-17T18:00:00+09:00",
+  "title": "12月17日 夕方のまとめ：全日本パデル選手権の結果ほか",
+  "intro": "今朝以降の新着は、国内の話題が中心でした。全日本パデル選手権の結果、東京・有明で行われたピックルボール国際大会の報告などをお届けします。海外の新しい話題は今回はありませんでした。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "jp",
+      "sport": "padel",
+      "heading": "第10回ダンロップ全日本パデル選手権、公式結果が公開",
+      "body": "日本パデル協会が、国内最高峰と位置づける第10回ダンロップ全日本パデル選手権の公式結果を公開しました。協会は今大会を、競技レベルの向上と日本のパデルの成長を示す大会だったと振り返っています。詳しい結果は協会サイトで確認できます。",
+      "source": "日本パデル協会",
+      "url": "https://www.japanpadel.com/2026/news/3355/"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "東京・有明の国際ピックルボール大会、参加者数は2,122人に",
+      "body": "東京・有明で開かれた国際ピックルボール大会は、発表によると参加者数が2,122人にのぼりました。世界トップクラスの Ben Johns 選手と Anna Bright 選手も出場し、大会関連の動画は YouTube で累計100万回再生を超えたとしています。",
+      "source": "PR TIMES",
+      "url": "https://prtimes.jp/main/html/rd/p/000000033.000144389.html"
+    },
+    {
+      "region": "jp",
+      "sport": "squash",
+      "heading": "WSF世界選手権団体戦2026、大会レポート第5弾",
+      "body": "日本スカッシュ協会が、WSF世界選手権団体戦2026の大会レポートの第5弾を掲載しました。これまでのレポートに続く内容で、大会の流れを協会サイトで順に追うことができます。",
+      "source": "日本スカッシュ協会",
+      "url": "https://squash.or.jp/news/24400/"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "ソフトテニス経験者のピックルボール｜握り・打ち方の違いと、活きる技術",
+      "body": "",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/beginners-guide/pickleball-for-soft-tennis-players?utm_source=court-and-play&utm_medium=referral"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "ピックルボールの練習会・オープンプレー｜一人参加の流れとマナー、探し方",
+      "body": "",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/japan-pickleball/pickleball-open-play?utm_source=court-and-play&utm_medium=referral"
+    }
+  ]
+}
