@@ -2,7 +2,7 @@
 
 ピックルボール・パデル・ビーチテニス・スカッシュのニュース・大会情報・新製品情報を自動で集めて掲載する、日本語のスポーツメディアです。
 
-- 公開URL: https://wozzy-coder.github.io/court-and-play/
+- 公開URL: https://news.spolynks.com/
 - 運営者が毎日することはありません。ニュースの収集・掲載・並び順は自動です。
 - 守るべきルール（著作権・規約）とデザインの決まりは [CLAUDE.md](CLAUDE.md) にあります。変更するときは先に読んでください。
 
@@ -31,7 +31,7 @@ Windows（PowerShell）での例です。Node.js 22.23 以上と Python 3.12 以
 | やること | コマンド |
 | --- | --- |
 | 最初の準備 | `npm ci` |
-| 開発用サーバー（http://localhost:4321/court-and-play/） | `npm run dev` |
+| 開発用サーバー（http://localhost:4321/） | `npm run dev` |
 | 公開用にビルド（変更のたびに通ることを確認） | `npm run build` |
 | ニュースを収集して data/items.json を更新 | `python scripts/collector.py` |
 | 保存せずに収集だけ試す | `python scripts/collector.py --dry-run` |
@@ -193,11 +193,12 @@ cron-job.org の設定:
 
 入れたツールの名前は、プライバシーポリシーに自動で表示されます。
 
-### 公開先を独自ドメインに移す
+### 公開先（独自ドメイン）
 
-1. `astro.config.mjs` の `SITE` と `BASE` を書き換えます（例: `SITE = 'https://xxx.wozzy.jp'`、`BASE = '/'`）。収集ボットの連絡先URLも、ここから自動で作られます。
-2. GitHub の Settings → Pages で Custom domain を設定し、DNS を設定します。
-3. robots.txt は、ドメイン直下に置かれたときに検索エンジンに読まれます。今の `/court-and-play/robots.txt` は効いていないので、移したあとに Google Search Console でサイトマップ（`/sitemap.xml`）を登録します。
+- 公開先は https://news.spolynks.com/ です。`astro.config.mjs` の `SITE = 'https://news.spolynks.com'`、`BASE = '/'` で設定しています。収集ボットの連絡先URLも、ここから自動で作られます。
+- GitHub の Settings → Pages で Custom domain を `news.spolynks.com` にし、DNS（Cloudflare）に `news` の CNAME（`wozzy-coder.github.io`）を置きます。
+- robots.txt は https://news.spolynks.com/robots.txt に置かれます。Google Search Console でサイトマップ（`/sitemap.xml`）を登録します。
+- 公開先をまた変えるときは、`SITE` と `BASE` を書き換えます。
 
 ### マーク・OGP画像
 

@@ -1,8 +1,8 @@
-// サイト内リンクを作る。base（/court-and-play など）は astro.config の設定から自動で付く。
+// サイト内リンクを作る。base（今は / 。サブディレクトリで公開するときは /court-and-play など）は astro.config の設定から自動で付く。
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-/** '/news/' → '/court-and-play/news/' */
+/** '/news/' → '/news/'（base が /court-and-play なら '/court-and-play/news/'） */
 export function url(path: string): string {
   return `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
 }
