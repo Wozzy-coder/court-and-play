@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""COURT & PLAY のニュース自動収集スクリプト。
+"""Spolinks のニュース自動収集スクリプト。
 
 scripts/feeds.json に書いた RSS 2.0 / RSS 1.0 / Atom のフィードを読み、
 記事の「見出し・URL・公開日・媒体名」と概要文（先頭200字。まとめ記事の材料で、サイトには出さない）を
@@ -52,7 +52,7 @@ SOURCE_BLOCKLIST = SCRIPTS / "source_blocklist.txt"
 STATE_JSON = ROOT / ".cache" / "feed_state.json"  # 取りこぼし検知用（git には入れない）
 
 JST = dt.timezone(dt.timedelta(hours=9))
-BOT_NAME = "CourtAndPlayBot"
+BOT_NAME = "SpolinksBot"
 TIMEOUT = 20
 MAX_HEAD_BYTES = 512 * 1024  # og:image を探すために読む最大バイト数
 
@@ -690,7 +690,7 @@ def fill_images(items: list[dict], http: Http, image_block: list[str], limit: in
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="COURT & PLAY のニュース収集")
+    ap = argparse.ArgumentParser(description="Spolinks のニュース収集")
     ap.add_argument("--no-ogp", action="store_true", help="og:image を取りに行かない")
     ap.add_argument("--dry-run", action="store_true", help="data/items.json に保存しない")
     ap.add_argument("--config", type=pathlib.Path, default=FEEDS_JSON, help="収集元の設定（既定: scripts/feeds.json）")

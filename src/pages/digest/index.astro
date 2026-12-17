@@ -1,5 +1,6 @@
 ---
 // まとめ記事の一覧（新しい順）
+import { SITE } from '../../config/site';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import EmptyNote from '../../components/EmptyNote.astro';
@@ -10,13 +11,13 @@ const digests = getDigests();
 ---
 
 <SiteLayout
-  title="COURT & PLAY まとめ"
+  title={`${SITE.name} まとめ`}
   description="ピックルボールやパデルなどのニュースを、毎日朝と夕方にまとめてお届けします。"
   noindex={digests.length === 0}
 >
   <PageIntro
     eyebrow="DAILY DIGEST"
-    title="COURT & PLAY まとめ"
+    title={`${SITE.name} まとめ`}
     lead="その日のニュースを、毎日朝と夕方にまとめています。各項目の詳しい内容は、出典の元記事でご確認ください。"
   />
   <section class="py-12 lg:py-16">
