@@ -1,0 +1,82 @@
+{
+  "id": "2026-12-19-am",
+  "slot": "am",
+  "published": "2026-12-19T09:00:00+09:00",
+  "title": "12月19日 朝のまとめ：新たにプロ契約した選手への助言ほか",
+  "intro": "今朝は海外のピックルボールの話題が2本届きました。新着が少なめのため、国内の大会情報や読み物など、ここ2日ほどの主な話題もあわせて振り返ります。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "jp",
+      "sport": "padel",
+      "heading": "全日本パデル選手権、公式結果が公開中",
+      "body": "日本パデル協会のサイトで、第10回ダンロップ全日本パデル選手権の公式結果を確認できます。協会は国内トップの大会として、競技レベルの向上を感じられる大会だったとしています。",
+      "source": "日本パデル協会",
+      "url": "https://www.japanpadel.com/2026/news/3355/"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "有明の国際ピックルボール大会、参加者数などを発表",
+      "body": "東京・有明で行われた国際ピックルボール大会について、参加者が2,122人だったことが発表されました。Ben Johns 選手と Anna Bright 選手が出場し、関連動画の再生は YouTube で累計100万回を超えたとのことです。",
+      "source": "PR TIMES",
+      "url": "https://prtimes.jp/main/html/rd/p/000000033.000144389.html"
+    },
+    {
+      "region": "jp",
+      "sport": "squash",
+      "heading": "スカッシュ世界選手権団体戦、協会レポートの連載が続く",
+      "body": "日本スカッシュ協会が、WSF世界選手権団体戦2026 の大会レポートを回を重ねて掲載しています。17日に第5回、18日に第6回が公開されました。",
+      "source": "日本スカッシュ協会",
+      "url": "https://squash.or.jp/news/24412/"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "ピックルボール日本代表と有名選手｜代表の決まり方とランキングの見方",
+      "body": "",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/japan-pickleball/pickleball-japan-national-team?utm_source=court-and-play&utm_medium=referral"
+    },
+    {
+      "region": "jp",
+      "sport": "pickleball",
+      "heading": "ソフトテニス経験者のピックルボール｜握り・打ち方の違いと、活きる技術",
+      "body": "",
+      "source": "ピックルボール・ラボ",
+      "url": "https://pickleball-lab.jp/blogs/beginners-guide/pickleball-for-soft-tennis-players?utm_source=court-and-play&utm_medium=referral"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "PPA Tour と契約した新人プロへ、6つのアドバイス",
+      "body": "2027年シーズンに向けて PPA Tour と新たに契約した選手に向け、MLP のチームでゼネラルマネージャーを務める人物が6つの助言をまとめています。一年を通してプロの世界を見てきた立場からの提言です。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/advice-for-new-pickleball-pros/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "パドル紹介で稼ぐ人と、ほとんど売れなかった人",
+      "body": "パドルの紹介で月2万ドルを得ていると話した Nico the Lefty 氏の発言が話題になりました。ポッドキャスト PicklePod では、プロツアーと契約していない Greg Dow 選手が、同じ試みで売れたのは1本だけだった経験を語っています。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pickleball-paddle-reviewers-affiliate-money/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "パドルの国際基準、2029年までの統一をめざす",
+      "body": "USA Pickleball と Global Pickleball Federation が、用具の基準を世界で揃えるための3か年計画を示しました。2029年までにパドルの基準を一本化することを目標としています。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/usa-pickleball-gpf-equipment-standards/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "プロピックルボール、2026年は視聴者数が過去最高に",
+      "body": "PPA Tour と MLP の2026年シーズンは、CBS での中継を中心に過去最高の視聴者数を記録したと伝えられています。記事では、2027年に予定されているテレビ中継の拡大などにも触れています。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pro-pickleball-2026-numbers-apollo/"
+    }
+  ]
+}
