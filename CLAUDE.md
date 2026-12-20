@@ -10,6 +10,7 @@
 - ニュース収集は Python（scripts/collector.py）。結果は data/items.json に保存し、Astro がビルド時に読み込む
 - 公開先は https://news.spolynks.com/ （GitHub Pages の独自ドメイン。astro.config.mjs は SITE='https://news.spolynks.com'、BASE='/'）
 - まとめ記事は data/digests/<id>.json に、毎日9時ごろと18時ごろの1日2回、別の仕組みで自動追加される。サイトはビルド時に読んで表示するだけ（最新1本をトップの一番上に、過去分は /digest/）。AIが作成した記事には冒頭に注意書きを出す
+- まとめ記事の各項目は body（ニュースの要点）に加えて background（背景・用語の解説）と takeaway（初心者のポイント）を持てる。どちらも自社が一般知識で書く文章で、元記事の内容ではない。見出しだけの媒体（digest_mode "headline_only"）の記事はまとめ記事に載せない（src/lib/digests.ts で除外）
 - GitHub Actions（.github/workflows/update.yml）で毎時5分ごろに収集し、記事が増えたときだけビルド→公開する。日本時間7時・18時は記事が増えていなくてもビルド→公開する（主役記事の「直近7日」を更新するため）
 - GitHub の schedule は遅れや取りこぼしがあるため、外部サービス（cron-job.org）からも毎時5分に workflow_dispatch（mode=scheduled）で起動する。mode=scheduled は schedule と同じ動き、mode=manual（既定）は必ず公開
 

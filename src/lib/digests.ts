@@ -10,6 +10,10 @@ export interface DigestItem {
   body: string;
   source: string;
   url: string;
+  /** 背景・用語の解説（自社が一般知識で書く。元記事の内容ではない） */
+  background: string;
+  /** 初心者にとってのポイント（自社の視点） */
+  takeaway: string;
   /** 媒体の条件で「見出しとリンクだけ」の項目。body は空にしてあり、トップ記事にも選ばない */
   headlineOnly: boolean;
 }
@@ -91,6 +95,8 @@ function enforceSourcePolicy(item: Omit<DigestItem, 'headlineOnly'>): DigestItem
     ...item,
     heading: known?.title || item.heading,
     body: '',
+    background: '',
+    takeaway: '',
     source: known?.source || feed?.source || item.source,
     url: known?.url || withLinkParams(item.url, feed?.link_params),
     headlineOnly: true,
@@ -117,12 +123,17 @@ function normalize(raw: unknown, file: string): Digest | null {
         sport: str(i.sport),
         heading: str(i.heading),
         body: str(i.body),
+        background: str(i.background),
+        takeaway: str(i.takeaway),
         source: str(i.source),
         url: str(i.url),
       };
     })
     .filter((i) => i.heading && isHttp(i.url))
-    .map(enforceSourcePolicy);
+    .map(enforceSourcePolicy)
+    // 見出しだけの媒体（ピックルボール・ラボなど）はまとめ記事に載せない（2026-12-20 決定。ニュース一覧には載る）
+    .filter((i) => !i.headlineOnly);
+  if (items.length === 0) return null;
   return {
     id,
     slot: str(d.slot),

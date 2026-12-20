@@ -8,6 +8,7 @@ import DigestNotice from '../../components/DigestNotice.astro';
 import DigestMasthead from '../../components/digest/DigestMasthead.astro';
 import RegionTag from '../../components/digest/RegionTag.astro';
 import Source from '../../components/digest/Source.astro';
+import DigestExtras from '../../components/digest/DigestExtras.astro';
 import {
   getDigests, digestSport, imageFor, itemAnchor, newspaperDate, editionLabel, regionLabel,
   type Digest, type DigestItem,
@@ -74,6 +75,7 @@ const description = digest.intro || `${newspaperDate(digest.published)}${edition
           </div>
           <h2 class="font-headline font-bold text-[24px] lg:text-[32px] leading-[1.3] text-ink">{lead.item.heading}</h2>
           {lead.paras.map((p) => <p class="font-body text-body-base text-ink max-w-[40em]">{p}</p>)}
+          <DigestExtras item={lead.item} />
           <Source item={lead.item} />
         </div>
       </section>
@@ -101,6 +103,7 @@ const description = digest.intro || `${newspaperDate(digest.published)}${edition
                   </div>
                   <h3 class="font-headline font-bold text-card-title text-ink">{e.item.heading}</h3>
                   {e.paras.map((p) => <p class="font-body text-body-base text-ink">{p}</p>)}
+                  <DigestExtras item={e.item} />
                   <Source item={e.item} />
                 </div>
               </div>

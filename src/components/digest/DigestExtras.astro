@@ -1,0 +1,22 @@
+---
+// まとめ記事の各項目に付ける、自社が書いた「背景・用語」と「初心者のポイント」
+import type { DigestItem } from '../../lib/digests';
+interface Props { item: DigestItem }
+const { item } = Astro.props;
+---
+{(item.background || item.takeaway) && (
+  <div class="grid grid-cols-1 gap-3 bg-surface px-4 py-3.5 max-w-[40em]">
+    {item.background && (
+      <div>
+        <p class="font-body font-bold text-pill text-ink">背景・用語</p>
+        <p class="mt-1 font-body text-body-base text-ink">{item.background}</p>
+      </div>
+    )}
+    {item.takeaway && (
+      <div>
+        <p class="font-body font-bold text-pill text-ink">初心者のポイント</p>
+        <p class="mt-1 font-body text-body-base text-ink">{item.takeaway}</p>
+      </div>
+    )}
+  </div>
+)}
