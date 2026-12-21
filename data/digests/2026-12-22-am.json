@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-22-am",
+  "slot": "am",
+  "published": "2026-12-22T09:00:00+09:00",
+  "title": "12月22日 朝のまとめ：米国ピックルボールの2027年版ルールブックほか",
+  "intro": "今朝は海外のピックルボールの話題をまとめました。来年のルール変更と、PPA Tour の今年最後の大会を中心にお伝えします。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "USA Pickleball の2027年版ルールブックが公開",
+      "body": "USA Pickleball の2027年版ルールブックが公開され、The Dink が注目すべき10の変更点を取り上げています。ポイント間のコーチング、パドルに関する取り締まりの強化、サーブに関する新しい罰則などが含まれます。選手だけでなく、大会の運営者も知っておきたい内容として紹介されています。",
+      "background": "USA Pickleball は米国のピックルボール統括団体で、そのルールブックは米国外でも参考にされています。ただし、どのルールを採用するかは大会や団体によって異なることがあります。",
+      "takeaway": "仲間と楽しむ範囲であれば、急いで細かな変更をすべて覚える必要はありません。大会に出る予定がある方は、その大会がどの年のルールを使うのかを要項で確かめておくと安心です。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/usa-pickleball-2027-rulebook/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "PPA Tour の2026年最終戦、初開催のマリブ大会が終了",
+      "body": "Carvana PPA Tour の2026年を締めくくる Veolia Malibu Showcase が、カリフォルニア州マリブの Pepperdine University で行われました。今回が初めての開催です。The Dink は、予想外の展開が多く、新しいスターが現れた大会だったと振り返っています。",
+      "background": "PPA Tour は、米国を中心に開かれているプロのピックルボールツアーです。一般にツアー大会の「予選（クオリファイ）」は、本戦の出場枠をかけて戦う段階を指し、予選から勝ち上がる選手は本戦までに多くの試合をこなすことになります。",
+      "takeaway": "有名選手だけでなく、予選から勝ち上がった選手に注目するのも観戦の楽しみ方の一つです。気になる名前を見つけておくと、来年のツアーを追うきっかけになります。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/ppa-malibu-showcase-recap-from-qualifiers-to-champions-new-stars-emerge-in-the-2026-finale/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "マリブ大会、選手たちの装いにも注目",
+      "body": "The Dink が、Veolia Malibu Showcase で印象に残ったプロ選手の装いを特集しました。カリフォルニアの美しい景色を背景に、目を引くファッションが見られたと伝えています。",
+      "background": "ピックルボールのウェアは、テニスウェアや一般的なスポーツウェアで代用されることも多く、気軽なプレーで決まった服装を求められる場面はあまりありません。施設や大会によっては、服装や靴に決まりがある場合もあります。",
+      "takeaway": "始めたばかりのうちは、動きやすい服とコートに合った靴があれば十分です。慣れてきたら、プロの着こなしを参考に色や組み合わせを楽しんでみるのもよいでしょう。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/ppa-veolia-malibu-showcase-best-dressed/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "角張った形が特徴の新しいパドル、米メディアが解説",
+      "body": "James Ignatowich のパドル「RPM Diesel」の出荷が12月20日に始まりました。肩の部分が角張った、グリドルパン（四角い焼き板）を思わせる形で、The Dink はほかに似たもののない外見だと紹介し、その形の理由を解説しています。",
+      "background": "パドルの形は、縦に長い「エロンゲーテッド」と、横幅の広い「ワイドボディ」に大きく分けて語られることがよくあります。一般に、縦長はボールに届く範囲が広がり、幅広は芯を外したときにも安定しやすいとされています。",
+      "takeaway": "パドル選びでは、見た目の新しさだけでなく、形によって打ち心地が変わることを知っておくと役立ちます。機会があれば、形の違うものを打ち比べてみると自分の好みがわかりやすくなります。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/rpm-diesel-paddle/"
+    }
+  ]
+}
