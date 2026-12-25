@@ -33,7 +33,7 @@ const gear = getGear(getItems());
   <section aria-labelledby="heading-gear-guides" class="py-16 lg:py-20 bg-surface border-t border-line">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 gap-10">
       <SectionHeading id="heading-gear-guides" eyebrow="GEAR GUIDE" title="用具選びのガイド" />
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
         {PR_GUIDES.map((g) => <PrGuideCard guide={g} />)}
       </div>
     </div>

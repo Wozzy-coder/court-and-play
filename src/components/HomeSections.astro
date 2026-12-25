@@ -91,7 +91,7 @@ const prGuides = sport ? PR_GUIDES.filter((g) => !g.sport || g.sport === sport.k
       </div>
     )}
     {prGuides.length > 0 && (
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <div class:list={['grid grid-cols-1 gap-6 items-stretch', prGuides.length > 3 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3']}>
         {prGuides.map((g) => <PrGuideCard guide={g} />)}
       </div>
     )}

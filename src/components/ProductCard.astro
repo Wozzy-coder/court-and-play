@@ -9,10 +9,14 @@ interface Props {
 const { product: p } = Astro.props;
 const specs: [string, string][] = [
   ['形', p.shape],
-  ['芯材の厚さ', `${p.core_mm}mm`],
+  ['芯材', `${p.core_material}・厚さ${p.core_mm}mm`],
   ['重さ', `${p.weight_g}g`],
   ['面の素材', p.surface],
-  ['おすすめのレベル', p.level],
+  ['全長 × 面の幅', `${p.size_mm}mm`],
+  ['グリップの長さ', `${p.handle_cm}cm`],
+  ['スイングウェイト', p.swing_weight],
+  ['カラー', p.colors],
+  ['レベルの目安', p.level],
 ];
 ---
 
@@ -36,9 +40,19 @@ const specs: [string, string][] = [
       ))}
     </dl>
     <p class="product-suits"><span class="font-bold">こんな人に</span>　{p.suits}</p>
-    <h4 class="product-reason-title">筆者のおすすめ理由</h4>
-    <p class="product-reason">{p.author_reason}</p>
-    <a class="product-buy" href={p.buy_url} target="_blank" rel="noopener">購入ページを見る →</a>
+    <h4 class="product-reason-title">スペックから見たポイント</h4>
+    <p class="product-reason">{p.spec_point}</p>
+    {p.author_reason && (
+      <>
+        <h4 class="product-reason-title">筆者のおすすめ理由</h4>
+        <p class="product-reason">{p.author_reason}</p>
+      </>
+    )}
+    <ul class="product-links">
+      <li><a href={p.official_url} target="_blank" rel="noopener noreferrer">公式サイトの製品ページ（英語）</a></li>
+      <li><a href={p.video_url} target="_blank" rel="noopener noreferrer">公式の紹介動画（YouTube）</a></li>
+    </ul>
+    {p.buy_url && <a class="product-buy" href={p.buy_url} target="_blank" rel="noopener">Spolynk Store で見る →</a>}
   </div>
 </article>
 
@@ -62,7 +76,8 @@ const specs: [string, string][] = [
     justify-content: center;
     aspect-ratio: 1;
     border-radius: 0.5rem;
-    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    background: var(--color-page);
     overflow: hidden;
   }
   .product-media img {
@@ -101,6 +116,11 @@ const specs: [string, string][] = [
   }
   .product-reason {
     margin-top: 0.25rem;
+  }
+  .product-links {
+    padding-left: 0;
+    list-style: none;
+    font-size: var(--text-ui-label);
   }
   .product-buy {
     display: inline-block;

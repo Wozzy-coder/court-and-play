@@ -1,5 +1,5 @@
 ---
-// ギアのPRガイドカード（アフィリエイトを含むため「PR」を表示）
+// ギアのPRガイドカード（アフィリエイトを含むものは「PR」、自社取り扱い商品の記事は「広告」を表示）
 import { getSport, sportStyle } from '../config/sports';
 import type { PrGuide } from '../config/guides';
 import { paths } from '../lib/paths';
@@ -24,7 +24,7 @@ const s = getSport(guide.sport ?? 'pickleball');
       <span class:list={['font-body text-pill', guide.sport ? 'text-(--sport)' : 'text-muted-ink']}>
         {guide.sport ? s.label : '競技横断ガイド'}
       </span>
-      <span class="px-2 py-0.5 rounded bg-surface text-muted-ink font-body text-pill">PR</span>
+      <span class="px-2 py-0.5 rounded bg-surface text-muted-ink font-body text-pill">{guide.ownProduct ? '広告' : 'PR'}</span>
     </div>
     <h3 class:list={['font-headline text-card-title text-ink transition-colors', 'group-hover:text-(--sport)']}>{guide.title}</h3>
     <p class="font-body text-body-base text-muted-ink leading-relaxed text-pretty">{guide.description}</p>
