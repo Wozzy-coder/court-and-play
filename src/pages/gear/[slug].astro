@@ -27,13 +27,17 @@ const { Content } = visible && entry ? await render(entry) : { Content: null };
   noindex={!published}
 >
   <p slot="intro" class="w-fit px-3 py-1 rounded bg-surface font-body text-pill text-muted-ink">
-    <span class="font-bold text-ink">PR</span>　本記事にはアフィリエイト広告（PR）を含みます
+    {guide.ownProduct ? (
+      <><span class="font-bold text-ink">広告</span>　当サイトの運営会社が販売する商品の紹介記事です</>
+    ) : (
+      <><span class="font-bold text-ink">PR</span>　本記事にはアフィリエイト広告（PR）を含みます</>
+    )}
   </p>
   {Content ? (
     <>
       {!published && <p class="draft-note">下書き（公開サイトには表示されません）</p>}
       <Content />
-      {guide.slug === 'pickleball-paddle' && <GruvnModels />}
+      {guide.slug === 'gruvn' && <GruvnModels />}
       {entry?.data.updated && <p class="text-ui-label text-muted-ink">最終更新 {entry.data.updated.toISOString().slice(0, 10).replaceAll('-', '.')}</p>}
     </>
   ) : (

@@ -47,6 +47,8 @@ export interface PrGuide {
   description: string;
   /** 対象競技。省略時は競技横断 */
   sport?: string;
+  /** 自社取り扱い商品の紹介記事。「PR」の代わりに「広告」と、販売する立場であることを表示する */
+  ownProduct?: boolean;
 }
 
 export const PR_GUIDES: PrGuide[] = [
@@ -60,6 +62,13 @@ export const PR_GUIDES: PrGuide[] = [
     title: '入門パドルの選び方',
     description: '重さ・形・素材・価格帯から、最初の1本を選ぶための基準を解説。',
     sport: 'pickleball',
+  },
+  {
+    slug: 'gruvn',
+    title: 'GRÜVN のパドル4モデル比較',
+    description: '当社取り扱いの4モデルを、形・芯材・振りやすさの違いから整理。',
+    sport: 'pickleball',
+    ownProduct: true,
   },
   {
     slug: 'padel-racket',
