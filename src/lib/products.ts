@@ -25,7 +25,7 @@ export interface Product {
   swing_weight: string;
   /** 取り扱いカラー */
   colors: string;
-  /** おすすめのレベル（編集部の目安） */
+  /** おすすめのレベル（Spolynk Store の表示に合わせる） */
   level: string;
   /** こんな人に（1〜2文） */
   suits: string;
