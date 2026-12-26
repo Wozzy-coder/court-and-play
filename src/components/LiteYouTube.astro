@@ -1,0 +1,75 @@
+---
+// YouTube 動画の軽い埋め込み。最初はサムネイルだけを出し、押したときに youtube-nocookie の再生画面に切り替える。
+interface Props {
+  id: string;
+  /** 動画の説明（iframe の title とボタンの読み上げに使う） */
+  title: string;
+  class?: string;
+}
+const { id, title, class: cls } = Astro.props;
+---
+
+<div class:list={['lite-yt', cls]}>
+  <button type="button" data-yt={id} data-yt-title={title} aria-label={`${title}を再生`}>
+    <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <span class="play" aria-hidden="true"></span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('.lite-yt [data-yt]');
+    if (!b) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+    f.title = b.dataset.ytTitle ?? '';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    b.replaceWith(f);
+  });
+</script>
+
+<style>
+  .lite-yt {
+    aspect-ratio: 16 / 9;
+    background: var(--color-header);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .lite-yt button,
+  .lite-yt img,
+  .lite-yt :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .lite-yt button {
+    position: relative;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .lite-yt img {
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 60px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(17, 17, 17, 0.85);
+  }
+  .play::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 54%;
+    translate: -50% -50%;
+    border-style: solid;
+    border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+  }
+</style>
