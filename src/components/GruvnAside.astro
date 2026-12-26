@@ -1,6 +1,6 @@
 ---
 // GRÜVN の紹介記事（/gear/gruvn/）の右側の列。PC（lg以上）だけに表示する。
-// 左の本文と同じようにスクロールする（追従はしない）。
+// 最初は左の本文と同じようにスクロールし、列の一番下が画面の下まで来たら、そこで張り付く。
 // ブランドのロゴ、取り扱いモデルの写真（記事内のカードへ飛ぶ）、メーカー公式の紹介動画。
 // 動画は最初はサムネイルだけを出し、押したときに youtube-nocookie の埋め込みに切り替える（ページを重くしないため）。
 import { getGruvnProducts, productAnchor, productImageUrl, youtubeId } from '../lib/products';
@@ -64,6 +64,16 @@ const first = videos[0];
 <script>
   const root = document.querySelector<HTMLElement>('.gruvn-aside');
   if (root) {
+    // 張り付く位置：列が画面に収まるならヘッダーのすぐ下、収まらないなら列の下端が画面の下端（余白24px）に来る位置
+    const header = document.querySelector<HTMLElement>('header');
+    const setTop = () => {
+      const headerH = (header?.offsetHeight ?? 110) + 24;
+      const top = Math.min(headerH, window.innerHeight - root.offsetHeight - 24);
+      root.style.setProperty('--aside-top', `${top}px`);
+    };
+    setTop();
+    window.addEventListener('resize', setTop);
+    new ResizeObserver(setTop).observe(root);
     const player = root.querySelector<HTMLElement>('[data-player]');
     const now = root.querySelector<HTMLElement>('[data-now]');
     const embed = (id: string, name: string) => {
@@ -92,8 +102,10 @@ const first = videos[0];
 </script>
 
 <style>
-  /* 左の本文と一緒にスクロールする（追従させると、画面より長い列の下の方が最後までスクロールしないと見えないため） */
+  /* 最初は本文と一緒にスクロールし、列の一番下が画面の下まで来たらそこで張り付く（top は下のスクリプトで計算） */
   .gruvn-aside {
+    position: sticky;
+    top: var(--aside-top, 8.5rem);
     display: grid;
     gap: 2rem;
     font-family: var(--font-body);
