@@ -1,6 +1,6 @@
 ---
 // トップページの一番上に出す、最新のまとめ記事（新聞の1面のような組み方）。
-// PC（lg 以上）: 左4カラム＝トップ記事、中央5カラム＝写真付き記事、右3カラム＝そのほかの話題（1本）とギア記事の広告枠。その下に残りの見出しを4列で。
+// PC（lg 以上）: 左4カラム＝トップ記事、中央5カラム＝写真付き記事、右3カラム＝そのほかの話題（1本）、ギア記事の広告枠、もう1本。その下に残りの見出しを4列で。
 // スマホ: 題字 → 写真 → トップ記事 → そのほかの話題 → 残りの見出し（5本まで）。
 // 見出しはすべて個別ページの該当箇所（#item-番号）へのリンク。外部の元記事へのリンクは画像と出典だけ。
 import SportPill from '../SportPill.astro';
@@ -31,8 +31,10 @@ const top = entries.find((e) => e.item.body && !e.item.headlineOnly) ?? entries.
 // 写真：トップ記事に画像があればそれ、無ければ画像のある次の記事。どれにも無ければトップ記事（競技色の図形を表示）
 const photo = entries.find((e) => e.image) ?? top;
 const rest = entries.filter((e) => e !== top && e !== photo);
+// 右列：そのほかの話題1本 → ギア記事の広告枠 → もう1本
 const others = rest.slice(0, 1);
-const remaining = rest.slice(1);
+const afterPromo = rest.slice(1, 2);
+const remaining = rest.slice(2);
 const PC_MAX = 8;
 const SP_MAX = 5;
 ---
@@ -100,6 +102,19 @@ const SP_MAX = 5;
             </section>
           )}
           <GearPromo />
+          {afterPromo.length > 0 && (
+            <ul class="divide-y divide-line border-t border-line" aria-label="そのほかの話題（続き）">
+              {afterPromo.map((e) => (
+                <li class="pt-4 grid grid-cols-1 gap-2">
+                  <div class="flex items-center gap-2">
+                    {e.sport && <SportPill sport={e.sport} />}
+                    <RegionTag region={e.item.region} />
+                  </div>
+                  <a href={e.href} class="font-headline font-bold text-sub-title text-ink hover:text-terracotta-pill transition-colors">{e.item.heading}</a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
 
