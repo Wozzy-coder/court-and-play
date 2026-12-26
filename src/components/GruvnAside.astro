@@ -1,5 +1,6 @@
 ---
 // GRÜVN の紹介記事（/gear/gruvn/）の右側の列。PC（lg以上）だけに表示する。
+// 左の本文と同じようにスクロールする（追従はしない）。
 // ブランドのロゴ、取り扱いモデルの写真（記事内のカードへ飛ぶ）、メーカー公式の紹介動画。
 // 動画は最初はサムネイルだけを出し、押したときに youtube-nocookie の埋め込みに切り替える（ページを重くしないため）。
 import { getGruvnProducts, productAnchor, productImageUrl, youtubeId } from '../lib/products';
@@ -91,9 +92,8 @@ const first = videos[0];
 </script>
 
 <style>
+  /* 左の本文と一緒にスクロールする（追従させると、画面より長い列の下の方が最後までスクロールしないと見えないため） */
   .gruvn-aside {
-    position: sticky;
-    top: 8.5rem;
     display: grid;
     gap: 2rem;
     font-family: var(--font-body);
