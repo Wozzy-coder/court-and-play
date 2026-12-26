@@ -54,3 +54,12 @@ export function productImageUrl(image: string): string {
 export function getGruvnProducts(): Product[] {
   return (gruvnData as unknown as Product[]).filter((p) => p.published === true);
 }
+
+/** 記事内でモデルのカードへ飛ぶためのid（例: CRUZN-16HD → model-cruzn-16hd） */
+export const productAnchor = (name: string) => `model-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+
+/** YouTube の動画URLから動画IDを取り出す。取れなければ空文字 */
+export function youtubeId(videoUrl: string): string {
+  const m = videoUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}

@@ -1,7 +1,7 @@
 ---
 // 自社取り扱い商品のカード（ギアガイドの「取り扱いモデル」枠で使う）
 import SportIcon from './SportIcon.astro';
-import { productImageUrl, type Product } from '../lib/products';
+import { productImageUrl, productAnchor, type Product } from '../lib/products';
 
 interface Props {
   product: Product;
@@ -20,7 +20,7 @@ const specs: [string, string][] = [
 ];
 ---
 
-<article class="product-card">
+<article class="product-card" id={productAnchor(p.name)}>
   <div class="product-media">
     {p.image ? (
       <img src={productImageUrl(p.image)} alt={`${p.series} ${p.name}`} loading="lazy" decoding="async" />

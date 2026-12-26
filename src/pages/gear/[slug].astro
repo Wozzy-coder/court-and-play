@@ -8,6 +8,7 @@ import { PR_GUIDES, type PrGuide } from '../../config/guides';
 import { paths } from '../../lib/paths';
 import { showDrafts } from '../../lib/drafts';
 import GruvnModels from '../../components/GruvnModels.astro';
+import GruvnAside from '../../components/GruvnAside.astro';
 
 export function getStaticPaths() {
   return PR_GUIDES.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -33,6 +34,7 @@ const { Content } = visible && entry ? await render(entry) : { Content: null };
       <><span class="font-bold text-ink">PR</span>　本記事にはアフィリエイト広告（PR）を含みます</>
     )}
   </p>
+  {guide.slug === 'gruvn' && Content && <GruvnAside slot="aside" />}
   {Content ? (
     <>
       {!published && <p class="draft-note">下書き（公開サイトには表示されません）</p>}

@@ -11,6 +11,8 @@ interface Props {
   noindex?: boolean;
 }
 const { eyebrow, title, description, lead, noindex } = Astro.props;
+// aside スロットがあるページだけ、PC（lg以上）で右側に補助の列を出す。スマホでは出さない
+const hasAside = Astro.slots.has('aside');
 ---
 
 <SiteLayout title={title} description={description} noindex={noindex}>
@@ -19,9 +21,20 @@ const { eyebrow, title, description, lead, noindex } = Astro.props;
   </PageIntro>
   <section class="py-12 lg:py-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="prose-cp">
-        <slot />
-      </div>
+      {hasAside ? (
+        <div class="lg:grid lg:grid-cols-[minmax(0,42rem)_minmax(0,1fr)] lg:gap-16">
+          <div class="prose-cp">
+            <slot />
+          </div>
+          <aside class="hidden lg:block">
+            <slot name="aside" />
+          </aside>
+        </div>
+      ) : (
+        <div class="prose-cp">
+          <slot />
+        </div>
+      )}
     </div>
   </section>
 </SiteLayout>

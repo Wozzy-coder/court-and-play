@@ -1,0 +1,246 @@
+---
+// GRÜVN の紹介記事（/gear/gruvn/）の右側の列。PC（lg以上）だけに表示する。
+// ブランドのロゴ、取り扱いモデルの写真（記事内のカードへ飛ぶ）、メーカー公式の紹介動画。
+// 動画は最初はサムネイルだけを出し、押したときに youtube-nocookie の埋め込みに切り替える（ページを重くしないため）。
+import { getGruvnProducts, productAnchor, productImageUrl, youtubeId } from '../lib/products';
+import { url } from '../lib/paths';
+
+const products = getGruvnProducts();
+const videos = products
+  .map((p) => ({ name: p.name, id: youtubeId(p.video_url) }))
+  .filter((v) => v.id);
+const first = videos[0];
+---
+
+{products.length > 0 && (
+  <div class="gruvn-aside">
+    <div class="brand">
+      <img src={url('/brand/gruvn-logo.png')} alt="GRÜVN" width="140" height="45" />
+      <p>カナダ・バンクーバー発のピックルボールブランド</p>
+      <span class="ad">広告</span>
+    </div>
+
+    <section aria-labelledby="aside-models">
+      <h2 id="aside-models">取り扱いモデル</h2>
+      <ul class="models">
+        {products.map((p) => (
+          <li>
+            <a href={`#${productAnchor(p.name)}`}>
+              {p.image && <img src={productImageUrl(p.image)} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+              <span>
+                <span class="name">{p.name}</span>
+                <span class="meta">{p.shape}・{p.level}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {first && (
+      <section aria-labelledby="aside-videos">
+        <h2 id="aside-videos">公式の紹介動画</h2>
+        <div class="player" data-player>
+          <button type="button" class="poster" data-play={first.id} aria-label={`${first.name} の紹介動画を再生`}>
+            <img src={`https://i.ytimg.com/vi/${first.id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="now" data-now>{first.name}</p>
+        {videos.length > 1 && (
+          <div class="tabs" role="group" aria-label="動画を選ぶ">
+            {videos.map((v, i) => (
+              <button type="button" data-video={v.id} data-name={v.name} aria-pressed={i === 0 ? 'true' : 'false'}>{v.name}</button>
+            ))}
+          </div>
+        )}
+        <p class="credit">動画：GRÜVN 公式 YouTube（<a href="https://www.youtube.com/@gruvngruvn" target="_blank" rel="noopener noreferrer">@gruvngruvn</a>）</p>
+      </section>
+    )}
+  </div>
+)}
+
+<script>
+  const root = document.querySelector<HTMLElement>('.gruvn-aside');
+  if (root) {
+    const player = root.querySelector<HTMLElement>('[data-player]');
+    const now = root.querySelector<HTMLElement>('[data-now]');
+    const embed = (id: string, name: string) => {
+      if (!player) return;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = `${name} の紹介動画（GRÜVN 公式）`;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(f);
+    };
+    root.querySelector<HTMLButtonElement>('[data-play]')?.addEventListener('click', (e) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      embed(b.dataset.play!, now?.textContent ?? '');
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-video]').forEach((b) => {
+      b.addEventListener('click', () => {
+        root.querySelectorAll('[data-video]').forEach((x) => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        if (now) now.textContent = b.dataset.name ?? '';
+        embed(b.dataset.video!, b.dataset.name ?? '');
+      });
+    });
+  }
+</script>
+
+<style>
+  .gruvn-aside {
+    position: sticky;
+    top: 8.5rem;
+    display: grid;
+    gap: 2rem;
+    font-family: var(--font-body);
+  }
+  h2 {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: var(--text-ui-label);
+    color: var(--color-ink);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-line);
+    margin-bottom: 0.75rem;
+  }
+  .brand {
+    position: relative;
+    background: var(--color-header);
+    color: var(--color-on-dark-muted);
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-radius: 0.25rem;
+    text-align: center;
+  }
+  .brand img {
+    margin: 0 auto;
+    width: 140px;
+    height: auto;
+  }
+  .brand p {
+    margin-top: 0.75rem;
+    font-size: var(--text-pill);
+  }
+  .ad {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 11px;
+    padding: 0 0.375rem;
+    border: 1px solid var(--color-on-dark-muted);
+    border-radius: 0.125rem;
+  }
+  .models {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .models a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.375rem;
+    border-radius: 0.25rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .models a:hover {
+    background: var(--color-surface);
+  }
+  .models img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: var(--color-surface);
+    border-radius: 0.25rem;
+    flex: none;
+  }
+  .name {
+    display: block;
+    font-weight: 700;
+    font-size: var(--text-ui-label);
+  }
+  .meta {
+    display: block;
+    font-size: var(--text-pill);
+    color: var(--color-muted-ink);
+  }
+  .player {
+    aspect-ratio: 16 / 9;
+    background: var(--color-header);
+    border-radius: 0.25rem;
+    overflow: hidden;
+  }
+  .player :global(iframe),
+  .poster,
+  .poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .poster {
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+  }
+  .poster img {
+    object-fit: cover;
+  }
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 56px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(17, 17, 17, 0.85);
+  }
+  .play::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 54%;
+    translate: -50% -50%;
+    border-style: solid;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .now {
+    margin-top: 0.5rem;
+    font-weight: 700;
+    font-size: var(--text-ui-label);
+    color: var(--color-ink);
+  }
+  .tabs {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+  }
+  .tabs button {
+    font-size: var(--text-pill);
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-ink);
+    background: #fff;
+    cursor: pointer;
+  }
+  .tabs button[aria-pressed='true'] {
+    background: var(--color-header);
+    border-color: var(--color-header);
+    color: #fff;
+  }
+  .credit {
+    margin-top: 0.75rem;
+    font-size: var(--text-pill);
+    color: var(--color-muted-ink);
+  }
+  .credit a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>
