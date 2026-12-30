@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-31-am",
+  "slot": "am",
+  "published": "2026-12-31T09:00:00+09:00",
+  "title": "12月31日 朝のまとめ：米大学ピックルボールの1年と、他競技に学ぶ上達のヒントほか",
+  "intro": "大みそかの朝は、海外のピックルボールの話題を3本お届けします。大学生のツアーとメーカーの1年の振り返り、そして他のスポーツの経験を生かす話です。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "大学ピックルボールツアーの2026年を振り返る",
+      "body": "The Dinkが、大学生のツアー「College Pickleball Tour」の2026年を、優勝者や記録、ランキングとともにまとめています。なかでも目を引くのがUtah Techの逆転劇です。9点差を追いついてひっくり返したもので、DUPRはこのツアーの歴史で最大の逆転だとしています。",
+      "background": "DUPRは、ピックルボールの試合結果をもとに選手の実力を数値で表すレーティングの仕組みです。年齢や性別を問わず同じ物差しで比べられるため、大会の組み分けや、実力の近い相手を探すときの目安に使われています。",
+      "takeaway": "ピックルボールは幅広い世代が楽しむ競技で、アメリカでは大学生の大会も開かれています。点差が開いても流れが変わることがあると知っておくと、観戦でも自分の試合でも、最後の1点まで落ち着いて向き合えます。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/college-pickleball-tour-2026-year-in-review-champions-records-and-rankings/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "プロ選手が、テニス・野球・ゴルフから学んだこと",
+      "body": "PPAのプロ選手Eric Roddyが、ほかのスポーツから得てピックルボールに役立った学びを紹介しています。挙げているのは、テニスのフットワーク、野球のゴロのさばき方、ゴルフのコースマネジメントの3つです。",
+      "background": "PPAは、アメリカを中心に大会を開くピックルボールのプロツアーです。ゴルフの「コースマネジメント」は、自分の力量や状況に合わせて狙いどころを決め、大きな失敗を避けながら進める考え方を指します。",
+      "takeaway": "ピックルボールが初めてでも、これまでに親しんだスポーツの経験は手がかりになります。足の運び方や低い球への構え方、無理をしない狙い方など、自分の中にある感覚を一つ思い出して試してみるのもよさそうです。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pickleball-lessons-from-golf-tennis-baseball/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "用具メーカーSelkirkの2026年、7つの動き",
+      "body": "The Dinkが、用具メーカーSelkirkの2026年を7つの動きで振り返っています。話題を集めた「Boomstik」はその一部にすぎないとし、社長兼CMOのDoug Thielenが、資金調達や企業の買収、キャンプ、アジアでの取り組み、今後について語っています。",
+      "background": "Selkirkは、ピックルボールのパドルなどを手がけるアメリカのメーカーで、Boomstikは同社のパドルの名前です。パドルはテニスのラケットと違って糸を張らず、板状の面で球を打ちます。",
+      "takeaway": "メーカーの動きからは、用具だけでなく、キャンプや海外展開へと競技の周辺が広がっている様子がうかがえます。用具を選ぶときは、話題性だけで決めず、実際に握って重さや打った感触を確かめると安心です。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/selkirk-2026-year-in-review/"
+    }
+  ]
+}
