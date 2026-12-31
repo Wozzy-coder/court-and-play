@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-31-pm",
+  "slot": "pm",
+  "published": "2026-12-31T18:00:00+09:00",
+  "title": "12月31日 夕方のまとめ：米大学ピックルボールの1年など、今朝の話題をもう一度",
+  "intro": "今日の日中は、まとめ記事で取り上げられる新しい話題がありませんでした。今朝紹介した海外の3本を、別の角度からの解説を添えてあらためて取り上げます。",
+  "ai_generated": true,
+  "items": [
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "【再掲】大学ピックルボールツアー、2026年の優勝者と記録",
+      "body": "The Dinkが、「College Pickleball Tour」の2026年の優勝者、ランキング、記録をまとめています。記録の一つがUtah Techによる9点差からの逆転で、DUPRはこれを大学ツアー史上最大の逆転と位置づけています。",
+      "background": "ピックルボールの得点の数え方には、サーブ側だけに点が入る「サイドアウト制」と、どちらが打ち勝っても点が入る「ラリーポイント制」があります。一般の試合では、サイドアウト制で11点を先に取り、2点以上の差をつければ勝ち、という形が広く使われています。",
+      "takeaway": "初めての大会や体験会では、始める前にどちらの数え方で何点先取なのかを確かめておくと、落ち着いて試合に入れます。観戦のときも、数え方がわかると点差の重みがつかみやすくなります。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/college-pickleball-tour-2026-year-in-review-champions-records-and-rankings/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "【再掲】テニス・野球・ゴルフの経験をピックルボールに生かす",
+      "body": "The Dinkの記事で、PPAのプロ選手Eric Roddyが、ほかの競技から得た3つの学びを語っています。テニスからは足の運び、野球からはゴロを捕る動き、ゴルフからはコースの攻め方の考え方を取り入れ、ピックルボールの上達につなげたという内容です。",
+      "background": "テニスのフットワークの基本に「スプリットステップ」があります。相手が打つ瞬間に合わせて軽く弾むように両足で着地し、左右どちらにも動き出しやすくする動きで、ピックルボールなどほかのラケット競技でも使われます。",
+      "takeaway": "相手が打つときにいったん足を止めて構えるだけでも、次の球に反応しやすくなります。高く跳ぶ必要はないので、ひざに負担のない範囲で、小さな動きから試してみてください。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/pickleball-lessons-from-golf-tennis-baseball/"
+    },
+    {
+      "region": "overseas",
+      "sport": "pickleball",
+      "heading": "【再掲】Selkirkの社長が語る、2026年の7つの動き",
+      "body": "用具メーカーSelkirkの2026年を、The Dinkが7つの動きに分けて紹介しています。社長兼CMOのDoug Thielenが、注目を集めた「Boomstik」のほか、資金調達、買収、キャンプ、アジア、そしてこれからについて説明しています。",
+      "background": "ピックルボールのパドルには、大きさや表面の粗さなどの規格があります。アメリカの統括団体であるUSA Pickleballは、基準を満たしたパドルの一覧を公開しており、公認大会ではその中から選んで使うのが基本です。",
+      "takeaway": "仲間と楽しむだけなら、規格を細かく気にしなくても始められます。いずれ大会に出てみたいと思ったら、使えるパドルの条件を大会の要項で確かめておくと安心です。",
+      "source": "The Dink",
+      "url": "https://www.thedinkpickleball.com/selkirk-2026-year-in-review/"
+    }
+  ]
+}
